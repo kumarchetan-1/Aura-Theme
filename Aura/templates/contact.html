@@ -1,0 +1,108 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  label: Contact
+  screenshotPath: ../images/aura-previews/templates/contact.png
+-->
+{% extends './layouts/base.html' %}
+{% import '../macros/aura-page-footer-cta.html' as aura_page_footer %}
+
+{% block body %}
+{{ require_css(get_asset_url('../css/aura-contact-sections.css')) }}
+<main id="main-content" class="body-container-wrapper">
+  {% dnd_area 'contact-main-v2', label='Contact' %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-hero.module',
+        badge='Contact Us',
+        heading='Get in Touch',
+        highlight_text='Touch',
+        subheading="Have questions about our theme? We're here to help. Send us a message and we'll respond as soon as possible.",
+        buttons=[],
+        styles={
+          'layout': 'centered',
+          'background_treatment': 'mesh-gradient',
+          'background_color': { 'color': theme.global_colors.surfaces.background.color, 'opacity': 100 },
+          'padding_top': 96,
+          'padding_bottom': 64
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-contact.module',
+        form_heading='Send us a message',
+        info_heading='Contact Information',
+        contact_methods=[
+          {
+            'icon_type': 'mail',
+            'icon_gradient': 'aura-gradient-primary',
+            'method_title': 'Email',
+            'method_description': 'Our team is here to help',
+            'contact_detail': 'hello@hubspottheme.com',
+            'detail_link': { 'url': { 'type': 'EMAIL_ADDRESS', 'href': 'mailto:hello@hubspottheme.com' } }
+          },
+          {
+            'icon_type': 'chat',
+            'icon_gradient': 'aura-gradient-secondary',
+            'method_title': 'Live Chat',
+            'method_description': 'Available Mon-Fri, 9am-5pm EST',
+            'contact_detail': 'Start a conversation',
+            'detail_link': { 'url': { 'href': '#' } }
+          },
+          {
+            'icon_type': 'phone',
+            'icon_gradient': 'aura-gradient-accent',
+            'method_title': 'Phone',
+            'method_description': 'Mon-Fri from 8am to 6pm EST',
+            'contact_detail': '+1 (555) 123-4567',
+            'detail_link': { 'url': { 'type': 'PHONE_NUMBER', 'href': 'tel:+15551234567' } }
+          },
+          {
+            'icon_type': 'map',
+            'icon_gradient': 'aura-gradient-golden',
+            'method_title': 'Office',
+            'method_description': 'Come say hello',
+            'contact_detail': '123 Design Street, San Francisco, CA',
+            'detail_link': { 'url': { 'href': '#' } }
+          }
+        ],
+        hours_heading='Business Hours',
+        business_hours=[
+          { 'day_label': 'Monday - Friday', 'hours_label': '9:00 AM - 6:00 PM EST' },
+          { 'day_label': 'Saturday', 'hours_label': '10:00 AM - 4:00 PM EST' },
+          { 'day_label': 'Sunday', 'hours_label': 'Closed' }
+        ],
+        styles={ 'background_color': { 'color': theme.global_colors.surfaces.background.color, 'opacity': 100 } }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-faq.module',
+        heading='Frequently Asked Questions',
+        subheading='Find quick answers to common questions',
+        faqs=[
+          { 'question': 'What is your response time?', 'answer': '<p>We typically respond to all inquiries within 24 hours during business days.</p>' },
+          { 'question': 'Do you offer custom development?', 'answer': '<p>Yes! We offer custom development services for Enterprise customers.</p>' },
+          { 'question': 'Can I schedule a demo?', 'answer': '<p>Absolutely! Contact us to schedule a personalized demo of the theme.</p>' },
+          { 'question': 'What support channels are available?', 'answer': '<p>Email, live chat, phone support, and our documentation portal.</p>' }
+        ],
+        styles={
+          'columns': '2',
+          'background_color': { 'color': theme.global_colors.surfaces.background.color, 'opacity': 100 }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {{ aura_page_footer.aura_page_footer_cta_dnd(
+      'Ready to Get Started?',
+      'Tell us about your project and we will help you launch faster with Aura.',
+      'View Pricing',
+      '/aura-pricing',
+      'Explore Features',
+      '/aura-features'
+    ) }}
+
+  {% end_dnd_area %}
+</main>
+{% endblock body %}

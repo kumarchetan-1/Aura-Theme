@@ -1,0 +1,93 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  label: Careers
+  screenshotPath: ../images/aura-previews/templates/careers.png
+-->
+{% extends './layouts/base.html' %}
+
+{% block body %}
+{{ require_css(get_asset_url('../css/aura-careers-sections.css')) }}
+<main id="main-content" class="body-container-wrapper">
+  {% dnd_area 'careers-main-v2', label='Careers' %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-hero.module',
+        badge='Careers',
+        heading='Join Our Amazing Team',
+        highlight_text='',
+        subheading='Help us build the future of web design and make a real impact',
+        buttons=[
+          { 'text': 'View Openings', 'style': 'aura-btn--gradient-primary', 'link': { 'url': { 'href': '#openings' } } },
+          { 'text': 'Meet the Team', 'style': 'aura-btn--outline', 'link': { 'url': { 'href': '/aura-about' } } }
+        ],
+        styles={
+          'layout': 'centered',
+          'background_treatment': 'gradient-aurora',
+          'background_color': { 'color': theme.global_colors.surfaces.background.color, 'opacity': 100 },
+          'padding_top': 96,
+          'padding_bottom': 48
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-feature-grid.module',
+        badge='Benefits & Perks',
+        badge_style='aura-badge--outline',
+        heading='Why Work With Us',
+        subheading='We believe in taking care of our team members',
+        features=[
+          { 'icon_type': 'heart', 'title': 'Health & Wellness', 'description': 'Comprehensive health, dental, and vision insurance', 'accent': 'aura-gradient-primary' },
+          { 'icon_type': 'map', 'title': 'Remote Work', 'description': 'Work from anywhere in the world', 'accent': 'aura-gradient-primary' },
+          { 'icon_type': 'clock', 'title': 'Flexible Hours', 'description': 'Choose when you work to fit your life', 'accent': 'aura-gradient-primary' },
+          { 'icon_type': 'dollar', 'title': 'Competitive Salary', 'description': 'Market-leading compensation packages', 'accent': 'aura-gradient-primary' },
+          { 'icon_type': 'book', 'title': 'Learning Budget', 'description': '$2,000 annual learning and development budget', 'accent': 'aura-gradient-primary' },
+          { 'icon_type': 'coffee', 'title': 'Team Events', 'description': 'Regular team building and social events', 'accent': 'aura-gradient-primary' },
+          { 'icon_type': 'trophy', 'title': 'Career Growth', 'description': 'Clear paths for advancement and promotion', 'accent': 'aura-gradient-primary' },
+          { 'icon_type': 'users', 'title': 'Great Culture', 'description': 'Collaborative, inclusive, and supportive team', 'accent': 'aura-gradient-primary' }
+        ],
+        styles={
+          'columns': '4',
+          'card_alignment': 'center',
+          'background_color': { 'color': theme.global_colors.surfaces.background.color, 'opacity': 100 }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-careers-openings.module',
+        section_anchor='openings',
+        styles={
+          'background_color': { 'color': theme.global_colors.surfaces.section_dark.color, 'opacity': 100 }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-hiring-process.module',
+        styles={
+          'background_color': { 'color': theme.global_colors.surfaces.background.color, 'opacity': 100 }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-cta-banner.module',
+        heading="Don't See the Right Role?",
+        subheading="We're always looking for talented people. Send us your resume and tell us how you can contribute.",
+        buttons=[
+          { 'text': 'Send General Application', 'style': 'aura-btn--white-solid', 'link': { 'url': { 'href': '/aura-contact' } } }
+        ],
+        styles={
+          'layout': 'full_bleed',
+          'variant': 'gradient',
+          'section_background': 'gradient',
+          'background_color': { 'color': theme.primary_color.color, 'opacity': 100 }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+  {% end_dnd_area %}
+</main>
+{% endblock body %}

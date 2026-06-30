@@ -1,0 +1,44 @@
+<!--
+
+  templateType: search_results_page
+
+  isAvailableForNewContent: true
+
+  label: Search Results
+
+  screenshotPath: ../../images/aura-previews/templates/system-search.png
+
+-->
+
+{% extends '../layouts/base.html' %}
+{% import '../../macros/aura-page-footer-cta.html' as aura_page_footer %}
+
+{% block body %}
+
+{{ require_css(get_asset_url('../../css/aura-faq-sections.css')) }}
+
+<main id="main-content" class="body-container-wrapper aura-search-page">
+
+  <div class="aura-search-page__inner">
+
+    <h1>Search results</h1>
+
+    {% module "search_results" path="@hubspot/search_results" %}
+
+  </div>
+
+  {% dnd_area 'search-footer-cta', label='Footer CTA' %}
+    {{ aura_page_footer.aura_page_footer_cta_dnd(
+      'Did Not Find What You Need?',
+      'Browse documentation, FAQs, or contact our team for help.',
+      'View Documentation',
+      '/aura-documentation',
+      'Contact Us',
+      '/aura-contact'
+    ) }}
+  {% end_dnd_area %}
+
+</main>
+
+{% endblock body %}
+

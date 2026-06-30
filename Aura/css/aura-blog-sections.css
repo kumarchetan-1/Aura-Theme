@@ -1,0 +1,23 @@
+/* Blog listing — DnD full-width resets */
+
+#hs_cos_wrapper_blog-listing-main .dnd-section,
+#hs_cos_wrapper_blog-listing-main .dnd-section[class*="padding"],
+#hs_cos_wrapper_blog-listing-main > .row-fluid-wrapper,
+#hs_cos_wrapper_blog-listing-main .row-fluid-wrapper {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#hs_cos_wrapper_blog-listing-main .dnd-section > .row-fluid-wrapper,
+#hs_cos_wrapper_blog-listing-main .dnd-section > .row-fluid,
+#hs_cos_wrapper_blog-listing-main .dnd-section .row-fluid-wrapper,
+#hs_cos_wrapper_blog-listing-main .dnd-section .row-fluid,
+#hs_cos_wrapper_blog-listing-main .dnd-section .span12 {
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: none !important;
+}
+
+#hs_cos_wrapper_blog-listing-main .aura-blog-listing {
+  margin: 0 !important;
+}

@@ -1,0 +1,46 @@
+{% from '../../macros/aura-section-head.html' import aura_section_head %}
+<section class="aura-module aura-cards-wrap{% if module.settings.css__class %} {{ module.settings.css__class }}{% endif %}" {% if module.settings.css__id %}id="{{ module.settings.css__id|escape_attr }}"{% endif %}>
+  <div class="aura-sg__inner">
+    {{ aura_section_head(module.section_head) }}
+    {% if module.display_mode == 'showcase_variants' %}
+      <div class="aura-sg__subsection">
+        <h3>Card Variants</h3>
+        <div class="aura-cards aura-cards--{{ module.module_styles.columns }}">
+          <article class="aura-card-preset"><h4>Theme Preset</h4><p style="color:var(--aura-color-text-secondary);margin:0;">From Theme Settings → Cards</p></article>
+          <article class="aura-card-preset aura-card-preset--hover"><h4>Preset + Hover</h4><p style="color:var(--aura-color-text-secondary);margin:0;">Float on hover when enabled in theme</p></article>
+          <article class="aura-card aura-card--hover"><h4>Hover Card</h4><p style="color:var(--aura-color-text-secondary);margin:0;">`.aura-card--hover` utility</p></article>
+          <article class="aura-card aura-card--floating"><h4>Floating Card</h4><p style="color:var(--aura-color-text-secondary);margin:0;">Elevated shadow</p></article>
+          <article class="aura-card aura-card--gradient-border"><h4>Gradient Border</h4><p style="color:var(--aura-color-text-secondary);margin:0;">Gradient border effect</p></article>
+        </div>
+      </div>
+      <div class="aura-sg__subsection">
+        <h3>Shadow Presets</h3>
+        <p class="aura-sg__section-sub">Driven by Theme Settings → Cards → Shadow preset and Shadows group.</p>
+        <div class="aura-cards aura-cards--3">
+          <article class="aura-card-preset aura-shadow-1"><h4>Shadow 1</h4><p style="color:var(--aura-color-text-secondary);margin:0;">`.aura-shadow-1` / `--aura-shadow-card`</p></article>
+          <article class="aura-card-preset aura-shadow-2"><h4>Shadow 2</h4><p style="color:var(--aura-color-text-secondary);margin:0;">`.aura-shadow-2` / `--aura-shadow-hover`</p></article>
+          <article class="aura-card-preset aura-shadow-3"><h4>Shadow 3</h4><p style="color:var(--aura-color-text-secondary);margin:0;">`.aura-shadow-3` / `--aura-shadow-floating`</p></article>
+        </div>
+      </div>
+    {% else %}
+      <div class="aura-cards aura-cards--{{ module.module_styles.columns }}">
+        {% for card in module.cards %}
+          {% set base_class = card.use_theme_preset ? 'aura-card-preset' : 'aura-card' %}
+          <article class="{{ base_class }}{% if card.variant != 'default' and not card.use_theme_preset %} aura-card--{{ card.variant }}{% elif card.variant == 'hover' and card.use_theme_preset %} aura-card-preset--hover{% endif %}">
+            {% if card.card_title %}<h4>{{ card.card_title }}</h4>{% endif %}
+            {% if card.card_body %}<p style="color:var(--aura-color-text-secondary);margin:0;">{{ card.card_body }}</p>{% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% require_css %}
+<style>{% scope_css %}
+.aura-cards-wrap {
+  background: {{ module.module_styles.background_color.color }};
+  padding: {{ module.paddings.padding_top }}px var(--aura-space-6) {{ module.paddings.padding_bottom }}px;
+}
+{% end_scope_css %}</style>
+{% end_require_css %}

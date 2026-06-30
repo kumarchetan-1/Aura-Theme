@@ -1,0 +1,151 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: false
+  label: Aura blog helpers
+-->
+{% macro aura_blog_read_time(post, wpm) %}
+  {%- set body = post.post_body|default(post.post_list_content)|default('')|striptags -%}
+  {%- set words = body|split(' ')|length -%}
+  {%- if words < 1 -%}
+    {%- set minutes = 1 -%}
+  {%- else -%}
+    {%- set minutes = ((words / wpm)|round(0, 'ceil'))|int -%}
+    {%- if minutes < 1 -%}{%- set minutes = 1 -%}{%- endif -%}
+  {%- endif -%}
+  {{- minutes }} min read
+{% endmacro %}
+
+{%- macro aura_blog_fallback_image(index) -%}
+{%- set fallbacks = [
+  get_asset_url('../images/blog/post-featured.jpg'),
+  get_asset_url('../images/blog/post-design.jpg'),
+  get_asset_url('../images/blog/post-marketing.jpg'),
+  get_asset_url('../images/blog/post-development.jpg')
+] -%}
+{{- fallbacks[index % fallbacks|length] -}}
+{%- endmacro -%}
+
+{%- macro aura_blog_featured_src(post, index) -%}
+{%- if post.featured_image and post.featured_image|trim -%}
+{{- post.featured_image -}}
+{%- else -%}
+{{- aura_blog_fallback_image(index) -}}
+{%- endif -%}
+{%- endmacro -%}
+
+{%- macro aura_blog_post_featured_src(post) -%}
+{%- if post.featured_image and post.featured_image|trim -%}
+{{- post.featured_image -}}
+{%- else -%}
+{{- get_asset_url('../images/blog/post-featured.jpg') -}}
+{%- endif -%}
+{%- endmacro -%}
+
+{%- macro aura_blog_updated_date(post) -%}
+  {%- if post.updated_date_local_time -%}
+    {{- post.updated_date_local_time|format_date('medium') -}}
+  {%- elif post.updated -%}
+    {{- post.updated|format_date('medium') -}}
+  {%- else -%}
+    {{- post.publish_date|format_date('medium') -}}
+  {%- endif -%}
+{%- endmacro -%}
+
+{%- macro aura_blog_post_topic(post) -%}
+  {%- if post.tag_list and post.tag_list|length > 0 -%}
+    {{- post.tag_list[0] -}}
+  {%- elif post.topic_list and post.topic_list|length > 0 -%}
+    {{- post.topic_list[0] -}}
+  {%- endif -%}
+{%- endmacro -%}
+
+{%- macro aura_blog_topic_class(topic_slot) -%}
+  {%- set slot = topic_slot|default(1)|int -%}
+  {%- if slot == 1 -%}
+    {{- 'topic-accent-1' -}}
+  {%- elif slot == 2 -%}
+    {{- 'topic-accent-2' -}}
+  {%- elif slot == 3 -%}
+    {{- 'topic-accent-3' -}}
+  {%- else -%}
+    {{- 'default' -}}
+  {%- endif -%}
+{%- endmacro -%}
+
+{%- macro aura_blog_selected_id(selected_blog, fallback_id) -%}
+  {%- set raw = selected_blog|string|trim if selected_blog else '' -%}
+  {%- if raw and raw|lower not in ['default', 'null', 'none', 'undefined', ''] -%}
+    {{- raw -}}
+  {%- else -%}
+    {{- fallback_id -}}
+  {%- endif -%}
+{%- endmacro -%}
+
+{%- macro aura_blog_author_avatar_src(author) -%}
+  {%- if not author -%}
+    {{- '' -}}
+  {%- elif author.avatar -%}
+    {%- set avatar_raw = author.avatar.url if author.avatar.url is defined and author.avatar.url else author.avatar -%}
+    {%- set avatar_url = avatar_raw|string|trim -%}
+    {%- if avatar_url and avatar_url|lower not in ['null', 'none', 'undefined', ''] -%}
+      {{- avatar_url -}}
+    {%- elif author.gravatar_url and author.gravatar_url|string|trim and author.gravatar_url|string|trim|lower not in ['null', 'none', 'undefined', ''] -%}
+      {{- author.gravatar_url|string|trim -}}
+    {%- elif author.email and author.email|string|trim and author.email|string|trim|lower not in ['null', 'none', 'undefined', ''] -%}
+      {{- 'https://www.gravatar.com/avatar/' ~ author.email|string|trim|lower|md5 ~ '?s=112&d=mp' -}}
+    {%- else -%}
+      {{- '' -}}
+    {%- endif -%}
+  {%- elif author.gravatar_url and author.gravatar_url|string|trim and author.gravatar_url|string|trim|lower not in ['null', 'none', 'undefined', ''] -%}
+    {{- author.gravatar_url|string|trim -}}
+  {%- elif author.email and author.email|string|trim and author.email|string|trim|lower not in ['null', 'none', 'undefined', ''] -%}
+    {{- 'https://www.gravatar.com/avatar/' ~ author.email|string|trim|lower|md5 ~ '?s=112&d=mp' -}}
+  {%- else -%}
+    {{- '' -}}
+  {%- endif -%}
+{%- endmacro -%}
+
+{%- macro aura_blog_author_initials(author) -%}
+  {%- if author and author.display_name -%}
+    {{- author.display_name|trim|truncate(1, True, '')|upper -}}
+  {%- else -%}
+    {{- 'A' -}}
+  {%- endif -%}
+{%- endmacro -%}
+
+{% macro aura_blog_related_card(post) %}
+<article class="aura-blog-related__card aura-card-preset aura-card-preset--hover">
+  <a href="{{ post.absolute_url|escape_url }}" class="aura-blog-related__link">
+    <div class="aura-blog-related__media">
+      <img
+        src="{{ aura_blog_post_featured_src(post)|escape_url }}"
+        alt="{{ post.featured_image_alt_text|default(post.name)|escape_attr }}"
+        loading="lazy"
+        width="400"
+        height="225"
+      />
+    </div>
+    <div class="aura-blog-related__body">
+      {% if post.tag_list and post.tag_list|length > 0 %}
+        {% set topic_name = post.tag_list[0].name %}
+        <span class="aura-badge aura-blog-tag aura-blog-tag--{{ aura_blog_topic_class(1) }}">{{ topic_name }}</span>
+      {% elif post.topic_list and post.topic_list|length > 0 %}
+        {% set topic_name = post.topic_list[0].name %}
+        <span class="aura-badge aura-blog-tag aura-blog-tag--{{ aura_blog_topic_class(1) }}">{{ topic_name }}</span>
+      {% endif %}
+      <h3 class="aura-blog-related__title">{{ post.name }}</h3>
+      <div class="aura-blog-related__meta">
+        {% if post.blog_post_author %}
+          <span class="aura-blog-related__author">
+            {% if post.blog_post_author.avatar %}
+              <img src="{{ post.blog_post_author.avatar|escape_url }}" alt="" width="24" height="24" loading="lazy" />
+            {% endif %}
+            {{ post.blog_post_author.display_name }}
+          </span>
+        {% endif %}
+        <time datetime="{{ post.publish_date|escape_attr }}">{{ post.publish_date_localized }}</time>
+      </div>
+    </div>
+  </a>
+</article>
+{% endmacro %}

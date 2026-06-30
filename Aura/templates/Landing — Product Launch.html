@@ -1,0 +1,134 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  label: Landing — Product Launch
+  screenshotPath: ../images/aura-previews/templates/landing-product-launch.png
+-->
+{% extends './layouts/base.html' %}
+{% block body %}
+{{ require_css(get_asset_url('../css/aura-landing-sections.css')) }}
+<main id="main-content" class="body-container-wrapper">
+  {% dnd_area 'landing-launch-v2', label='Product Launch Landing' %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-hero.module',
+        badge='Now Available — Early Access Pricing',
+        heading='Introducing Aura Intelligence: Your AI-Powered Growth Engine',
+        highlight_text='Aura Intelligence',
+        subheading='Automate insights, personalize every touchpoint, and launch campaigns in minutes — not weeks. Be among the first 500 teams to unlock founding-member pricing.',
+        buttons=[
+          { 'text': 'Get Early Access', 'style': 'aura-btn--gradient-primary', 'link': { 'url': { 'href': '#pricing' } } },
+          { 'text': 'See Feature Tour', 'style': 'aura-btn--outline', 'link': { 'url': { 'href': '#features' } } }
+        ],
+        trust_items=[
+          { 'text': 'Founding price locked for life' },
+          { 'text': 'Priority feature roadmap input' },
+          { 'text': 'White-glove onboarding included' }
+        ],
+        styles={
+          'layout': 'centered',
+          'background_treatment': 'gradient-primary',
+          'background_color': { 'color': theme.global_colors.surfaces.background.color, 'opacity': 100 },
+          'padding_top': 128,
+          'padding_bottom': 80
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section id='pricing', full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-image-text.module',
+        variant='showcase',
+        section_heading='Launch Pricing — Ends Soon',
+        section_subheading='One plan. Everything included. No tiers to decipher.',
+        heading='Founding Member',
+        content='<p style="font-family: Sora, Inter, sans-serif; font-size: clamp(2.5rem, 5vw, 3.25rem); font-weight: 700; color: var(--aura-color-primary); margin: 0 0 1rem; line-height: 1.1;">$149<span style="font-size: 1.125rem; font-weight: 400; color: var(--aura-color-text-secondary);">/month</span></p><p style="color: var(--aura-color-text-secondary); font-size: 1.125rem; line-height: 1.7; margin: 0 0 1.25rem;">Full platform access for early adopters — your founding rate never increases.</p><span class="aura-badge aura-badge--gradient">Limited Slots · 500 Remaining</span>',
+        checklist=[
+          { 'item_text': 'Unlimited AI-assisted page generation' },
+          { 'item_text': 'Real-time conversion analytics' },
+          { 'item_text': '50+ launch-ready templates' },
+          { 'item_text': 'HubSpot CMS native integration' },
+          { 'item_text': 'Priority support & onboarding' },
+          { 'item_text': 'Lifetime founding-member rate' }
+        ],
+        image={
+          'src': 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=960&h=720&fit=crop&q=75&auto=format',
+          'alt': 'Modern website analytics dashboard on a laptop',
+          'loading': 'lazy'
+        },
+        image_position='right',
+        icon_gradient='aura-gradient-primary',
+        cta_text='Claim Your Spot',
+        cta_link={ 'url': { 'href': '#checkout' } }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section id='features', full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-feature-grid.module',
+        badge='What Is New',
+        badge_style='aura-badge--outline',
+        heading='Built for the Next Generation of Growth',
+        subheading='Every capability designed to help you launch faster and optimize continuously',
+        features=[
+          { 'icon_type': 'zap', 'title': 'AI Page Builder', 'description': 'Generate on-brand sections from a single prompt', 'accent': 'aura-gradient-primary' },
+          { 'icon_type': 'chart', 'title': 'Predictive Analytics', 'description': 'Surface conversion opportunities before they stall', 'accent': 'aura-gradient-secondary' },
+          { 'icon_type': 'layers', 'title': 'Modular Architecture', 'description': 'Swap, test, and ship without developer bottlenecks', 'accent': 'aura-gradient-primary' },
+          { 'icon_type': 'shield', 'title': 'Enterprise Security', 'description': 'SOC 2 Type II with role-based access controls', 'accent': 'aura-gradient-secondary' },
+          { 'icon_type': 'users', 'title': 'Team Workspaces', 'description': 'Collaborate in real time with version history', 'accent': 'aura-gradient-primary' },
+          { 'icon_type': 'star', 'title': 'Launch Playbooks', 'description': 'Pre-built campaign flows for every funnel stage', 'accent': 'aura-gradient-secondary' }
+        ],
+        styles={
+          'columns': '3',
+          'card_alignment': 'left',
+          'background_color': { 'color': theme.global_colors.surfaces.background.color, 'opacity': 100 }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-testimonials.module',
+        badge='Beta Feedback',
+        badge_style='aura-badge--outline',
+        heading='Early Access Teams Are Already Seeing Results',
+        subheading='Real outcomes from our private beta cohort',
+        testimonials=[
+          {
+            'quote': 'We shipped our entire product launch site in a weekend. The AI builder understood our brand voice on the first try.',
+            'author': 'Marcus Webb',
+            'role': 'CMO',
+            'company': 'Pulse Analytics',
+            'rating': 5,
+            'avatar': { 'src': 'https://images.unsplash.com/photo-1568585105565-e372998a195d?w=96&h=96&fit=crop&q=70&auto=format', 'alt': 'Marcus Webb' }
+          },
+          {
+            'quote': 'Conversion rate on our launch page hit 8.4% in week one. The predictive insights flagged our weakest CTA before we even noticed.',
+            'author': 'Sofia Lindgren',
+            'role': 'Growth Lead',
+            'company': 'Arcline',
+            'rating': 5,
+            'avatar': { 'src': 'https://images.unsplash.com/photo-1689600944138-da3b150d9cb8?w=96&h=96&fit=crop&q=70&auto=format', 'alt': 'Sofia Lindgren' }
+          }
+        ],
+        styles={ 'background_color': { 'color': theme.global_colors.surfaces.section_dark.color, 'opacity': 100 } }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-cta-banner.module',
+        heading='Founding Slots Are Filling Fast',
+        subheading='Join 500 teams shaping the future of intelligent growth — lock in your rate before public launch.',
+        buttons=[
+          { 'text': 'Claim Founding Access', 'style': 'aura-btn--white-solid', 'link': { 'url': { 'href': '#checkout' } } },
+          { 'text': 'Talk to Sales', 'style': 'aura-btn--outline-white', 'link': { 'url': { 'href': '/aura-contact' } } }
+        ],
+        styles={
+          'layout': 'full_bleed',
+          'variant': 'gradient',
+          'section_background': 'gradient',
+          'background_color': { 'color': theme.primary_color.color, 'opacity': 100 }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+  {% end_dnd_area %}
+</main>
+{% endblock body %}

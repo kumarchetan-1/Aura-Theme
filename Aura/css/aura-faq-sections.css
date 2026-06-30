@@ -1,0 +1,157 @@
+/* FAQ page — DnD resets and section spacing */
+
+#hs_cos_wrapper_faq-main .dnd-section,
+#hs_cos_wrapper_faq-main-v2 .dnd-section,
+#hs_cos_wrapper_faq-main .dnd-section[class*="padding"],
+#hs_cos_wrapper_faq-main-v2 .dnd-section[class*="padding"],
+#hs_cos_wrapper_faq-main > .row-fluid-wrapper,
+#hs_cos_wrapper_faq-main-v2 > .row-fluid-wrapper,
+#hs_cos_wrapper_faq-main .row-fluid-wrapper,
+#hs_cos_wrapper_faq-main-v2 .row-fluid-wrapper {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#hs_cos_wrapper_faq-main .dnd-section:has(.aura-faq-search),
+#hs_cos_wrapper_faq-main-v2 .dnd-section:has(.aura-faq-search) {
+  margin-top: -30px !important;
+}
+
+#hs_cos_wrapper_faq-main .dnd-section > .row-fluid-wrapper,
+#hs_cos_wrapper_faq-main-v2 .dnd-section > .row-fluid-wrapper,
+#hs_cos_wrapper_faq-main .dnd-section > .row-fluid,
+#hs_cos_wrapper_faq-main-v2 .dnd-section > .row-fluid,
+#hs_cos_wrapper_faq-main .dnd-section .row-fluid-wrapper,
+#hs_cos_wrapper_faq-main-v2 .dnd-section .row-fluid-wrapper,
+#hs_cos_wrapper_faq-main .dnd-section .row-fluid,
+#hs_cos_wrapper_faq-main-v2 .dnd-section .row-fluid,
+#hs_cos_wrapper_faq-main .dnd-section .span12,
+#hs_cos_wrapper_faq-main-v2 .dnd-section .span12 {
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: none !important;
+}
+
+#hs_cos_wrapper_faq-main .aura-hero,
+#hs_cos_wrapper_faq-main-v2 .aura-hero,
+#hs_cos_wrapper_faq-main .aura-faq-search,
+#hs_cos_wrapper_faq-main-v2 .aura-faq-search,
+#hs_cos_wrapper_faq-main .aura-faq-categories,
+#hs_cos_wrapper_faq-main-v2 .aura-faq-categories,
+#hs_cos_wrapper_faq-main .aura-faq-popular,
+#hs_cos_wrapper_faq-main-v2 .aura-faq-popular,
+#hs_cos_wrapper_faq-main .aura-faq,
+#hs_cos_wrapper_faq-main-v2 .aura-faq,
+#hs_cos_wrapper_faq-main .aura-faq-help,
+#hs_cos_wrapper_faq-main-v2 .aura-faq-help {
+  margin: 0 !important;
+}
+
+#hs_cos_wrapper_faq-main .aura-hero__inner,
+#hs_cos_wrapper_faq-main-v2 .aura-hero__inner {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* FAQ page — live search filter */
+.is-hidden {
+  display: none !important;
+}
+
+.aura-faq-section--filtered-out {
+  display: none !important;
+}
+
+/* HubSpot search input — global fallback inside FAQ page */
+.aura-faq-search .hs-search-field__suggestions {
+  background: var(--aura-color-card);
+  border: 1px solid var(--aura-color-border);
+  border-radius: var(--aura-radius-md);
+  box-shadow: var(--aura-shadow-floating);
+  margin-top: var(--aura-space-2);
+  overflow: hidden;
+}
+
+.aura-faq-search .hs-search-field__suggestions a {
+  color: var(--aura-color-text);
+  font-family: var(--aura-font-body);
+  text-decoration: none;
+}
+
+.aura-faq-search .hs-search-field__suggestions a:hover {
+  background: var(--aura-color-surface);
+}
+
+/* Search results page */
+.aura-search-page {
+  background: var(--aura-color-bg);
+}
+
+.aura-search-page__inner {
+  max-width: var(--aura-container);
+  margin: 0 auto;
+}
+
+.aura-search-page h1 {
+  font-family: var(--aura-font-heading);
+  font-size: var(--aura-text-4xl);
+  color: var(--aura-color-text);
+  margin: 0 0 var(--aura-space-8);
+}
+
+.aura-search-page .hs-search-results__title {
+  font-family: var(--aura-font-heading);
+  font-size: var(--aura-text-xl);
+  font-weight: 600;
+  color: var(--aura-color-primary);
+  text-decoration: none;
+}
+
+.aura-search-page .hs-search-results__title:hover {
+  text-decoration: underline;
+}
+
+.aura-search-page .hs-search-results__description {
+  color: var(--aura-color-text-secondary);
+  line-height: 1.7;
+  margin-top: var(--aura-space-2);
+}
+
+.aura-search-page ul.hs-search-results__listing {
+  list-style: none;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--aura-space-6);
+}
+
+.aura-search-page ul.hs-search-results__listing li {
+  background: var(--aura-color-card);
+  border: 1px solid var(--aura-color-border);
+  border-radius: var(--aura-radius-lg);
+  box-shadow: var(--aura-shadow-card);
+}
+
+.aura-search-page .hs-search-highlight {
+  font-weight: 600;
+  color: var(--aura-color-primary);
+}
+
+.aura-search-page .hs-search-results__pagination {
+  display: flex;
+  gap: var(--aura-space-4);
+  margin-top: var(--aura-space-8);
+}
+
+.aura-search-page .hs-search-results__pagination a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--aura-font-body);
+  font-weight: 500;
+  color: var(--aura-color-card) !important;
+  background: var(--aura-gradient-primary);
+  border-radius: var(--aura-btn-radius);
+  text-decoration: none;
+}
+

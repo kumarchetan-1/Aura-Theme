@@ -1,0 +1,20 @@
+{
+  "name": "aura-theme",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "marketplace:details": "node marketplace/generate-theme-details-images.mjs",
+    "marketplace:thumbnail": "node marketplace/preprocess-screenshots.mjs && node marketplace/capture-marketplace-thumbnail.mjs",
+    "marketplace:screenshots": "node marketplace/capture-screenshots.mjs",
+    "docs:hd": "node marketplace/capture-blog-screenshots.mjs && node marketplace/generate-docs-hd-images.mjs",
+    "blog:screenshots": "node marketplace/capture-blog-screenshots.mjs",
+    "docs:crop": "node marketplace/crop-docs-hd-images.mjs",
+    "previews:aura": "node marketplace/generate-aura-previews.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  },
+  "dependencies": {
+    "sharp": "^0.35.1"
+  }
+}

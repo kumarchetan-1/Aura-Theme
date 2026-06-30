@@ -1,0 +1,18 @@
+<!--
+  templateType: section
+  label: Neon Hero
+  isAvailableForNewContent: true
+  screenshotPath: ../images/aura-previews/sections/hero-banner.png
+  description: "Centered hero with neon gradient overlay — futuristic landing page opener."
+-->
+{% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+  {% dnd_module path="../modules/aura-hero.module",
+    styles={
+      'layout': 'centered',
+      'neon_overlay': true,
+      'background_color': { 'color': theme.global_colors.surfaces.background.color, 'opacity': 100 },
+      'padding_top': 128,
+      'padding_bottom': 80
+    }
+  %}{% end_dnd_module %}
+{% end_dnd_section %}

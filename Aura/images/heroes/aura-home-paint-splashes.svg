@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" fill="none" aria-hidden="true">
+  <defs>
+    <filter id="splash-soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="splash-medium" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="splash-fine" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <linearGradient id="orange-paint" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FB923C"/>
+      <stop offset="100%" stop-color="#F97316"/>
+    </linearGradient>
+    <linearGradient id="teal-paint" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#14B8A6"/>
+    </linearGradient>
+    <linearGradient id="coral-paint" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#F87171"/>
+      <stop offset="100%" stop-color="#EF4444"/>
+    </linearGradient>
+    <linearGradient id="gold-paint" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FACC15"/>
+      <stop offset="100%" stop-color="#EAB308"/>
+    </linearGradient>
+    <linearGradient id="green-paint" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#4ADE80"/>
+      <stop offset="100%" stop-color="#22C55E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- White canvas -->
+  <rect width="1920" height="1080" fill="#FFFFFF"/>
+
+  <!-- Top-right orange splash (behind hero media) -->
+  <g filter="url(#splash-soft)" opacity="0.92">
+    <path fill="url(#orange-paint)" d="M1480 -40c120 80 220 160 280 300s40 280-60 380-240 120-360 60-200-200-160-360 80-300 200-280 100-100z"/>
+    <path fill="#F97316" opacity="0.55" d="M1620 120c80 40 140 120 120 220s-100 180-200 160-140-100-100-200 60-160 140-180 40-0z"/>
+  </g>
+
+  <!-- Teal sweep  upper center-right -->
+  <g filter="url(#splash-medium)" opacity="0.78">
+    <path fill="url(#teal-paint)" d="M1080 40c160 20 300 100 340 220s-20 260-140 300-260-20-300-140 40-280 100-380z"/>
+  </g>
+
+  <!-- Coral accent  mid right edge -->
+  <g filter="url(#splash-soft)" opacity="0.68">
+    <path fill="url(#coral-paint)" d="M1780 420c60 100 40 220-40 300s-180 80-260 0-60-200 20-300 140-200 140-0z"/>
+  </g>
+
+  <!-- Golden drip  lower right -->
+  <g filter="url(#splash-medium)" opacity="0.72">
+    <path fill="url(#gold-paint)" d="M1340 780c100 40 200 120 180 220s-140 160-240 120-120-160-80-260 60-180 140-100z"/>
+  </g>
+
+  <!-- Green touch  bottom center -->
+  <g filter="url(#splash-soft)" opacity="0.58">
+    <path fill="url(#green-paint)" d="M760 900c140 20 260 100 280 200s-80 180-200 160-220-80-240-180 40-200 160-180z"/>
+  </g>
+
+  <!-- Small orange fleck  top left (accent, clear of headline) -->
+  <g filter="url(#splash-fine)" opacity="0.62">
+    <ellipse cx="180" cy="140" rx="110" ry="72" fill="#F97316" transform="rotate(-18 180 140)"/>
+  </g>
+
+  <!-- Teal pool  bottom left corner -->
+  <g filter="url(#splash-medium)" opacity="0.65">
+    <path fill="url(#teal-paint)" d="M-40 820c120 40 220 140 200 260s-160 200-280 160-160-180-80-280 60-200 160-140z"/>
+  </g>
+
+  <!-- Fine coral stroke  left margin -->
+  <g filter="url(#splash-fine)" opacity="0.45">
+    <path fill="#EF4444" d="M48 360c40 80 20 180-20 260s-80 120-40 40 60-200 40-300 20-0z"/>
+  </g>
+
+  <!-- Micro splatter dots -->
+  <g opacity="0.5">
+    <circle cx="420" cy="200" r="14" fill="#14B8A6" filter="url(#splash-fine)"/>
+    <circle cx="520" cy="260" r="8" fill="#F97316" filter="url(#splash-fine)"/>
+    <circle cx="1560" cy="640" r="11" fill="#22C55E" filter="url(#splash-fine)"/>
+    <circle cx="1240" cy="180" r="9" fill="#EF4444" filter="url(#splash-fine)"/>
+    <circle cx="880" cy="960" r="12" fill="#EAB308" filter="url(#splash-fine)"/>
+  </g>
+</svg>

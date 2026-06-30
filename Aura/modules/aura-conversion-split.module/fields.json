@@ -1,0 +1,178 @@
+[
+  {
+    "id": "heading",
+    "name": "heading",
+    "label": "Heading",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Built for Conversion"
+  },
+  {
+    "id": "icon_gradient",
+    "name": "icon_gradient",
+    "label": "Icon Gradient",
+    "required": false,
+    "locked": false,
+    "display": "select",
+    "choices": [
+      ["aura-gradient-primary", "Primary"],
+      ["aura-gradient-secondary", "Secondary"],
+      ["aura-gradient-accent", "Accent"],
+      ["aura-gradient-golden", "Golden"],
+      ["aura-gradient-neon", "Neon"],
+      ["aura-gradient-rainbow", "Rainbow"]
+    ],
+    "multiple": false,
+    "reordering_enabled": true,
+    "preset": null,
+    "type": "choice",
+    "display_width": null,
+    "default": "aura-gradient-primary"
+  },
+  {
+    "id": "description",
+    "name": "description",
+    "label": "Description",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Every component is designed with conversion in mind. From attention-grabbing CTAs to trust-building testimonials, this theme helps you turn visitors into customers."
+  },
+  {
+    "id": "benefits",
+    "name": "benefits",
+    "label": "Benefits",
+    "required": false,
+    "locked": false,
+    "occurrence": {
+      "min": 1,
+      "max": 6,
+      "sorting_label_field": null,
+      "default": 3
+    },
+    "children": [
+      {
+        "id": "benefits.title",
+        "name": "title",
+        "label": "Title",
+        "required": true,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Optimized CTAs"
+      },
+      {
+        "id": "benefits.description",
+        "name": "description",
+        "label": "Description",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Multiple CTA styles proven to drive conversions"
+      }
+    ],
+    "tab": "CONTENT",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null,
+    "default": [
+      {
+        "title": "Optimized CTAs",
+        "description": "Multiple CTA styles proven to drive conversions"
+      },
+      {
+        "title": "Social Proof",
+        "description": "Testimonials, reviews, and trust indicators"
+      },
+      {
+        "title": "Lead Forms",
+        "description": "Beautiful, conversion-optimized form designs"
+      }
+    ]
+  },
+  {
+    "id": "stat_value",
+    "name": "stat_value",
+    "label": "Stat Value",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "40%"
+  },
+  {
+    "id": "stat_label",
+    "name": "stat_label",
+    "label": "Stat Label",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Average Conversion Increase"
+  },
+  {
+    "id": "styles",
+    "name": "styles",
+    "label": "Styles",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "id": "styles.background_color",
+        "name": "background_color",
+        "label": "Background",
+        "required": false,
+        "locked": false,
+        "type": "color",
+        "display_width": null,
+        "default": {
+          "color": "#FFFBF5",
+          "opacity": 100
+        },
+        "inherited_value": {
+          "property_value_paths": {
+            "color": "theme.global_colors.surfaces.background.color"
+          }
+        }
+      },
+      {
+        "id": "styles.panel_glow_gradient",
+        "name": "panel_glow_gradient",
+        "label": "Visual Panel Glow Gradient",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "choices": [
+          ["primary", "Primary"],
+          ["secondary", "Secondary"],
+          ["accent", "Accent"],
+          ["golden", "Golden"],
+          ["neon", "Neon"],
+          ["rainbow", "Rainbow"]
+        ],
+        "multiple": false,
+        "reordering_enabled": true,
+        "preset": null,
+        "type": "choice",
+        "display_width": null,
+        "default": "neon"
+      }
+    ],
+    "tab": "STYLE",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null
+  }
+]

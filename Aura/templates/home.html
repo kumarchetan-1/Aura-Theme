@@ -1,0 +1,130 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  label: Home
+  screenshotPath: ../images/aura-previews/templates/home.png
+-->
+{% extends './layouts/base.html' %}
+
+{% block body %}
+{{ require_css(get_asset_url('../css/aura-home-sections.css')) }}
+<main id="main-content" class="body-container-wrapper">
+  {% dnd_area 'home-main-v2', label='Home' %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-hero.module',
+        image={
+          'src': 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=960&h=720&fit=crop&q=75&auto=format',
+          'alt': 'Professional modern workspace with warm natural light',
+          'loading': 'eager',
+          'width': 960,
+          'height': 720
+        },
+        styles={
+          'background_treatment': 'mesh-gradient',
+          'background_color': { 'color': theme.global_colors.surfaces.background.color, 'opacity': 100 },
+          'padding_top': 88,
+          'padding_bottom': 88
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-stats.module',
+        styles={
+          'variant': 'default',
+          'background_color': { 'color': theme.global_colors.surfaces.section_dark.color, 'opacity': 100 }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-feature-grid.module',
+        styles={ 'background_color': { 'color': theme.global_colors.surfaces.background.color, 'opacity': 100 } }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-image-text.module',
+        styles={ 'background_color': { 'color': theme.global_colors.surfaces.section_dark.color, 'opacity': 100 } }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-testimonials.module',
+        testimonials=[
+          {
+            'quote': 'This theme transformed our HubSpot website. The design is modern, professional, and our conversion rate increased by 40%.',
+            'author': 'Sarah Johnson',
+            'role': 'Marketing Director',
+            'company': 'TechCorp',
+            'rating': 5,
+            'avatar': { 'src': 'https://images.unsplash.com/photo-1689600944138-da3b150d9cb8?w=96&h=96&fit=crop&q=70&auto=format', 'alt': 'Sarah Johnson' }
+          },
+          {
+            'quote': 'Incredible value for money. The documentation is excellent and the theme is so easy to customize. Highly recommend!',
+            'author': 'Michael Chen',
+            'role': 'CEO',
+            'company': 'StartupHub',
+            'rating': 5,
+            'avatar': { 'src': 'https://images.unsplash.com/photo-1568585105565-e372998a195d?w=96&h=96&fit=crop&q=70&auto=format', 'alt': 'Michael Chen' }
+          },
+          {
+            'quote': 'The design system is beautifully crafted. It saved us months of development time and our clients love the modern aesthetic.',
+            'author': 'Emily Rodriguez',
+            'role': 'Lead Designer',
+            'company': 'Creative Agency',
+            'rating': 5,
+            'avatar': { 'src': 'https://images.unsplash.com/photo-1762522921456-cdfe882d36c3?w=96&h=96&fit=crop&q=70&auto=format', 'alt': 'Emily Rodriguez' }
+          },
+          {
+            'quote': 'We launched our new site in under two weeks. The modular sections and documentation made customization straightforward for our whole team.',
+            'author': 'David Park',
+            'role': 'Customer Success Lead',
+            'company': 'GrowthLabs',
+            'rating': 5,
+            'avatar': { 'src': 'https://images.unsplash.com/photo-1761522002071-67755dc6c820?w=96&h=96&fit=crop&q=70&auto=format', 'alt': 'David Park' }
+          },
+          {
+            'quote': 'Our bounce rate dropped and demo requests went up within the first month. The theme pays for itself.',
+            'author': 'Lisa Thompson',
+            'role': 'VP Marketing',
+            'company': 'CloudScale',
+            'rating': 5,
+            'avatar': { 'src': 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=96&h=96&fit=crop&q=70&auto=format', 'alt': 'Lisa Thompson' }
+          }
+        ],
+        styles={ 'background_color': { 'color': theme.global_colors.surfaces.background.color, 'opacity': 100 } }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-pricing.module',
+        styles={ 'background_color': { 'color': theme.global_colors.surfaces.section_dark.color, 'opacity': 100 } }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-faq.module',
+        styles={ 'background_color': { 'color': theme.global_colors.surfaces.background.color, 'opacity': 100 } }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-cta-banner.module',
+        buttons=[
+          { 'text': 'Purchase Now', 'style': 'aura-btn--white-solid', 'link': { 'url': { 'href': '/aura-pricing' } } },
+          { 'text': 'View Documentation', 'style': 'aura-btn--outline-white', 'link': { 'url': { 'href': '/aura-documentation' } } }
+        ],
+        styles={
+          'layout': 'boxed',
+          'variant': 'gradient',
+          'section_background': 'color',
+          'background_color': { 'color': theme.global_colors.surfaces.section_dark.color, 'opacity': 100 }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+  {% end_dnd_area %}
+</main>
+{% endblock body %}

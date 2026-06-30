@@ -1,0 +1,112 @@
+<section class="aura-faq-search" data-aura-faq-search aria-label="Search FAQ">
+  <div class="aura-faq-search__inner">
+    <div class="aura-faq-search__card aura-card-preset">
+      <form class="aura-faq-search__form hs-search-field" method="get" role="search">
+        <label class="aura-visually-hidden" for="aura-faq-search-input-{{ name }}">{{ module.button_text }}</label>
+        <input
+          id="aura-faq-search-input-{{ name }}"
+          type="search"
+          name="term"
+          class="hs-search-field__input aura-faq-search__input"
+          placeholder="{{ module.placeholder }}"
+          autocomplete="off"
+          data-aura-faq-search-input
+        />
+        <button type="submit" class="aura-faq-search__submit aura-btn aura-btn--gradient-primary">
+          {{ module.button_text }}
+        </button>
+      </form>
+      <p class="aura-faq-search__empty" data-aura-faq-search-empty hidden>
+        No matching questions found. Try a different keyword.
+      </p>
+    </div>
+  </div>
+</section>
+
+{% require_css %}
+<style>
+  {% scope_css %}
+  .aura-faq-search {
+    padding: 0 var(--aura-space-6) var(--aura-space-12);
+    position: relative;
+    z-index: 2;
+  }
+  .aura-faq-search__inner {
+    max-width: var(--aura-container-sm);
+    margin: 0 auto;
+  }
+  .aura-faq-search__card {
+    padding: var(--aura-space-4);
+    box-shadow: var(--aura-shadow-card);
+  }
+  .aura-faq-search__form {
+    display: flex;
+    align-items: stretch;
+    gap: var(--aura-space-3);
+    margin: 0;
+    width: 100%;
+  }
+  .aura-faq-search__input {
+    flex: 1;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px 12px 48px;
+    font-family: var(--aura-font-body);
+    font-size: var(--aura-text-base);
+    color: var(--aura-color-text);
+    background-color: var(--aura-form-field-bg, var(--aura-color-input-bg));
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2378716C' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 16px center;
+    border: 1px solid var(--aura-form-field-border, var(--aura-color-border));
+    border-radius: var(--aura-form-field-radius, var(--aura-radius-md));
+    box-shadow: none;
+  }
+  .aura-faq-search__input:focus {
+    outline: none;
+    border-color: var(--aura-form-focus-color, var(--aura-color-primary));
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--aura-form-focus-color, var(--aura-color-primary)) 15%, transparent);
+  }
+  .aura-faq-search__input::placeholder {
+    color: var(--aura-color-text-muted);
+  }
+  .aura-faq-search__submit {
+    flex-shrink: 0;
+    min-height: 48px;
+    white-space: nowrap;
+    border: none;
+    cursor: pointer;
+  }
+  .aura-faq-search__submit:hover {
+    box-shadow: var(--aura-shadow-hover);
+    transform: translateY(-1px);
+  }
+  .aura-faq-search__empty {
+    margin: var(--aura-space-4) 0 0;
+    text-align: center;
+    font-size: var(--aura-text-sm);
+    color: var(--aura-color-text-secondary);
+  }
+  .aura-faq-search__empty[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 575px) {
+    .aura-faq-search {
+      padding-left: var(--aura-space-4);
+      padding-right: var(--aura-space-4);
+    }
+    .aura-faq-search__form {
+      flex-direction: column;
+    }
+    .aura-faq-search__submit {
+      width: 100%;
+    }
+  }
+  {% end_scope_css %}
+</style>
+{% end_require_css %}
+
+{% require_js %}
+<script src="{{ get_asset_url('../../js/aura-faq-page.js') }}"></script>
+{% end_require_js %}

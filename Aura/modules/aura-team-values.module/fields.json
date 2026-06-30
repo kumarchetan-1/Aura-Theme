@@ -1,0 +1,151 @@
+[
+  {
+    "id": "badge",
+    "name": "badge",
+    "label": "Badge Text",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Our Values"
+  },
+  {
+    "id": "badge_style",
+    "name": "badge_style",
+    "label": "Badge Style",
+    "required": false,
+    "locked": false,
+    "display": "select",
+    "choices": [
+      [
+        "aura-badge--outline",
+        "Outline"
+      ],
+      [
+        "aura-badge--gradient",
+        "Gradient"
+      ]
+    ],
+    "multiple": false,
+    "reordering_enabled": true,
+    "preset": null,
+    "type": "choice",
+    "display_width": null,
+    "default": "aura-badge--outline"
+  },
+  {
+    "id": "heading",
+    "name": "heading",
+    "label": "Heading",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "What Drives Us"
+  },
+  {
+    "id": "subheading",
+    "name": "subheading",
+    "label": "Subheading",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "The principles that guide everything we do"
+  },
+  {
+    "id": "values",
+    "name": "values",
+    "label": "Values",
+    "required": false,
+    "locked": false,
+    "occurrence": {
+      "min": 1,
+      "max": 6,
+      "sorting_label_field": null,
+      "default": 4
+    },
+    "children": [
+      {
+        "id": "values.title",
+        "name": "title",
+        "label": "Title",
+        "required": true,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Innovation"
+      },
+      {
+        "id": "values.description",
+        "name": "description",
+        "label": "Description",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "We constantly push boundaries to create cutting-edge solutions"
+      }
+    ],
+    "tab": "CONTENT",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null,
+    "default": [
+      {
+        "title": "Innovation",
+        "description": "We constantly push boundaries to create cutting-edge solutions"
+      },
+      {
+        "title": "Quality",
+        "description": "Excellence in every detail is our standard, not our goal"
+      },
+      {
+        "title": "Collaboration",
+        "description": "Together we achieve more than any individual could alone"
+      },
+      {
+        "title": "Customer Focus",
+        "description": "Your success is our success, and we never forget it"
+      }
+    ]
+  },
+  {
+    "id": "styles",
+    "name": "styles",
+    "label": "Styles",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "id": "styles.background_color",
+        "name": "background_color",
+        "label": "Section Background",
+        "required": false,
+        "locked": false,
+        "type": "color",
+        "display_width": null,
+        "default": {
+          "color": "#FFFFFF",
+          "opacity": 100
+        },
+        "inherited_value": {
+          "property_value_paths": {
+            "color": "theme.global_colors.surfaces.section_dark.color"
+          }
+        }
+      }
+    ],
+    "tab": "STYLE",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null
+  }
+]

@@ -1,0 +1,337 @@
+[
+  {
+    "id": "variant",
+    "name": "variant",
+    "label": "Page Variant",
+    "required": false,
+    "locked": false,
+    "display": "select",
+    "choices": [
+      [
+        "newsletter",
+        "Email Subscription"
+      ],
+      [
+        "login",
+        "Membership Login"
+      ],
+      [
+        "register",
+        "Membership Register"
+      ]
+    ],
+    "multiple": false,
+    "reordering_enabled": true,
+    "preset": null,
+    "type": "choice",
+    "display_width": null,
+    "default": "newsletter"
+  },
+  {
+    "id": "badge",
+    "name": "badge",
+    "label": "Badge",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Join Our Newsletter"
+  },
+  {
+    "id": "heading",
+    "name": "heading",
+    "label": "Heading",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Stay in the Loop"
+  },
+  {
+    "id": "subheading",
+    "name": "subheading",
+    "label": "Subheading",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Get the latest updates, tips, and exclusive content delivered straight to your inbox."
+  },
+  {
+    "id": "benefits",
+    "name": "benefits",
+    "label": "Benefits / Features",
+    "required": false,
+    "locked": false,
+    "occurrence": {
+      "min": 0,
+      "max": 8,
+      "sorting_label_field": null,
+      "default": 6
+    },
+    "children": [
+      {
+        "id": "benefits.title",
+        "name": "title",
+        "label": "Title (optional)",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": ""
+      },
+      {
+        "id": "benefits.description",
+        "name": "description",
+        "label": "Text",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Early access to new features and updates"
+      }
+    ],
+    "tab": "CONTENT",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null
+  },
+  {
+    "id": "numbered_steps",
+    "name": "numbered_steps",
+    "label": "Numbered Steps (Login layout)",
+    "required": false,
+    "locked": false,
+    "occurrence": {
+      "min": 0,
+      "max": 4,
+      "sorting_label_field": null,
+      "default": 0
+    },
+    "children": [
+      {
+        "id": "numbered_steps.title",
+        "name": "title",
+        "label": "Title",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Access Your Downloads"
+      },
+      {
+        "id": "numbered_steps.description",
+        "name": "description",
+        "label": "Description",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": ""
+      },
+      {
+        "id": "numbered_steps.accent",
+        "name": "accent",
+        "label": "Accent",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "choices": [
+          [
+            "aura-gradient-primary",
+            "Primary"
+          ],
+          [
+            "aura-gradient-secondary",
+            "Secondary"
+          ],
+          [
+            "aura-gradient-accent",
+            "Accent"
+          ]
+        ],
+        "multiple": false,
+        "reordering_enabled": true,
+        "preset": null,
+        "type": "choice",
+        "display_width": null,
+        "default": "aura-gradient-primary"
+      }
+    ],
+    "tab": "CONTENT",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null
+  },
+  {
+    "id": "highlight_title",
+    "name": "highlight_title",
+    "label": "Highlight Box Title",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Join 10,000+ Subscribers"
+  },
+  {
+    "id": "highlight_text",
+    "name": "highlight_text",
+    "label": "Highlight Box Text",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "No spam, unsubscribe anytime"
+  },
+  {
+    "id": "sidebar_note",
+    "name": "sidebar_note",
+    "label": "Sidebar Note (Register)",
+    "required": false,
+    "locked": false,
+    "type": "richtext",
+    "display_width": null,
+    "default": ""
+  },
+  {
+    "id": "form_heading",
+    "name": "form_heading",
+    "label": "Form Card Heading",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Subscribe Now"
+  },
+  {
+    "id": "newsletter_form",
+    "name": "newsletter_form",
+    "label": "Newsletter Form",
+    "required": false,
+    "locked": false,
+    "visibility": {
+      "controlling_field": null,
+      "controlling_field_path": "variant",
+      "controlling_value_regex": "newsletter",
+      "property": null,
+      "operator": "EQUAL",
+      "access": null
+    },
+    "embed_versions": [
+      "v2",
+      "v4"
+    ],
+    "type": "form",
+    "display_width": null,
+    "default": {
+      "form_id": null,
+      "redirect_url": null,
+      "redirect_id": null,
+      "gotowebinar_webinar_key": null,
+      "form_type": null,
+      "follow_up_type_simple": null,
+      "webinar_id": null,
+      "webinar_source": null,
+      "response_type": "inline",
+      "message": "Thanks for submitting the form."
+    }
+  },
+  {
+    "id": "privacy_text",
+    "name": "privacy_text",
+    "label": "Privacy Notice",
+    "required": false,
+    "locked": false,
+    "type": "richtext",
+    "display_width": null,
+    "default": "<p>By subscribing, you agree to receive marketing emails from us. You can unsubscribe at any time.</p>"
+  },
+  {
+    "id": "footer_text",
+    "name": "footer_text",
+    "label": "Footer Text",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": ""
+  },
+  {
+    "id": "footer_link_text",
+    "name": "footer_link_text",
+    "label": "Footer Link Text",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Manage preferences"
+  },
+  {
+    "id": "footer_link",
+    "name": "footer_link",
+    "label": "Footer Link",
+    "required": false,
+    "locked": false,
+    "supported_types": [
+      "EXTERNAL",
+      "CONTENT",
+      "FILE",
+      "EMAIL_ADDRESS",
+      "BLOG"
+    ],
+    "show_advanced_rel_options": false,
+    "type": "link",
+    "display_width": null,
+    "default": {
+      "url": {
+        "href": "/subscription-preferences"
+      }
+    }
+  },
+  {
+    "id": "styles",
+    "name": "styles",
+    "label": "Styles",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "id": "styles.background_color",
+        "name": "background_color",
+        "label": "Background",
+        "required": false,
+        "locked": false,
+        "type": "color",
+        "display_width": null,
+        "default": {
+          "color": "#FFFBF5",
+          "opacity": 100
+        },
+        "inherited_value": {
+          "property_value_paths": {
+            "color": "theme.global_colors.surfaces.background.color"
+          }
+        }
+      }
+    ],
+    "tab": "STYLE",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null
+  }
+]

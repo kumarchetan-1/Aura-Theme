@@ -1,0 +1,116 @@
+[
+  {
+    "id": "heading",
+    "name": "heading",
+    "label": "Heading",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "All Plans Include"
+  },
+  {
+    "id": "subheading",
+    "name": "subheading",
+    "label": "Subheading",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Every pricing tier gives you access to these essential features"
+  },
+  {
+    "id": "features",
+    "name": "features",
+    "label": "Features",
+    "required": false,
+    "locked": false,
+    "occurrence": {
+      "min": 1,
+      "max": 12,
+      "sorting_label_field": null,
+      "default": 9
+    },
+    "children": [
+      {
+        "id": "features.text",
+        "name": "text",
+        "label": "Feature",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Complete source code"
+      }
+    ],
+    "tab": "CONTENT",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null,
+    "default": [
+      {
+        "text": "Complete source code"
+      },
+      {
+        "text": "Design token system"
+      },
+      {
+        "text": "Responsive components"
+      },
+      {
+        "text": "SEO optimized"
+      },
+      {
+        "text": "Performance optimized"
+      },
+      {
+        "text": "Browser compatibility"
+      },
+      {
+        "text": "Regular updates"
+      },
+      {
+        "text": "Community access"
+      },
+      {
+        "text": "Documentation"
+      }
+    ]
+  },
+  {
+    "id": "styles",
+    "name": "styles",
+    "label": "Styles",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "id": "styles.background_color",
+        "name": "background_color",
+        "label": "Section Background",
+        "required": false,
+        "locked": false,
+        "type": "color",
+        "display_width": null,
+        "default": {
+          "color": "#FFFBF5",
+          "opacity": 100
+        },
+        "inherited_value": {
+          "property_value_paths": {
+            "color": "theme.global_colors.surfaces.background.color"
+          }
+        }
+      }
+    ],
+    "tab": "STYLE",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null
+  }
+]

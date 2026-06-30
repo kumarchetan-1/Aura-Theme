@@ -1,0 +1,32 @@
+/* Documentation pages — DnD resets and full-width layout */
+
+[id^="hs_cos_wrapper_"][id$="-documentation-main"] .dnd-section,
+[id^="hs_cos_wrapper_"][id$="-documentation-main"] .dnd-section[class*="padding"],
+[id^="hs_cos_wrapper_"][id$="-documentation-main"] > .row-fluid-wrapper,
+[id^="hs_cos_wrapper_"][id$="-documentation-main"] .row-fluid-wrapper {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+[id^="hs_cos_wrapper_"][id$="-documentation-main"] .dnd-section > .row-fluid-wrapper,
+[id^="hs_cos_wrapper_"][id$="-documentation-main"] .dnd-section > .row-fluid,
+[id^="hs_cos_wrapper_"][id$="-documentation-main"] .dnd-section .row-fluid-wrapper,
+[id^="hs_cos_wrapper_"][id$="-documentation-main"] .dnd-section .row-fluid,
+[id^="hs_cos_wrapper_"][id$="-documentation-main"] .dnd-section .span12 {
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: none !important;
+}
+
+[id^="hs_cos_wrapper_"][id$="-documentation-main"] .aura-docs-hub {
+  margin: 0 !important;
+}
+
+[id^="hs_cos_wrapper_"][id$="-documentation-main"] .body-container-wrapper,
+[id^="hs_cos_wrapper_"][id$="-documentation-main"] .aura-docs-hub__footer {
+  margin-bottom: 0;
+}
+
+html:has([id^="hs_cos_wrapper_"][id$="-documentation-main"]) {
+  scroll-behavior: smooth;
+}

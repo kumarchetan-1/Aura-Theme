@@ -1,0 +1,162 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  label: About
+  screenshotPath: ../images/aura-previews/templates/about.png
+-->
+{% extends './layouts/base.html' %}
+
+{% block body %}
+{{ require_css(get_asset_url('../css/aura-about-sections.css')) }}
+<main id="main-content" class="body-container-wrapper">
+  {% dnd_area 'about-main-v2', label='About' %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-hero.module',
+        badge='About Us',
+        heading='Building Better Websites Together',
+        highlight_text='Together',
+        subheading="We're a team of designers, developers, and marketers passionate about creating premium themes that help businesses succeed online.",
+        buttons=[],
+        styles={
+          'layout': 'centered',
+          'background_treatment': 'image',
+          'background_image': {
+            'src': 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=1400&q=75&auto=format',
+            'alt': 'Modern creative team planning a digital project together'
+          },
+          'image_overlay': 'gradient',
+          'background_color': { 'color': theme.global_colors.surfaces.background.color, 'opacity': 100 },
+          'padding_top': 104,
+          'padding_bottom': 104
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-image-text.module',
+        variant='simple',
+        section_heading='',
+        section_subheading='',
+        heading='Our Story',
+        content="<p>Founded in 2019, we started with a simple mission: to create the best HubSpot themes that combine stunning design with powerful functionality.</p><p>What began as a small project has grown into a thriving community of developers, designers, and marketers who trust our themes to power their websites.</p><p>Today, our themes are used by hundreds of businesses worldwide, from startups to Fortune 500 companies. We're proud to be part of their success stories.</p>",
+        checklist=[],
+        image={
+          'src': 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=960&h=720&fit=crop&q=75&auto=format',
+          'alt': 'Creative team collaborating in a modern workspace',
+          'loading': 'lazy',
+          'width': 1200,
+          'height': 900
+        },
+        image_position='left',
+        cta_text='',
+        styles={
+          'background_color': { 'color': theme.global_colors.surfaces.background.color, 'opacity': 100 }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-stats.module',
+        items=[
+          { 'value': '500', 'suffix': '+', 'stat_label': 'Happy Customers' },
+          { 'value': '1000', 'suffix': '+', 'stat_label': 'Websites Built' },
+          { 'value': '5', 'suffix': '', 'stat_label': 'Years Experience' },
+          { 'value': '98', 'suffix': '%', 'stat_label': 'Satisfaction Rate' }
+        ],
+        styles={
+          'variant': 'gradient',
+          'background_color': { 'color': theme.primary_color.color, 'opacity': 100 },
+          'accent_color': { 'color': theme.global_colors.surfaces.card.color, 'opacity': 100 }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-feature-grid.module',
+        heading='Our Values',
+        subheading='The principles that guide everything we do',
+        features=[
+          { 'icon_type': 'heart', 'title': 'Customer First', 'description': 'We put our customers at the center of everything we do, ensuring their success is our success.', 'accent': 'aura-gradient-primary' },
+          { 'icon_type': 'target', 'title': 'Quality Focused', 'description': 'We never compromise on quality. Every pixel, every line of code is crafted with care.', 'accent': 'aura-gradient-primary' },
+          { 'icon_type': 'zap', 'title': 'Innovation Driven', 'description': 'We stay ahead of trends and continuously improve our products with the latest technologies.', 'accent': 'aura-gradient-primary' },
+          { 'icon_type': 'users', 'title': 'Community Minded', 'description': 'We believe in giving back and supporting the web development community.', 'accent': 'aura-gradient-primary' }
+        ],
+        styles={
+          'columns': '4',
+          'card_alignment': 'center',
+          'background_color': { 'color': theme.global_colors.surfaces.section_dark.color, 'opacity': 100 }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-team.module',
+        heading='Meet the Team',
+        subheading='The talented people behind our premium themes',
+        members=[
+          {
+            'member_name': 'Chetan Kumar',
+            'role': 'CEO & Founder',
+            'bio': '5+ years of experience in full-stack development and DevOps.',
+            'avatar': { 'src': get_asset_url('../images/team/chetan-kumar-ceo.png'), 'alt': 'Chetan Kumar' },
+            'linkedin_url': 'https://www.linkedin.com/in/kumar-chetan/',
+            'twitter_url': 'https://x.com/ChetanK81816140',
+            'email': 'kumarchetan.npr@gmail.com'
+          },
+          {
+            'member_name': 'Aryan Antal',
+            'role': 'CTO',
+            'bio': 'HubSpot CMS, CRO, and Core Web Vitals expert.',
+            'avatar': { 'src': get_asset_url('../images/team/aryan-antal-cto.png'), 'alt': 'Aryan Antal' },
+            'linkedin_url': 'https://www.linkedin.com/in/aryan-antal-74310920b/',
+            'github_url': '#',
+            'email': 'aryan@example.com'
+          },
+          {
+            'member_name': 'Emily Rodriguez',
+            'role': 'Lead Designer',
+            'bio': 'UX designer focused on polished interfaces.',
+            'avatar': { 'src': 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=160&h=160&fit=crop&q=70&auto=format', 'alt': 'Emily Rodriguez' },
+            'linkedin_url': '#',
+            'twitter_url': '#',
+            'email': 'emily@example.com'
+          },
+          {
+            'member_name': 'David Kim',
+            'role': 'Head of Development',
+            'bio': 'Full-stack developer for scalable builds.',
+            'avatar': { 'src': 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=160&h=160&fit=crop&q=70&auto=format', 'alt': 'David Kim' },
+            'linkedin_url': '#',
+            'github_url': '#',
+            'email': 'david@example.com'
+          }
+        ],
+        styles={
+          'card_variant': 'detailed',
+          'columns': '4',
+          'background_color': { 'color': theme.global_colors.surfaces.background.color, 'opacity': 100 }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-cta-banner.module',
+        heading='Want to Work With Us?',
+        subheading="We're always looking for talented designers and developers to join our team",
+        buttons=[
+          { 'text': 'View Open Positions', 'style': 'aura-btn--white-solid', 'link': { 'url': { 'href': '#' } } },
+          { 'text': 'Get in Touch', 'style': 'aura-btn--outline-white', 'link': { 'url': { 'href': '/aura-contact' } } }
+        ],
+        styles={
+          'layout': 'full_bleed',
+          'variant': 'gradient',
+          'section_background': 'gradient',
+          'background_color': { 'color': theme.primary_color.color, 'opacity': 100 }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+  {% end_dnd_area %}
+</main>
+{% endblock body %}

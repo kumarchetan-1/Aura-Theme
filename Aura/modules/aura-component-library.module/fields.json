@@ -1,0 +1,188 @@
+[
+  {
+    "id": "heading",
+    "name": "heading",
+    "label": "Heading",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Component Library"
+  },
+  {
+    "id": "subheading",
+    "name": "subheading",
+    "label": "Subheading",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Access a comprehensive library of pre-built, customizable components"
+  },
+  {
+    "id": "components",
+    "name": "components",
+    "label": "Components",
+    "required": false,
+    "locked": false,
+    "occurrence": {
+      "min": 1,
+      "max": 12,
+      "sorting_label_field": null,
+      "default": 8
+    },
+    "children": [
+      {
+        "id": "components.icon_type",
+        "name": "icon_type",
+        "label": "Icon",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "choices": [
+          [
+            "layout",
+            "Layout"
+          ],
+          [
+            "box",
+            "Box"
+          ],
+          [
+            "file",
+            "File"
+          ],
+          [
+            "type",
+            "Typography"
+          ],
+          [
+            "palette",
+            "Palette"
+          ],
+          [
+            "layers",
+            "Layers"
+          ],
+          [
+            "globe",
+            "Globe"
+          ],
+          [
+            "sparkles",
+            "Sparkles"
+          ]
+        ],
+        "multiple": false,
+        "reordering_enabled": true,
+        "preset": null,
+        "type": "choice",
+        "display_width": null,
+        "default": "layout"
+      },
+      {
+        "id": "components.component_name",
+        "name": "component_name",
+        "label": "Name",
+        "required": true,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Hero Sections"
+      },
+      {
+        "id": "components.count",
+        "name": "count",
+        "label": "Meta Text",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "5+ variants"
+      }
+    ],
+    "tab": "CONTENT",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null,
+    "default": [
+      {
+        "icon_type": "layout",
+        "component_name": "Hero Sections",
+        "count": "5+ variants"
+      },
+      {
+        "icon_type": "box",
+        "component_name": "Cards",
+        "count": "10+ styles"
+      },
+      {
+        "icon_type": "file",
+        "component_name": "Forms",
+        "count": "Complete set"
+      },
+      {
+        "icon_type": "type",
+        "component_name": "Typography",
+        "count": "6 heading levels"
+      },
+      {
+        "icon_type": "palette",
+        "component_name": "Colors",
+        "count": "7+ palettes"
+      },
+      {
+        "icon_type": "layers",
+        "component_name": "Sections",
+        "count": "15+ layouts"
+      },
+      {
+        "icon_type": "globe",
+        "component_name": "Navigation",
+        "count": "4+ headers"
+      },
+      {
+        "icon_type": "sparkles",
+        "component_name": "Animations",
+        "count": "Scroll effects"
+      }
+    ]
+  },
+  {
+    "id": "styles",
+    "name": "styles",
+    "label": "Styles",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "id": "styles.background_color",
+        "name": "background_color",
+        "label": "Background",
+        "required": false,
+        "locked": false,
+        "type": "color",
+        "display_width": null,
+        "default": {
+          "color": "#FFFBF5",
+          "opacity": 100
+        },
+        "inherited_value": {
+          "property_value_paths": {
+            "color": "theme.global_colors.surfaces.background.color"
+          }
+        }
+      }
+    ],
+    "tab": "STYLE",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null
+  }
+]

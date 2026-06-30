@@ -1,0 +1,386 @@
+[
+  {
+    "id": "section_head",
+    "name": "section_head",
+    "label": "Section Header",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "id": "section_head.enable",
+        "name": "enable",
+        "label": "Show Section Header",
+        "required": false,
+        "locked": false,
+        "display": "toggle",
+        "type": "boolean",
+        "display_width": null,
+        "default": true
+      },
+      {
+        "id": "section_head.heading",
+        "name": "heading",
+        "label": "Heading",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Buttons"
+      }
+    ],
+    "tab": "CONTENT",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null
+  },
+  {
+    "id": "display_mode",
+    "name": "display_mode",
+    "label": "Display Mode",
+    "required": false,
+    "locked": false,
+    "display": "select",
+    "choices": [
+      [
+        "custom",
+        "Custom Buttons"
+      ],
+      [
+        "showcase_variants",
+        "Showcase All Variants"
+      ],
+      [
+        "showcase_sizes",
+        "Showcase Sizes"
+      ],
+      [
+        "showcase_presets",
+        "Showcase Theme Presets"
+      ]
+    ],
+    "multiple": false,
+    "reordering_enabled": true,
+    "preset": null,
+    "type": "choice",
+    "display_width": null,
+    "default": "showcase_variants"
+  },
+  {
+    "id": "buttons",
+    "name": "buttons",
+    "label": "Buttons",
+    "required": false,
+    "locked": false,
+    "occurrence": {
+      "min": 1,
+      "max": 8,
+      "sorting_label_field": null,
+      "default": 1
+    },
+    "visibility": {
+      "controlling_field": null,
+      "controlling_field_path": "display_mode",
+      "controlling_value_regex": "custom",
+      "property": null,
+      "operator": "EQUAL",
+      "access": null
+    },
+    "children": [
+      {
+        "id": "buttons.button_text",
+        "name": "button_text",
+        "label": "Text",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Get Started"
+      },
+      {
+        "id": "buttons.link",
+        "name": "link",
+        "label": "Link",
+        "required": false,
+        "locked": false,
+        "supported_types": [
+          "EXTERNAL",
+          "CONTENT",
+          "EMAIL_ADDRESS"
+        ],
+        "show_advanced_rel_options": false,
+        "type": "link",
+        "display_width": null,
+        "default": {
+          "url": {
+            "type": "EXTERNAL",
+            "href": "/aura-contact"
+          }
+        }
+      },
+      {
+        "id": "buttons.button_preset",
+        "name": "button_preset",
+        "label": "Theme Preset",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "choices": [
+          [
+            "aura-btn-preset-primary",
+            "Primary"
+          ],
+          [
+            "aura-btn-preset-secondary",
+            "Secondary"
+          ],
+          [
+            "aura-btn-preset-outline",
+            "Outline"
+          ],
+          [
+            "custom",
+            "Custom Variant"
+          ]
+        ],
+        "multiple": false,
+        "reordering_enabled": true,
+        "preset": null,
+        "type": "choice",
+        "display_width": null,
+        "default": "aura-btn-preset-primary"
+      },
+      {
+        "id": "buttons.variant",
+        "name": "variant",
+        "label": "Custom Variant",
+        "required": false,
+        "locked": false,
+        "visibility": {
+          "controlling_field": null,
+          "controlling_field_path": "buttons.button_preset",
+          "controlling_value_regex": "custom",
+          "property": null,
+          "operator": "EQUAL",
+          "access": null
+        },
+        "display": "select",
+        "choices": [
+          [
+            "primary",
+            "Primary"
+          ],
+          [
+            "secondary",
+            "Secondary"
+          ],
+          [
+            "accent",
+            "Accent"
+          ],
+          [
+            "outline",
+            "Outline"
+          ],
+          [
+            "ghost",
+            "Ghost"
+          ],
+          [
+            "gradient-primary",
+            "Gradient Primary"
+          ]
+        ],
+        "multiple": false,
+        "reordering_enabled": true,
+        "preset": null,
+        "type": "choice",
+        "display_width": null,
+        "default": "primary"
+      },
+      {
+        "id": "buttons.size",
+        "name": "size",
+        "label": "Size",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "choices": [
+          [
+            "sm",
+            "Small"
+          ],
+          [
+            "md",
+            "Medium"
+          ],
+          [
+            "lg",
+            "Large"
+          ],
+          [
+            "xl",
+            "Extra Large"
+          ]
+        ],
+        "multiple": false,
+        "reordering_enabled": true,
+        "preset": null,
+        "type": "choice",
+        "display_width": null,
+        "default": "md"
+      }
+    ],
+    "tab": "CONTENT",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null,
+    "default": [
+      {
+        "button_text": "Get Started",
+        "button_preset": "aura-btn-preset-primary",
+        "size": "md",
+        "link": {
+          "url": {
+            "href": "/aura-contact"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "module_styles",
+    "name": "module_styles",
+    "label": "Module Styles",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "id": "module_styles.background_color",
+        "name": "background_color",
+        "label": "Background",
+        "required": false,
+        "locked": false,
+        "type": "color",
+        "display_width": null,
+        "default": {
+          "color": "#FFFBF5",
+          "opacity": 100
+        },
+        "inherited_value": {
+          "property_value_paths": {
+            "color": "theme.global_colors.surfaces.background.color"
+          }
+        }
+      },
+      {
+        "id": "module_styles.alignment",
+        "name": "alignment",
+        "label": "Alignment",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "choices": [
+          [
+            "start",
+            "Left"
+          ],
+          [
+            "center",
+            "Center"
+          ],
+          [
+            "end",
+            "Right"
+          ]
+        ],
+        "multiple": false,
+        "reordering_enabled": true,
+        "preset": null,
+        "type": "choice",
+        "display_width": null,
+        "default": "start"
+      }
+    ],
+    "tab": "CONTENT",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null
+  },
+  {
+    "id": "paddings",
+    "name": "paddings",
+    "label": "Paddings",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "id": "paddings.padding_top",
+        "name": "padding_top",
+        "label": "Top (px)",
+        "required": false,
+        "locked": false,
+        "display": "text",
+        "step": 1,
+        "type": "number",
+        "display_width": null,
+        "default": 32
+      },
+      {
+        "id": "paddings.padding_bottom",
+        "name": "padding_bottom",
+        "label": "Bottom (px)",
+        "required": false,
+        "locked": false,
+        "display": "text",
+        "step": 1,
+        "type": "number",
+        "display_width": null,
+        "default": 64
+      }
+    ],
+    "tab": "CONTENT",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null
+  },
+  {
+    "id": "settings",
+    "name": "settings",
+    "label": "Settings",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "id": "settings.css__id",
+        "name": "css__id",
+        "label": "CSS ID",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null
+      },
+      {
+        "id": "settings.css__class",
+        "name": "css__class",
+        "label": "CSS Class",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null
+      }
+    ],
+    "tab": "CONTENT",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null
+  }
+]

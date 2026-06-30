@@ -1,0 +1,197 @@
+<!--
+TITLE: Aura Contact Page Template: Forms, Support Channels, and FAQ in One Conversion Hub
+META DESCRIPTION: See how the Aura Contact page template combines HubSpot forms, contact methods, business hours, and FAQ modules to capture leads and deflect support tickets.
+URL SLUG: aura-contact-page-template-guide
+FOCUS KEYWORD: Aura contact page template
+FEATURED IMAGE: featured-images/04-contact-template-featured.png
+-->
+
+--- COPY BELOW ---
+
+<p>When someone clicks Contact, they have already decided to reach out. Your job is not to impress them with animations—it is to make reaching you effortless, reassuring, and routed to the right channel. The <strong>Aura Contact page template</strong> delivers that experience in three focused sections: a calming hero, a two-column contact hub with HubSpot form and support details, and an FAQ accordion that deflects repetitive questions before they hit your inbox.</p>
+
+<p>This guide covers every module, the objectives each fulfills, customization for support and sales teams, and how Contact fits into Aura's broader template ecosystem.</p>
+
+<h2>The job of a modern contact page</h2>
+
+<p>Contact pages fail when they are either a bare form on a white background or a cluttered directory of outdated phone numbers. Effective contact pages accomplish four goals simultaneously:</p>
+
+<ul>
+<li><strong>Capture structured leads</strong> via HubSpot forms synced to CRM</li>
+<li><strong>Offer channel choice</strong> — email, chat, phone, office visit</li>
+<li><strong>Set response expectations</strong> with business hours and SLA hints</li>
+<li><strong>Deflect tickets</strong> with FAQ content linked to documentation</li>
+</ul>
+
+<p>Aura's three-section layout executes this without overwhelming visitors.</p>
+
+<h2>Template architecture</h2>
+
+<p>File path: <code>templates/contact.html</code>. DnD area: <strong>Contact</strong>. Stylesheet: <code>aura-contact-sections.css</code>. Inherits global Aura header/footer with sticky navigation and multi-column footer links.</p>
+
+<h2>Section 1: Hero — reduce anxiety before the form</h2>
+
+<p>Centered <strong>Aura Hero module</strong>: "Get in <strong>Touch</strong>" with supportive subheading about response times or team availability. No form above the fold—hero copy lowers emotional temperature before data entry.</p>
+
+<p><strong>Psychology:</strong> Forms trigger commitment anxiety. A brief, friendly hero reassures visitors that contacting you is normal, expected, and welcome.</p>
+
+<h2>Section 2: Aura Contact Module — the conversion core</h2>
+
+<p>The <strong>Aura Contact module</strong> splits the page into two columns:</p>
+
+<p><strong>Left column — HubSpot form</strong></p>
+<ul>
+<li>Heading: "Send us a message"</li>
+<li>Embedded {% form %} placeholder—select your HubSpot form in module settings</li>
+<li>Styled via Aura's global form CSS (<code>aura-hubspot-forms.css</code>) for label, field, focus, and button consistency</li>
+</ul>
+
+<p><strong>Right column — contact methods + hours</strong></p>
+<ul>
+<li>Four method cards: Email, Live Chat, Phone, Office—each with icon, label, detail text, optional link</li>
+<li>Business hours card: Mon–Sun schedule with timezone clarity</li>
+</ul>
+
+<p><strong>Objectives fulfilled:</strong></p>
+
+<ul>
+<li><strong>Lead capture</strong> — Form submissions create CRM records for sales follow-up</li>
+<li><strong>Channel preference</strong> — Some buyers hate forms; they call or email directly</li>
+<li><strong>Expectation setting</strong> — Hours card reduces "why didn't you reply at midnight?" friction</li>
+</ul>
+
+<p><strong>Module benefits:</strong> Marketers edit method text and links without code. Developers configure form once in HubSpot; styling applies automatically across Contact and landing pages using Lead Capture module.</p>
+
+<h2>Section 3: FAQ Module — support deflection</h2>
+
+<p>Four accordion questions in two-column layout: response time, custom development availability, demo scheduling, and support channels. Pulled from real sales conversations, these FAQs intercept visitors who would otherwise submit low-quality form fills.</p>
+
+<p><strong>ROI impact:</strong> Every deflected ticket saves support time. Link FAQ answers to Documentation for deeper self-serve.</p>
+
+<h2>HubSpot form setup checklist</h2>
+
+<ol>
+<li>Create form in HubSpot Marketing Hub with fields you actually use in CRM</li>
+<li>Enable GDPR/consent fields if required by region</li>
+<li>Map form to contact owner or rotation rules</li>
+<li>Select form in Aura Contact module instance</li>
+<li>Test submission on published page—not just preview</li>
+<li>Configure thank-you message or redirect to meeting scheduler</li>
+</ol>
+
+<h2>SEO considerations</h2>
+
+<p>Contact pages rank for branded queries ("Aura theme support," "[Your Company] contact"). Include NAP consistency (name, address, phone) matching Google Business Profile if applicable. Meta description should mention response time or channels.</p>
+
+<h2>Accessibility notes</h2>
+
+<p>Form labels, focus states, and error messages use Aura token colors meeting contrast guidelines. Contact method links include descriptive text—not "click here."</p>
+
+<h2>Connecting Contact to Services</h2>
+
+<p>Visitors researching custom development often bounce between Contact and Services pages. After submitting a form, many prospects want proof you can deliver complex projects—not just answer emails.</p>
+
+<p>Read our breakdown of the <a href="/blog/aura-services-page-template-guide">Aura Services page template</a>, which maps offerings, process steps, trust stats, and case study CTAs—the perfect companion page to link from Contact confirmation emails and FAQ answers about custom work.</p>
+
+<h2>Who should use this template</h2>
+
+<ul>
+<li>Theme sellers handling pre-sales questions</li>
+<li>Agencies qualifying project inquiries</li>
+<li>SaaS teams routing support vs sales via form field logic</li>
+<li>Any HubSpot site needing a professional, on-brand contact experience</li>
+</ul>
+
+<h2>Customization ideas</h2>
+
+<ul>
+<li>Add hidden UTM fields to forms for campaign attribution</li>
+<li>Replace Live Chat card with Slack Connect or Intercom if integrated</li>
+<li>Embed HubSpot meetings link as fourth method for demo-heavy teams</li>
+<li>Localize hours for global support coverage</li>
+</ul>
+
+<h2>Editing the Contact template in the HubSpot page editor</h2>
+
+<p>The Contact page is straightforward—three sections—but form configuration requires careful HubSpot setup. Follow this workflow:</p>
+
+<ol>
+<li><strong>Create the page</strong> — Website Pages → Create → Website page.</li>
+<li><strong>Assign Contact template</strong> — Select "Contact" from Aura theme templates. DnD area labeled Contact loads three sections.</li>
+<li><strong>Edit the hero</strong> — Update headline and subheading with response time promise ("We reply within one business day").</li>
+<li><strong>Configure the Contact module</strong> — This is the critical step. In the left column form field, open the HubSpot form picker and select your production form—not a test form with extra fields.</li>
+<li><strong>Set contact methods</strong> — Edit the four method cards: Email (mailto: link), Live Chat (chat widget URL or Intercom link), Phone (tel: link), Office (Google Maps link to address).</li>
+<li><strong>Update business hours</strong> — Edit the hours card with accurate timezone (e.g., "Mon–Fri, 9am–6pm EST"). Include holiday closures if relevant.</li>
+<li><strong>Customize FAQ</strong> — Rewrite four accordion items for your actual support policies, demo scheduling process, and custom development availability.</li>
+<li><strong>Test form submission</strong> — Submit a test on the published page URL, not preview mode. Confirm CRM record creation and notification workflow.</li>
+</ol>
+
+<h2>Mobile and responsive behavior on the Contact template</h2>
+
+<p>Contact pages must work flawlessly on mobile—many visitors tap "Contact" from mobile navigation after failing to find answers elsewhere.</p>
+
+<p><strong>Hero:</strong> Centered layout with comfortable padding. Subheading about response times visible without scroll on most phones.</p>
+
+<p><strong>Contact module (two-column):</strong> On desktop, form left and methods right. On tablet and mobile, columns stack—form typically appears first to capture intent before visitors choose alternate channels. Form fields expand to full width. HubSpot form styling from <code>aura-hubspot-forms.css</code> ensures inputs meet minimum 44px tap height.</p>
+
+<p><strong>Contact method cards:</strong> Four cards reflow from 2×2 grid to single column. Phone and email links trigger native mobile actions (tel:, mailto:).</p>
+
+<p><strong>Business hours card:</strong> Full width below method cards on mobile. Timezone text remains visible—critical for global visitors.</p>
+
+<p><strong>FAQ:</strong> Two-column desktop becomes single column on mobile. Accordion headers sized for thumb interaction.</p>
+
+<h2>Theme Settings fields that affect the Contact page</h2>
+
+<p>Contact page trust depends on visual consistency with the rest of your site—forms that look alien destroy credibility.</p>
+
+<p><strong>Colors:</strong> Form field borders, focus rings, and submit buttons inherit primary accent and neutral border tokens. Error states use semantic error color from theme palette. Method card icons use accent color for visual hierarchy.</p>
+
+<p><strong>Typography:</strong> Form labels and input text use body font token. Section headings (form heading, FAQ title) use heading scale. Maintain 16px minimum input font size on mobile to prevent iOS zoom-on-focus.</p>
+
+<p><strong>Buttons:</strong> Form submit button uses primary button token—same as hero CTAs site-wide. Hover and focus states match accessibility guidelines.</p>
+
+<h2>Extended module field reference for the Contact template</h2>
+
+<p><strong>Aura Hero (centered):</strong> Badge optional, headline, subheading, no CTA buttons by default.</p>
+
+<p><strong>Aura Contact module:</strong> Form column—section heading, HubSpot form picker (required), optional form description. Methods column—method repeater (icon selector, label, detail text, link URL), business hours heading, hours repeater (day range, time range), timezone text field.</p>
+
+<p><strong>Aura FAQ module:</strong> Section heading, question repeater, two-column layout (collapses on mobile), style variant.</p>
+
+<h2>Common mistakes to avoid on your Contact page</h2>
+
+<ul>
+<li><strong>Test form left in production</strong> — Preview forms with debug fields confuse visitors and pollute CRM. Swap to production form before launch.</li>
+<li><strong>No confirmation after submit</strong> — Configure thank-you message or redirect. Silent submits feel broken.</li>
+<li><strong>Dead phone numbers or emails</strong> — Method cards with wrong contact info erode trust instantly. Audit quarterly.</li>
+<li><strong>Missing timezone on hours</strong> — "9am–5pm" without timezone frustrates global prospects.</li>
+<li><strong>Form with too many required fields</strong> — Contact inquiries drop with every additional required field. Name, email, message often suffices.</li>
+<li><strong>FAQ duplicating Documentation</strong> — FAQ should answer top five pre-sales questions, not replicate your entire help center.</li>
+<li><strong>Ignoring GDPR/consent</strong> — EU visitors need lawful basis fields. Configure in HubSpot form settings.</li>
+</ul>
+
+<h2>Persona-specific use cases</h2>
+
+<p><strong>For marketers:</strong> Contact page is high-intent—add to smart lists when form submits. Route forms by hidden field (inquiry type: sales vs support). Track form conversion rate vs page views. Run retargeting to visitors who viewed Contact but did not submit. Link from email signatures and campaign CTAs with UTM parameters captured via hidden fields.</p>
+
+<p><strong>For developers:</strong> Form styling is centralized in <code>aura-hubspot-forms.css</code>—changes propagate to Contact and Lead Capture modules. Do not inline form styles in module templates. If custom form fields are needed, create them in HubSpot form editor; Aura styling applies automatically. Test form embed across Content Security Policy settings if your org restricts third-party scripts.</p>
+
+<p><strong>For agency owners:</strong> Contact page qualifies project inquiries before calls. Configure form with project budget, timeline, and service interest fields. Route to correct producer via HubSpot workflow. Method cards showcase white-glove accessibility—direct email to partner, not generic info@. Link FAQ answers about custom work to Services page. Hours card sets boundary expectations for client communication.</p>
+
+<h2>Additional SEO and internal linking guidance</h2>
+
+<p>Contact pages rank for branded queries and local intent ("HubSpot agency contact," "[city] web development contact"). Include NAP (name, address, phone) consistent with Google Business Profile. The existing link to the Services template guide demonstrates blog cross-linking; on your live site, link FAQ answers about custom development to Services, and form thank-you pages to case studies or pricing.</p>
+
+<p>Meta description should mention channels and response time. Add internal links from footer, header, About page CTA, and Services CTA banner—all pointing to Contact with varied anchor text ("Get in touch," "Start a project," "Contact our team").</p>
+
+<h2>Form routing and team workflow configuration</h2>
+
+<p>Contact page efficiency depends on backend routing, not just front-end design. Create separate HubSpot forms for sales vs support if inquiry types differ—or use single form with "How can we help?" dropdown triggering workflow branches. Sales branch: assign owner, create deal, send Slack alert. Support branch: create ticket, assign tier-1 queue, send auto-reply with documentation links. Set response SLA in internal docs matching hero subheading promise. Review unassigned submissions weekly—routing failures silently kill leads. Connect Live Chat card to actual coverage hours; disable or hide card when chat offline to prevent frustration.</p>
+
+<h2>Measuring Contact page effectiveness</h2>
+
+<p>Track form conversion rate (submissions / page views)—benchmark 5–15% for B2B depending on traffic intent. Monitor method card click rates: high phone clicks with low form submits may indicate form friction—reduce fields. FAQ expansion rate identifies content gaps; questions expanded most often deserve permanent documentation pages. Compare Contact page performance for organic vs paid vs direct traffic. Branded organic visitors convert highest; cold paid traffic may need dedicated landing pages instead. Survey closed-won customers: "How did you first contact us?" to validate channel investments.</p>
+
+<h2>Final word</h2>
+
+<p>The Aura Contact page template respects a simple truth: people reaching out are your highest-intent traffic. Honor that intent with a form that works, channels that match their preference, hours that set honest expectations, and FAQ that answers before they wait. Three sections. Zero fluff. Maximum clarity.</p>

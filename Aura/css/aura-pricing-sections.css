@@ -1,0 +1,41 @@
+/* Pricing page — full-width DnD resets and section spacing */
+
+#hs_cos_wrapper_pricing-main .dnd-section,
+#hs_cos_wrapper_pricing-main .dnd-section[class*="padding"],
+#hs_cos_wrapper_pricing-main > .row-fluid-wrapper,
+#hs_cos_wrapper_pricing-main .row-fluid-wrapper {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#hs_cos_wrapper_pricing-main .dnd-section > .row-fluid-wrapper,
+#hs_cos_wrapper_pricing-main .dnd-section > .row-fluid,
+#hs_cos_wrapper_pricing-main .dnd-section .row-fluid-wrapper,
+#hs_cos_wrapper_pricing-main .dnd-section .row-fluid,
+#hs_cos_wrapper_pricing-main .dnd-section .span12 {
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: none !important;
+}
+
+#hs_cos_wrapper_pricing-main .aura-hero,
+#hs_cos_wrapper_pricing-main .aura-pricing,
+#hs_cos_wrapper_pricing-main .aura-pricing-includes,
+#hs_cos_wrapper_pricing-main .aura-pricing-enterprise,
+#hs_cos_wrapper_pricing-main .aura-faq {
+  margin: 0 !important;
+}
+
+#hs_cos_wrapper_pricing-main .aura-cta--full_bleed {
+  margin: 0 !important;
+}
+
+@media (max-width: 991px) {
+
+  #hs_cos_wrapper_pricing-main .aura-pricing__grid {
+    max-width: 28rem;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
+

@@ -1,0 +1,182 @@
+[
+  {
+    "id": "styles",
+    "name": "styles",
+    "label": "Styles",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "id": "styles.columns",
+        "name": "columns",
+        "label": "Columns",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "choices": [
+          [
+            "1",
+            "1 Column"
+          ],
+          [
+            "2",
+            "2 Columns"
+          ]
+        ],
+        "multiple": false,
+        "reordering_enabled": true,
+        "preset": null,
+        "type": "choice",
+        "display_width": null,
+        "default": "1"
+      },
+      {
+        "id": "styles.background_color",
+        "name": "background_color",
+        "label": "Section Background",
+        "required": false,
+        "locked": false,
+        "type": "color",
+        "display_width": null,
+        "default": {
+          "color": "#FFFBF5",
+          "opacity": 100
+        },
+        "inherited_value": {
+          "property_value_paths": {
+            "color": "theme.global_colors.surfaces.background.color"
+          }
+        }
+      }
+    ],
+    "tab": "STYLE",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null
+  },
+  {
+    "id": "badge",
+    "name": "badge",
+    "label": "Badge",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": ""
+  },
+  {
+    "id": "badge_style",
+    "name": "badge_style",
+    "label": "Badge Style",
+    "required": false,
+    "locked": false,
+    "display": "select",
+    "choices": [
+      [
+        "aura-badge--outline",
+        "Outline"
+      ],
+      [
+        "aura-badge--gradient",
+        "Gradient"
+      ]
+    ],
+    "multiple": false,
+    "reordering_enabled": true,
+    "preset": null,
+    "type": "choice",
+    "display_width": null,
+    "default": "aura-badge--outline"
+  },
+  {
+    "id": "heading",
+    "name": "heading",
+    "label": "Heading",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Frequently Asked Questions"
+  },
+  {
+    "id": "subheading",
+    "name": "subheading",
+    "label": "Subheading",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Everything you need to know about the HubSpot theme."
+  },
+  {
+    "id": "faqs",
+    "name": "faqs",
+    "label": "FAQ Items",
+    "required": false,
+    "locked": false,
+    "occurrence": {
+      "min": 1,
+      "max": 20,
+      "sorting_label_field": null,
+      "default": 6
+    },
+    "children": [
+      {
+        "id": "faqs.question",
+        "name": "question",
+        "label": "Question",
+        "required": true,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "What is included in the theme package?"
+      },
+      {
+        "id": "faqs.answer",
+        "name": "answer",
+        "label": "Answer",
+        "required": false,
+        "locked": false,
+        "type": "richtext",
+        "display_width": null,
+        "default": "<p>The theme includes a complete design system with 50 custom modules, 20+ pre-built page templates, comprehensive documentation, and all source files.</p>"
+      }
+    ],
+    "tab": "CONTENT",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null,
+    "default": [
+      {
+        "question": "What is included in the theme package?",
+        "answer": "<p>The theme includes a complete design system with 50 custom modules, 20+ pre-built page templates, comprehensive documentation, and all source files. You get full access to customize every aspect of the theme to match your brand.</p>"
+      },
+      {
+        "question": "Is this theme compatible with HubSpot CMS?",
+        "answer": "<p>Yes, this theme is specifically designed for the HubSpot CMS platform. It follows all HubSpot best practices and utilizes HubL templating language for maximum flexibility and performance.</p>"
+      },
+      {
+        "question": "Can I customize the colors and fonts?",
+        "answer": "<p>Absolutely! The theme is built with a comprehensive design token system, making it incredibly easy to customize colors, fonts, spacing, and all other design elements through global variables.</p>"
+      },
+      {
+        "question": "Do you offer support and updates?",
+        "answer": "<p>Yes, all plans include support and documentation access. Professional and Enterprise plans include priority support and regular updates to ensure compatibility and add new features.</p>"
+      },
+      {
+        "question": "Can I use this theme for client projects?",
+        "answer": "<p>The Professional and Enterprise plans include developer licenses that allow you to use the theme for client projects. The Starter plan is for single-site use only.</p>"
+      },
+      {
+        "question": "Is the theme mobile responsive?",
+        "answer": "<p>Yes, every component and template is fully responsive and optimized for all devices, from mobile phones to large desktop screens.</p>"
+      }
+    ]
+  }
+]

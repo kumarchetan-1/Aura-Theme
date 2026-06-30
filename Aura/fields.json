@@ -1,0 +1,876 @@
+[
+  {
+    "label": "Primary Color",
+    "name": "primary_color",
+    "type": "color",
+    "visibility": { "hidden_subfields": { "opacity": true } },
+    "default": { "color": "#F97316" }
+  },
+  {
+    "label": "Secondary Color",
+    "name": "secondary_color",
+    "type": "color",
+    "visibility": { "hidden_subfields": { "opacity": true } },
+    "default": { "color": "#14B8A6" }
+  },
+  {
+    "label": "Heading Font",
+    "name": "heading_font",
+    "type": "font",
+    "load_external_fonts": true,
+    "visibility": { "hidden_subfields": { "size": true, "styles": true } },
+    "default": { "font": "Sora", "font_set": "GOOGLE", "color": "#292524" }
+  },
+  {
+    "label": "Body Font",
+    "name": "body_font",
+    "type": "font",
+    "load_external_fonts": true,
+    "visibility": { "hidden_subfields": { "size": true, "styles": true } },
+    "default": { "font": "Inter", "font_set": "GOOGLE", "color": "#57534E" }
+  },
+  {
+    "label": "Website Header",
+    "name": "header",
+    "type": "group",
+    "children": [
+      {
+        "label": "Enable Sticky Header",
+        "name": "sticky",
+        "type": "boolean",
+        "default": true,
+        "display": "toggle"
+      },
+      {
+        "label": "Background Color",
+        "name": "background_color",
+        "type": "color",
+        "default": { "color": "#FFFBF5", "opacity": 100 },
+        "inherited_value": {
+          "property_value_paths": {
+            "color": "theme.global_colors.surfaces.background.color"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Layout",
+    "name": "layout",
+    "type": "group",
+    "children": [
+      {
+        "label": "Content Width (px)",
+        "name": "content_width",
+        "type": "number",
+        "display": "slider",
+        "min": 960,
+        "max": 1440,
+        "default": 1280
+      },
+      {
+        "label": "Small Container (px)",
+        "name": "container_sm",
+        "type": "number",
+        "display": "slider",
+        "min": 480,
+        "max": 800,
+        "default": 640
+      },
+      {
+        "label": "Default Container (px)",
+        "name": "container_default",
+        "type": "number",
+        "display": "slider",
+        "min": 960,
+        "max": 1280,
+        "default": 1140
+      },
+      {
+        "label": "Section Padding Y (px)",
+        "name": "section_padding",
+        "type": "number",
+        "display": "slider",
+        "min": 48,
+        "max": 128,
+        "default": 96
+      },
+      {
+        "label": "Content Gap (px)",
+        "name": "content_gap",
+        "type": "number",
+        "display": "slider",
+        "min": 16,
+        "max": 64,
+        "default": 24
+      }
+    ]
+  },
+  {
+    "label": "Global Colors",
+    "name": "global_colors",
+    "type": "group",
+    "children": [
+      {
+        "label": "Primary Colors",
+        "name": "primary_colors",
+        "type": "group",
+        "children": [
+          {
+            "label": "Primary",
+            "name": "primary",
+            "type": "color",
+            "visibility": { "hidden_subfields": { "opacity": true } },
+            "default": { "color": "#F97316" },
+            "inherited_value": {
+              "property_value_paths": { "color": "theme.primary_color.color" }
+            }
+          },
+          {
+            "label": "Primary Hover",
+            "name": "primary_hover",
+            "type": "color",
+            "visibility": { "hidden_subfields": { "opacity": true } },
+            "default": { "color": "#EA580C" }
+          }
+        ]
+      },
+      {
+        "label": "Secondary Colors",
+        "name": "secondary_colors",
+        "type": "group",
+        "children": [
+          {
+            "label": "Secondary",
+            "name": "secondary",
+            "type": "color",
+            "visibility": { "hidden_subfields": { "opacity": true } },
+            "default": { "color": "#14B8A6" },
+            "inherited_value": {
+              "property_value_paths": { "color": "theme.secondary_color.color" }
+            }
+          },
+          {
+            "label": "Secondary Hover",
+            "name": "secondary_hover",
+            "type": "color",
+            "visibility": { "hidden_subfields": { "opacity": true } },
+            "default": { "color": "#0D9488" }
+          }
+        ]
+      },
+      {
+        "label": "Brand Accent Palette",
+        "name": "brand_palette",
+        "type": "group",
+        "children": [
+          { "label": "Brand Accent 1", "name": "brand_accent_1", "type": "color", "visibility": { "hidden_subfields": { "opacity": true } }, "default": { "color": "#EF4444" } },
+          { "label": "Brand Accent 2", "name": "brand_accent_2", "type": "color", "visibility": { "hidden_subfields": { "opacity": true } }, "default": { "color": "#F97316" } },
+          { "label": "Brand Accent 3", "name": "brand_accent_3", "type": "color", "visibility": { "hidden_subfields": { "opacity": true } }, "default": { "color": "#F59E0B" } },
+          { "label": "Brand Accent 4", "name": "brand_accent_4", "type": "color", "visibility": { "hidden_subfields": { "opacity": true } }, "default": { "color": "#EAB308" } },
+          { "label": "Brand Accent 5", "name": "brand_accent_5", "type": "color", "visibility": { "hidden_subfields": { "opacity": true } }, "default": { "color": "#22C55E" } },
+          { "label": "Brand Accent 6", "name": "brand_accent_6", "type": "color", "visibility": { "hidden_subfields": { "opacity": true } }, "default": { "color": "#14B8A6" } },
+          { "label": "Brand Accent 7", "name": "brand_accent_7", "type": "color", "visibility": { "hidden_subfields": { "opacity": true } }, "default": { "color": "#FB923C" } }
+        ]
+      },
+      {
+        "label": "Surfaces & Text",
+        "name": "surfaces",
+        "type": "group",
+        "children": [
+          { "label": "Background", "name": "background", "type": "color", "visibility": { "hidden_subfields": { "opacity": true } }, "default": { "color": "#FFFBF5" } },
+          { "label": "Surface", "name": "surface", "type": "color", "visibility": { "hidden_subfields": { "opacity": true } }, "default": { "color": "#FFF8F0" } },
+          { "label": "Section Alternate", "name": "section_dark", "type": "color", "visibility": { "hidden_subfields": { "opacity": true } }, "default": { "color": "#FFFFFF" } },
+          { "label": "Card", "name": "card", "type": "color", "visibility": { "hidden_subfields": { "opacity": true } }, "default": { "color": "#FFFFFF" } },
+          { "label": "Text Primary", "name": "text", "type": "color", "visibility": { "hidden_subfields": { "opacity": true } }, "default": { "color": "#292524" } },
+          { "label": "Text Secondary", "name": "text_secondary", "type": "color", "visibility": { "hidden_subfields": { "opacity": true } }, "default": { "color": "#78716C" } },
+          { "label": "Text Muted", "name": "text_muted", "type": "color", "visibility": { "hidden_subfields": { "opacity": true } }, "default": { "color": "#A8A29E" } },
+          { "label": "Border", "name": "border", "type": "color", "visibility": { "hidden_subfields": { "opacity": true } }, "default": { "color": "#E7E5E4" } },
+          { "label": "Input Background", "name": "input_bg", "type": "color", "visibility": { "hidden_subfields": { "opacity": true } }, "default": { "color": "#FFF8F0" } }
+        ]
+      },
+      {
+        "label": "Status Colors",
+        "name": "status_colors",
+        "type": "group",
+        "children": [
+          { "label": "Accent", "name": "accent", "type": "color", "visibility": { "hidden_subfields": { "opacity": true } }, "default": { "color": "#EF4444" } },
+          { "label": "Highlight", "name": "highlight", "type": "color", "visibility": { "hidden_subfields": { "opacity": true } }, "default": { "color": "#EAB308" } },
+          { "label": "Success", "name": "success", "type": "color", "visibility": { "hidden_subfields": { "opacity": true } }, "default": { "color": "#22C55E" } },
+          { "label": "Warning", "name": "warning", "type": "color", "visibility": { "hidden_subfields": { "opacity": true } }, "default": { "color": "#F59E0B" } },
+          { "label": "Danger", "name": "danger", "type": "color", "visibility": { "hidden_subfields": { "opacity": true } }, "default": { "color": "#EF4444" } }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Typography",
+    "name": "typography",
+    "type": "group",
+    "children": [
+      {
+        "label": "Base Font Size (px)",
+        "name": "base_size",
+        "type": "number",
+        "display": "slider",
+        "min": 14,
+        "max": 20,
+        "default": 16
+      },
+      {
+        "label": "Heading Weight",
+        "name": "heading_weight",
+        "type": "choice",
+        "choices": [["600", "Semibold"], ["700", "Bold"], ["800", "Extra Bold"]],
+        "default": "700"
+      },
+      {
+        "label": "Body Line Height",
+        "name": "body_line_height",
+        "type": "choice",
+        "choices": [["1.5", "Compact"], ["1.6", "Normal"], ["1.7", "Relaxed"]],
+        "default": "1.7"
+      },
+      {
+        "label": "Heading Scale",
+        "name": "heading_scale",
+        "type": "group",
+        "children": [
+          { "label": "H1 (rem)", "name": "h1", "type": "number", "display": "slider", "min": 2, "max": 4, "default": 3 },
+          { "label": "H2 (rem)", "name": "h2", "type": "number", "display": "slider", "min": 1.5, "max": 3, "default": 2.25 },
+          { "label": "H3 (rem)", "name": "h3", "type": "number", "display": "slider", "min": 1.25, "max": 2.5, "default": 1.875 },
+          { "label": "H4 (rem)", "name": "h4", "type": "number", "display": "slider", "min": 1, "max": 2, "default": 1.5 },
+          { "label": "H5 (rem)", "name": "h5", "type": "number", "display": "slider", "min": 1, "max": 1.5, "default": 1.25 },
+          { "label": "H6 (rem)", "name": "h6", "type": "number", "display": "slider", "min": 1, "max": 1.25, "default": 1.125 }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Spacing & Radius",
+    "name": "spacing_radius",
+    "type": "group",
+    "children": [
+      {
+        "label": "Base Unit (px)",
+        "name": "base_unit",
+        "type": "number",
+        "display": "slider",
+        "min": 4,
+        "max": 8,
+        "default": 8
+      },
+      {
+        "label": "Border Radius",
+        "name": "border_radius",
+        "type": "group",
+        "children": [
+          { "label": "Small (px)", "name": "sm", "type": "number", "display": "slider", "min": 2, "max": 12, "default": 6 },
+          { "label": "Medium (px)", "name": "md", "type": "number", "display": "slider", "min": 4, "max": 20, "default": 12 },
+          { "label": "Large (px)", "name": "lg", "type": "number", "display": "slider", "min": 8, "max": 32, "default": 20 },
+          { "label": "Extra Large (px)", "name": "xl", "type": "number", "display": "slider", "min": 16, "max": 48, "default": 32 }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Shadows",
+    "name": "shadows",
+    "type": "group",
+    "children": [
+      {
+        "label": "Card Shadow",
+        "name": "card_shadow",
+        "type": "choice",
+        "choices": [["shadow_1", "Soft"], ["shadow_2", "Medium"], ["shadow_3", "Strong"]],
+        "default": "shadow_1"
+      },
+      {
+        "label": "Shadow 1",
+        "name": "shadow_1",
+        "type": "group",
+        "children": [
+          { "label": "Blur (px)", "name": "blur", "type": "number", "display": "slider", "min": 0, "max": 40, "default": 6 },
+          { "label": "Y Offset (px)", "name": "y", "type": "number", "display": "slider", "min": 0, "max": 20, "default": 2 }
+        ]
+      },
+      {
+        "label": "Shadow 2",
+        "name": "shadow_2",
+        "type": "group",
+        "children": [
+          { "label": "Blur (px)", "name": "blur", "type": "number", "display": "slider", "min": 0, "max": 40, "default": 15 },
+          { "label": "Y Offset (px)", "name": "y", "type": "number", "display": "slider", "min": 0, "max": 20, "default": 10 }
+        ]
+      },
+      {
+        "label": "Shadow 3",
+        "name": "shadow_3",
+        "type": "group",
+        "children": [
+          { "label": "Blur (px)", "name": "blur", "type": "number", "display": "slider", "min": 0, "max": 50, "default": 25 },
+          { "label": "Y Offset (px)", "name": "y", "type": "number", "display": "slider", "min": 0, "max": 30, "default": 20 }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Buttons",
+    "name": "buttons",
+    "type": "group",
+    "children": [
+      {
+        "label": "Primary Button",
+        "name": "primary_button",
+        "type": "group",
+        "children": [
+          {
+            "label": "Background",
+            "name": "background_color",
+            "type": "color",
+            "default": { "opacity": 100 },
+            "inherited_value": { "property_value_paths": { "color": "theme.global_colors.primary_colors.primary.color" } }
+          },
+          { "label": "Text Color", "name": "text_color", "type": "color", "visibility": { "hidden_subfields": { "opacity": true } }, "default": { "color": "#FFFFFF" } },
+          { "label": "Border Radius (px)", "name": "border_radius", "type": "number", "display": "slider", "min": 0, "max": 32, "default": 12 },
+          { "label": "Padding X (px)", "name": "padding_x", "type": "number", "display": "slider", "min": 12, "max": 48, "default": 28 },
+          { "label": "Padding Y (px)", "name": "padding_y", "type": "number", "display": "slider", "min": 8, "max": 24, "default": 14 },
+          { "label": "Hover Background", "name": "background_hover", "type": "color", "visibility": { "hidden_subfields": { "opacity": true } }, "default": { "color": "#EA580C" } }
+        ]
+      },
+      {
+        "label": "Secondary Button",
+        "name": "secondary_button",
+        "type": "group",
+        "children": [
+          {
+            "label": "Background",
+            "name": "background_color",
+            "type": "color",
+            "default": { "opacity": 100 },
+            "inherited_value": { "property_value_paths": { "color": "theme.secondary_color.color" } }
+          },
+          { "label": "Text Color", "name": "text_color", "type": "color", "visibility": { "hidden_subfields": { "opacity": true } }, "default": { "color": "#FFFFFF" } },
+          { "label": "Border Radius (px)", "name": "border_radius", "type": "number", "display": "slider", "min": 0, "max": 32, "default": 12 },
+          { "label": "Padding X (px)", "name": "padding_x", "type": "number", "display": "slider", "min": 12, "max": 48, "default": 28 },
+          { "label": "Padding Y (px)", "name": "padding_y", "type": "number", "display": "slider", "min": 8, "max": 24, "default": 14 }
+        ]
+      },
+      {
+        "label": "Outline Button",
+        "name": "outline_button",
+        "type": "group",
+        "children": [
+          { "label": "Border Color", "name": "border_color", "type": "color", "visibility": { "hidden_subfields": { "opacity": true } }, "default": { "color": "#F97316" }, "inherited_value": { "property_value_paths": { "color": "theme.primary_color.color" } } },
+          { "label": "Text Color", "name": "text_color", "type": "color", "visibility": { "hidden_subfields": { "opacity": true } }, "default": { "color": "#F97316" }, "inherited_value": { "property_value_paths": { "color": "theme.primary_color.color" } } },
+          { "label": "Border Width (px)", "name": "border_width", "type": "number", "display": "slider", "min": 1, "max": 4, "default": 2 },
+          { "label": "Border Radius (px)", "name": "border_radius", "type": "number", "display": "slider", "min": 0, "max": 32, "default": 12 }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Cards",
+    "name": "cards",
+    "type": "group",
+    "children": [
+      {
+        "label": "Background",
+        "name": "background_color",
+        "type": "color",
+        "default": { "color": "#FFFFFF", "opacity": 100 },
+        "inherited_value": { "property_value_paths": { "color": "theme.global_colors.surfaces.card.color" } }
+      },
+      {
+        "label": "Border Color",
+        "name": "border_color",
+        "type": "color",
+        "visibility": { "hidden_subfields": { "opacity": true } },
+        "default": { "color": "#E7E5E4" },
+        "inherited_value": { "property_value_paths": { "color": "theme.global_colors.surfaces.border.color" } }
+      },
+      { "label": "Border Width (px)", "name": "border_width", "type": "number", "display": "slider", "min": 0, "max": 4, "default": 1 },
+      { "label": "Corner Radius (px)", "name": "border_radius", "type": "number", "display": "slider", "min": 0, "max": 48, "default": 12 },
+      { "label": "Padding (px)", "name": "padding", "type": "number", "display": "slider", "min": 16, "max": 48, "default": 24 },
+      {
+        "label": "Hover Effect",
+        "name": "hover_effect",
+        "type": "choice",
+        "choices": [["float", "Float"], ["none", "None"]],
+        "default": "float"
+      },
+      {
+        "label": "Card Shadow Preset",
+        "name": "card_shadows",
+        "type": "choice",
+        "choices": [["shadow_1", "Shadow 1"], ["shadow_2", "Shadow 2"], ["shadow_3", "Shadow 3"], ["none", "None"]],
+        "default": "shadow_1"
+      }
+    ]
+  },
+  {
+    "label": "Forms",
+    "name": "forms",
+    "type": "group",
+    "children": [
+      {
+        "label": "Label Color",
+        "name": "label_color",
+        "type": "color",
+        "visibility": { "hidden_subfields": { "opacity": true } },
+        "default": { "color": "#292524" },
+        "inherited_value": { "property_value_paths": { "color": "theme.global_colors.surfaces.text.color" } }
+      },
+      {
+        "label": "Field Background",
+        "name": "field_background",
+        "type": "color",
+        "default": { "opacity": 100 },
+        "inherited_value": { "property_value_paths": { "color": "theme.global_colors.surfaces.input_bg.color" } }
+      },
+      {
+        "label": "Field Border Color",
+        "name": "field_border_color",
+        "type": "color",
+        "visibility": { "hidden_subfields": { "opacity": true } },
+        "default": { "color": "#E7E5E4" },
+        "inherited_value": { "property_value_paths": { "color": "theme.global_colors.surfaces.border.color" } }
+      },
+      {
+        "label": "Focus Ring Color",
+        "name": "focus_color",
+        "type": "color",
+        "visibility": { "hidden_subfields": { "opacity": true } },
+        "default": { "color": "#F97316" },
+        "inherited_value": { "property_value_paths": { "color": "theme.global_colors.primary_colors.primary.color" } }
+      },
+      { "label": "Field Radius (px)", "name": "field_radius", "type": "number", "display": "slider", "min": 0, "max": 24, "default": 12 }
+    ]
+  },
+  {
+    "label": "Tables",
+    "name": "tables",
+    "type": "group",
+    "children": [
+      {
+        "label": "Header Style",
+        "name": "header_style",
+        "type": "choice",
+        "choices": [["solid", "Solid fill"], ["gradient", "Gradient"], ["minimal", "Minimal underline"]],
+        "default": "solid"
+      },
+      {
+        "label": "Header Background",
+        "name": "header_background",
+        "type": "color",
+        "default": { "opacity": 100 },
+        "inherited_value": { "property_value_paths": { "color": "theme.global_colors.primary_colors.primary.color" } }
+      },
+      {
+        "label": "Header Text Color",
+        "name": "header_text_color",
+        "type": "color",
+        "visibility": { "hidden_subfields": { "opacity": true } },
+        "default": { "color": "#FFFFFF" }
+      },
+      {
+        "label": "Cell Background",
+        "name": "cell_background",
+        "type": "color",
+        "default": { "color": "#FFFFFF", "opacity": 100 },
+        "inherited_value": { "property_value_paths": { "color": "theme.global_colors.surfaces.card.color" } }
+      },
+      {
+        "label": "Cell Text Color",
+        "name": "cell_text_color",
+        "type": "color",
+        "default": { "opacity": 100 },
+        "inherited_value": { "property_value_paths": { "color": "theme.global_colors.surfaces.text_secondary.color" } }
+      },
+      {
+        "label": "Border Color",
+        "name": "border_color",
+        "type": "color",
+        "visibility": { "hidden_subfields": { "opacity": true } },
+        "default": { "color": "#E7E5E4" },
+        "inherited_value": { "property_value_paths": { "color": "theme.global_colors.surfaces.border.color" } }
+      },
+      {
+        "label": "Striped Rows",
+        "name": "striped_rows",
+        "type": "boolean",
+        "display": "toggle",
+        "default": true
+      },
+      {
+        "label": "Stripe Background",
+        "name": "stripe_background",
+        "type": "color",
+        "default": { "color": "#FFF8F0", "opacity": 100 },
+        "inherited_value": { "property_value_paths": { "color": "theme.global_colors.surfaces.surface.color" } }
+      },
+      {
+        "label": "Row Hover Highlight",
+        "name": "row_hover",
+        "type": "boolean",
+        "display": "toggle",
+        "default": true
+      },
+      {
+        "label": "Border Width (px)",
+        "name": "border_width",
+        "type": "number",
+        "display": "slider",
+        "min": 0,
+        "max": 2,
+        "default": 1
+      },
+      {
+        "label": "Corner Radius (px)",
+        "name": "border_radius",
+        "type": "number",
+        "display": "slider",
+        "min": 0,
+        "max": 24,
+        "default": 12
+      },
+      {
+        "label": "Cell Padding (px)",
+        "name": "cell_padding",
+        "type": "number",
+        "display": "slider",
+        "min": 8,
+        "max": 24,
+        "default": 14
+      }
+    ]
+  },
+  {
+    "label": "Blog",
+    "name": "blog",
+    "type": "group",
+    "children": [
+      {
+        "label": "Show blog article update date",
+        "name": "show_article_update_date",
+        "type": "boolean",
+        "display": "toggle",
+        "default": false,
+        "inline_help_text": "When enabled, blog posts display Published on and Updated on with their respective dates."
+      },
+      {
+        "label": "Blog Listing Filter Tags",
+        "name": "listing_filters",
+        "type": "group",
+        "children": [
+          {
+            "label": "Gap (px)",
+            "name": "gap",
+            "type": "number",
+            "display": "slider",
+            "min": 4,
+            "max": 32,
+            "default": 12
+          },
+          {
+            "label": "Padding X (px)",
+            "name": "padding_x",
+            "type": "number",
+            "display": "slider",
+            "min": 8,
+            "max": 40,
+            "default": 24
+          },
+          {
+            "label": "Padding Y (px)",
+            "name": "padding_y",
+            "type": "number",
+            "display": "slider",
+            "min": 6,
+            "max": 24,
+            "default": 12
+          },
+          {
+            "label": "Border Radius (px)",
+            "name": "border_radius",
+            "type": "number",
+            "display": "slider",
+            "min": 0,
+            "max": 999,
+            "default": 999
+          },
+          {
+            "label": "Border Width (px)",
+            "name": "border_width",
+            "type": "number",
+            "display": "slider",
+            "min": 0,
+            "max": 4,
+            "default": 1
+          },
+          {
+            "label": "Font Size",
+            "name": "font_size",
+            "type": "choice",
+            "choices": [["sm", "Small"], ["base", "Base"], ["lg", "Large"]],
+            "default": "base"
+          },
+          {
+            "label": "Font Weight",
+            "name": "font_weight",
+            "type": "choice",
+            "choices": [["400", "Regular"], ["500", "Medium"], ["600", "Semibold"], ["700", "Bold"]],
+            "default": "500"
+          },
+          {
+            "label": "Background",
+            "name": "background",
+            "type": "color",
+            "default": { "color": "#FFF8F0", "opacity": 100 },
+            "inherited_value": {
+              "property_value_paths": { "color": "theme.global_colors.surfaces.surface.color" }
+            }
+          },
+          {
+            "label": "Text",
+            "name": "text",
+            "type": "color",
+            "visibility": { "hidden_subfields": { "opacity": true } },
+            "default": { "color": "#292524" },
+            "inherited_value": {
+              "property_value_paths": { "color": "theme.global_colors.surfaces.text.color" }
+            }
+          },
+          {
+            "label": "Border",
+            "name": "border",
+            "type": "color",
+            "visibility": { "hidden_subfields": { "opacity": true } },
+            "default": { "color": "#E7E5E4" },
+            "inherited_value": {
+              "property_value_paths": { "color": "theme.global_colors.surfaces.border.color" }
+            }
+          },
+          {
+            "label": "Hover Background",
+            "name": "hover_background",
+            "type": "color",
+            "default": { "color": "#FEF0E2", "opacity": 100 }
+          },
+          {
+            "label": "Hover Text",
+            "name": "hover_text",
+            "type": "color",
+            "visibility": { "hidden_subfields": { "opacity": true } },
+            "default": { "color": "#EA580C" },
+            "inherited_value": {
+              "property_value_paths": { "color": "theme.global_colors.primary_colors.primary_hover.color" }
+            }
+          },
+          {
+            "label": "Active Background",
+            "name": "active_background",
+            "type": "color",
+            "default": { "color": "#F97316", "opacity": 100 },
+            "inherited_value": {
+              "property_value_paths": { "color": "theme.primary_color.color" }
+            }
+          },
+          {
+            "label": "Active Text",
+            "name": "active_text",
+            "type": "color",
+            "visibility": { "hidden_subfields": { "opacity": true } },
+            "default": { "color": "#FFFFFF" },
+            "inherited_value": {
+              "property_value_paths": { "color": "theme.global_colors.surfaces.card.color" }
+            }
+          },
+          {
+            "label": "Active Border",
+            "name": "active_border",
+            "type": "color",
+            "visibility": { "hidden_subfields": { "opacity": true } },
+            "default": { "color": "#F97316" },
+            "inherited_value": {
+              "property_value_paths": { "color": "theme.primary_color.color" }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Tags",
+        "name": "tags",
+        "type": "group",
+        "children": [
+          {
+            "label": "Border Radius (px)",
+            "name": "border_radius",
+            "type": "number",
+            "display": "slider",
+            "min": 0,
+            "max": 999,
+            "default": 999
+          },
+          {
+            "label": "Padding X (px)",
+            "name": "padding_x",
+            "type": "number",
+            "display": "slider",
+            "min": 8,
+            "max": 32,
+            "default": 16
+          },
+          {
+            "label": "Padding Y (px)",
+            "name": "padding_y",
+            "type": "number",
+            "display": "slider",
+            "min": 4,
+            "max": 20,
+            "default": 7
+          },
+          {
+            "label": "Font Size",
+            "name": "font_size",
+            "type": "choice",
+            "choices": [["xs", "Extra small"], ["sm", "Small"], ["base", "Base"]],
+            "default": "sm"
+          },
+          {
+            "label": "Font Weight",
+            "name": "font_weight",
+            "type": "choice",
+            "choices": [["500", "Medium"], ["600", "Semibold"], ["700", "Bold"]],
+            "default": "600"
+          },
+          {
+            "label": "Background Tint (%)",
+            "name": "tint_percent",
+            "type": "number",
+            "display": "slider",
+            "min": 0,
+            "max": 40,
+            "default": 15,
+            "inline_help_text": "Soft fill strength for topic-colored tags."
+          },
+          {
+            "label": "Border Tint (%)",
+            "name": "border_tint_percent",
+            "type": "number",
+            "display": "slider",
+            "min": 0,
+            "max": 50,
+            "default": 25
+          },
+          {
+            "label": "Tag Background Base",
+            "name": "background_base",
+            "type": "color",
+            "default": { "color": "#FFFFFF", "opacity": 100 },
+            "inherited_value": {
+              "property_value_paths": { "color": "theme.global_colors.surfaces.card.color" }
+            }
+          },
+          {
+            "label": "Featured Tag",
+            "name": "featured",
+            "type": "group",
+            "children": [
+              {
+                "label": "Uppercase Label",
+                "name": "uppercase",
+                "type": "boolean",
+                "display": "toggle",
+                "default": true
+              },
+              {
+                "label": "Letter Spacing (em)",
+                "name": "letter_spacing",
+                "type": "number",
+                "display": "text",
+                "min": 0,
+                "max": 0.2,
+                "step": 0.01,
+                "default": 0.08
+              },
+              {
+                "label": "Pulsing Dot",
+                "name": "show_pulse_dot",
+                "type": "boolean",
+                "display": "toggle",
+                "default": true
+              }
+            ]
+          },
+          {
+            "label": "Topic Accent Colors",
+            "name": "topics",
+            "type": "group",
+            "children": [
+              {
+                "label": "Topic Accent 1",
+                "name": "topic_accent_1",
+                "type": "color",
+                "visibility": { "hidden_subfields": { "opacity": true } },
+                "default": { "color": "#14B8A6" },
+                "inherited_value": {
+                  "property_value_paths": { "color": "theme.global_colors.brand_palette.brand_accent_6.color" }
+                }
+              },
+              {
+                "label": "Topic Accent 2",
+                "name": "topic_accent_2",
+                "type": "color",
+                "visibility": { "hidden_subfields": { "opacity": true } },
+                "default": { "color": "#14B8A6" },
+                "inherited_value": {
+                  "property_value_paths": { "color": "theme.secondary_color.color" }
+                }
+              },
+              {
+                "label": "Topic Accent 3",
+                "name": "topic_accent_3",
+                "type": "color",
+                "visibility": { "hidden_subfields": { "opacity": true } },
+                "default": { "color": "#22C55E" },
+                "inherited_value": {
+                  "property_value_paths": { "color": "theme.global_colors.status_colors.success.color" }
+                }
+              },
+              {
+                "label": "Default Background",
+                "name": "default_background",
+                "type": "color",
+                "default": { "color": "#FFF8F0", "opacity": 100 },
+                "inherited_value": {
+                  "property_value_paths": { "color": "theme.global_colors.surfaces.surface.color" }
+                }
+              },
+              {
+                "label": "Default Text",
+                "name": "default_text",
+                "type": "color",
+                "visibility": { "hidden_subfields": { "opacity": true } },
+                "default": { "color": "#78716C" },
+                "inherited_value": {
+                  "property_value_paths": { "color": "theme.global_colors.surfaces.text_secondary.color" }
+                }
+              },
+              {
+                "label": "Default Border",
+                "name": "default_border",
+                "type": "color",
+                "visibility": { "hidden_subfields": { "opacity": true } },
+                "default": { "color": "#E7E5E4" },
+                "inherited_value": {
+                  "property_value_paths": { "color": "theme.global_colors.surfaces.border.color" }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

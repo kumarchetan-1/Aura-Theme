@@ -1,0 +1,106 @@
+{% from '../../macros/aura-bg.html' import aura_section_background %}
+<section class="aura-team-values" aria-labelledby="aura-team-values-heading-{{ name }}">
+  <div class="aura-team-values__inner">
+    <header class="aura-team-values__header">
+      {% if module.badge %}
+        <span class="aura-badge {{ module.badge_style|default('aura-badge--outline') }}">{{ module.badge }}</span>
+      {% endif %}
+      {% if module.heading %}<h2 id="aura-team-values-heading-{{ name }}">{{ module.heading }}</h2>{% endif %}
+      {% if module.subheading %}<p>{{ module.subheading }}</p>{% endif %}
+    </header>
+    {% if module.values %}
+      <div class="aura-team-values__grid">
+        {% for value in module.values %}
+          <article class="aura-team-values__card aura-card-preset">
+            <div class="aura-team-values__number aura-gradient-primary" aria-hidden="true">
+              <span>{{ loop.index }}</span>
+            </div>
+            <h3>{{ value.title }}</h3>
+            {% if value.description %}<p>{{ value.description }}</p>{% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% require_css %}
+<style>
+  {% scope_css %}
+  .aura-team-values {
+    padding: var(--aura-section-padding) var(--aura-space-6);
+    background: {{ aura_section_background(module.styles, theme.global_colors.surfaces.section_dark.color) }};
+  }
+  .aura-team-values__inner {
+    max-width: var(--aura-container-lg);
+    margin: 0 auto;
+  }
+  .aura-team-values__header {
+    text-align: center;
+    max-width: 48rem;
+    margin: 0 auto var(--aura-space-16);
+  }
+  .aura-team-values__header .aura-badge { margin-bottom: var(--aura-space-6); }
+  .aura-team-values__header h2 {
+    font-family: var(--aura-font-heading);
+    font-size: var(--aura-text-4xl);
+    color: var(--aura-color-text);
+    margin: 0 0 var(--aura-space-6);
+  }
+  .aura-team-values__header p {
+    margin: 0;
+    font-size: var(--aura-text-xl);
+    color: var(--aura-color-text-secondary);
+    line-height: 1.7;
+  }
+  .aura-team-values__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--aura-space-8);
+  }
+  .aura-team-values__card {
+    text-align: center;
+    height: 100%;
+  }
+  .aura-team-values__number {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--aura-space-6);
+    color: var(--aura-color-card);
+  }
+  .aura-team-values__number span {
+    font-family: var(--aura-font-heading);
+    font-size: var(--aura-text-3xl);
+    font-weight: 700;
+    line-height: 1;
+  }
+  .aura-team-values__card h3 {
+    font-family: var(--aura-font-heading);
+    font-size: var(--aura-text-xl);
+    color: var(--aura-color-text);
+    margin: 0 0 var(--aura-space-3);
+  }
+  .aura-team-values__card p {
+    color: var(--aura-color-text-secondary);
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  @media (max-width: 991px) {
+    .aura-team-values__grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 575px) {
+    .aura-team-values {
+      padding: var(--aura-section-padding) var(--aura-space-4);
+    }
+    .aura-team-values__header { margin-bottom: var(--aura-space-12); }
+    .aura-team-values__grid { grid-template-columns: 1fr; }
+  }
+  {% end_scope_css %}
+</style>
+{% end_require_css %}

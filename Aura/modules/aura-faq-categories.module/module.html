@@ -1,0 +1,104 @@
+{% from '../../macros/aura-bg.html' import aura_section_background %}
+{% from '../../macros/aura-icon.html' import aura_icon %}
+<section class="aura-faq-categories" aria-labelledby="aura-faq-categories-heading-{{ name }}">
+  <div class="aura-faq-categories__inner">
+    <header class="aura-faq-categories__header">
+      <h2 id="aura-faq-categories-heading-{{ name }}">{{ module.heading }}</h2>
+      {% if module.subheading %}<p>{{ module.subheading }}</p>{% endif %}
+    </header>
+    <div class="aura-faq-categories__grid">
+      {% for item in module.categories %}
+        {% set href = item.link.url.href %}
+        {% if item.link.url.type is equalto "CONTENT" and item.link.url.content_id %}
+          {% set href = content_by_id(item.link.url.content_id).absolute_url %}
+        {% endif %}
+        <a href="{{ href|escape_url }}" class="aura-faq-categories__card aura-card-preset aura-card-preset--hover">
+          <div class="aura-faq-categories__icon aura-gradient-primary" aria-hidden="true">
+            {{ aura_icon(item.icon_type) }}
+          </div>
+          <h4>{{ item.title }}</h4>
+          <p>{{ item.article_count }} articles</p>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% require_css %}
+<style>
+  {% scope_css %}
+  .aura-faq-categories {
+    padding: var(--aura-section-padding) var(--aura-space-6);
+    background: {{ aura_section_background(module.styles, theme.global_colors.surfaces.background.color) }};
+  }
+  .aura-faq-categories__inner {
+    max-width: var(--aura-container-lg);
+    margin: 0 auto;
+  }
+  .aura-faq-categories__header {
+    text-align: center;
+    margin-bottom: var(--aura-space-16);
+  }
+  .aura-faq-categories__header h2 {
+    font-family: var(--aura-font-heading);
+    font-size: var(--aura-text-4xl);
+    color: var(--aura-color-text);
+    margin: 0 0 var(--aura-space-6);
+  }
+  .aura-faq-categories__header p {
+    margin: 0 auto;
+    max-width: 48rem;
+    font-size: var(--aura-text-xl);
+    color: var(--aura-color-text-secondary);
+    line-height: 1.7;
+  }
+  .aura-faq-categories__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--aura-space-6);
+  }
+  .aura-faq-categories__card {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+    height: 100%;
+    padding: var(--aura-space-8) var(--aura-space-6);
+    box-shadow: var(--aura-shadow-card);
+  }
+  .aura-faq-categories__icon {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--aura-radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--aura-space-4);
+    color: var(--aura-color-card);
+  }
+  .aura-faq-categories__icon svg { width: 28px; height: 28px; }
+  .aura-faq-categories__card h4 {
+    font-family: var(--aura-font-heading);
+    font-size: var(--aura-text-lg);
+    margin: 0 0 var(--aura-space-2);
+    color: var(--aura-color-text);
+  }
+  .aura-faq-categories__card p {
+    margin: 0;
+    font-size: var(--aura-text-sm);
+    color: var(--aura-color-text-secondary);
+  }
+
+  @media (max-width: 991px) {
+    .aura-faq-categories__grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 575px) {
+    .aura-faq-categories {
+      padding: var(--aura-section-padding) var(--aura-space-4);
+    }
+    .aura-faq-categories__grid { grid-template-columns: 1fr; }
+    .aura-faq-categories__header { margin-bottom: var(--aura-space-12); }
+  }
+  {% end_scope_css %}
+</style>
+{% end_require_css %}

@@ -1,0 +1,14 @@
+{
+  "global": false,
+  "content_types": [
+    "LANDING_PAGE",
+    "SITE_PAGE"
+  ],
+  "host_template_types": [
+    "PAGE"
+  ],
+  "module_id": 214524807599,
+  "label": "Services — Grid",
+  "icon": "../../images/module-icons/wrench.svg",
+  "is_available_for_new_content": true
+}

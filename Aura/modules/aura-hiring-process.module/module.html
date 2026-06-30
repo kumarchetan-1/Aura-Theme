@@ -1,0 +1,754 @@
+{% from '../../macros/aura-bg.html' import aura_section_background %}
+<section class="aura-hiring-process" data-aura-hiring-process aria-labelledby="aura-hiring-process-heading-{{ name }}">
+  <div class="aura-hiring-process__inner">
+    <header class="aura-hiring-process__header">
+      {% if module.badge %}
+        <span class="aura-hiring-process__badge aura-badge {{ module.badge_style|default('aura-badge--outline') }}">{{ module.badge }}</span>
+      {% endif %}
+      {% if module.heading %}<h2 id="aura-hiring-process-heading-{{ name }}">{{ module.heading }}</h2>{% endif %}
+      {% if module.subheading %}<p>{{ module.subheading }}</p>{% endif %}
+    </header>
+
+    {% if module.steps %}
+      <div class="aura-hiring-process__timeline">
+        <div class="aura-hiring-process__track" aria-hidden="true">
+          <svg class="aura-hiring-process__track-svg" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="aura-hp-line-{{ name }}" gradientUnits="userSpaceOnUse" spreadMethod="pad">
+                <stop offset="0%" stop-color="{{ theme.secondary_color.color }}" stop-opacity="1" />
+                <stop offset="35%" stop-color="{{ theme.primary_color.color }}" stop-opacity="1" />
+                <stop offset="68%" stop-color="{{ theme.primary_color.color }}" stop-opacity="1" />
+                <stop offset="100%" stop-color="{{ theme.global_colors.status_colors.accent.color }}" stop-opacity="1" />
+              </linearGradient>
+              <filter id="aura-hp-glow-{{ name }}" x="-20%" y="-200%" width="140%" height="500%">
+                <feGaussianBlur stdDeviation="3" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <path class="aura-hiring-process__track-bg" fill="none" />
+            <path class="aura-hiring-process__track-glow" fill="none" />
+            <path class="aura-hiring-process__track-draw" fill="none" stroke="url(#aura-hp-line-{{ name }})" />
+            <circle class="aura-hiring-process__track-head" r="8" />
+            <circle class="aura-hiring-process__track-head-glow" r="16" />
+          </svg>
+        </div>
+        <ol class="aura-hiring-process__steps">
+          {% for step in module.steps %}
+            <li class="aura-hiring-process__step" style="--step-index: {{ loop.index0 }}" data-step-index="{{ loop.index0 }}">
+              <article class="aura-hiring-process__card">
+                <div class="aura-hiring-process__number-wrap">
+                  <span class="aura-hiring-process__number-pulse" aria-hidden="true"></span>
+                  <span class="aura-hiring-process__number-ring" aria-hidden="true"></span>
+                  <div class="aura-hiring-process__number" aria-hidden="true">
+                    <span>{{ step.step_number }}</span>
+                  </div>
+                </div>
+                <div class="aura-hiring-process__content">
+                  <h3>{{ step.step_title }}</h3>
+                  {% if step.step_description %}<p>{{ step.step_description }}</p>{% endif %}
+                </div>
+              </article>
+            </li>
+          {% endfor %}
+        </ol>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% require_css %}
+<style>
+  {% scope_css %}
+  .aura-hiring-process {
+    position: relative;
+    padding: var(--aura-section-padding) var(--aura-space-6);
+    background: {{ aura_section_background(module.styles, theme.global_colors.surfaces.background.color) }};
+    overflow: hidden;
+  }
+  .aura-hiring-process::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 55% 40% at 12% 18%, color-mix(in srgb, var(--aura-color-primary) 9%, transparent) 0%, transparent 70%),
+      radial-gradient(ellipse 45% 35% at 88% 82%, color-mix(in srgb, var(--aura-color-secondary) 8%, transparent) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .aura-hiring-process__inner {
+    position: relative;
+    z-index: 1;
+    max-width: var(--aura-container-lg);
+    margin: 0 auto;
+  }
+  .aura-hiring-process__header {
+    text-align: center;
+    max-width: 48rem;
+    margin: 0 auto var(--aura-space-16);
+  }
+  .aura-hiring-process__badge {
+    margin-bottom: var(--aura-space-6);
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .aura-hiring-process.is-visible .aura-hiring-process__badge {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .aura-hiring-process__header h2 {
+    font-family: var(--aura-font-heading);
+    font-size: var(--aura-text-4xl);
+    color: var(--aura-color-text);
+    margin: 0 0 var(--aura-space-6);
+    letter-spacing: -0.02em;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.65s ease 0.08s, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
+  }
+  .aura-hiring-process.is-visible .aura-hiring-process__header h2 {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .aura-hiring-process__header p {
+    color: var(--aura-color-text-secondary);
+    font-size: var(--aura-text-xl);
+    line-height: 1.7;
+    margin: 0;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.65s ease 0.16s, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.16s;
+  }
+  .aura-hiring-process.is-visible .aura-hiring-process__header p {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .aura-hiring-process__timeline {
+    position: relative;
+    --aura-hiring-icon-size: 88px;
+    --aura-hiring-line-width: 6px;
+    --aura-hiring-line-glow: 16px;
+  }
+  .aura-hiring-process__track {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .aura-hiring-process__track-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .aura-hiring-process__track-bg {
+    stroke: color-mix(in srgb, var(--aura-color-primary) 22%, var(--aura-color-border));
+    stroke-width: var(--aura-hiring-line-width);
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .aura-hiring-process__track-glow,
+  .aura-hiring-process__track-draw {
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    opacity: 0;
+  }
+  .aura-hiring-process__track-glow {
+    stroke: var(--aura-color-primary);
+    stroke-width: var(--aura-hiring-line-glow);
+    stroke-opacity: 0.28;
+    filter: url(#aura-hp-glow-{{ name }});
+  }
+  .aura-hiring-process__track-draw {
+    stroke-width: var(--aura-hiring-line-width);
+  }
+  .aura-hiring-process.is-line-ready .aura-hiring-process__track-glow,
+  .aura-hiring-process.is-line-ready .aura-hiring-process__track-draw {
+    opacity: 1;
+  }
+  .aura-hiring-process__track-head,
+  .aura-hiring-process__track-head-glow {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .aura-hiring-process.is-line-animating .aura-hiring-process__track-head,
+  .aura-hiring-process.is-line-animating .aura-hiring-process__track-head-glow {
+    opacity: 1;
+  }
+  .aura-hiring-process__track-head {
+    fill: var(--aura-color-card);
+    stroke: var(--aura-color-primary);
+    stroke-width: 3.5;
+  }
+  .aura-hiring-process__track-head-glow {
+    fill: color-mix(in srgb, var(--aura-color-primary) 45%, transparent);
+    filter: blur(3px);
+  }
+
+  .aura-hiring-process__steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--aura-space-6);
+    align-items: start;
+    position: relative;
+    z-index: 1;
+  }
+  .aura-hiring-process__step {
+    --step-delay: calc(0.12s + var(--step-index) * 0.14s);
+  }
+  .aura-hiring-process__card {
+    position: relative;
+    text-align: center;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    opacity: 0;
+    transition: opacity 0.65s ease var(--step-delay);
+  }
+  .aura-hiring-process.is-visible .aura-hiring-process__card {
+    opacity: 1;
+  }
+  .aura-hiring-process__card:hover .aura-hiring-process__content h3 {
+    color: color-mix(in srgb, var(--aura-color-primary) 70%, var(--aura-color-text));
+  }
+
+  .aura-hiring-process__number-wrap {
+    position: relative;
+    width: var(--aura-hiring-icon-size);
+    height: var(--aura-hiring-icon-size);
+    margin: 0 auto var(--aura-space-5);
+    z-index: 2;
+  }
+  .aura-hiring-process__number-pulse {
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid color-mix(in srgb, var(--aura-color-primary) 55%, transparent);
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  .aura-hiring-process__step.is-reached .aura-hiring-process__number-pulse {
+    animation: aura-hiring-step-pulse 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  @keyframes aura-hiring-step-pulse {
+    0% { opacity: 0.75; transform: scale(0.85); }
+    70% { opacity: 0; transform: scale(1.35); }
+    100% { opacity: 0; transform: scale(1.45); }
+  }
+  .aura-hiring-process__number-ring {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    background: conic-gradient(
+      from 0deg,
+      var(--aura-color-primary),
+      var(--aura-color-accent),
+      var(--aura-color-secondary),
+      var(--aura-color-primary)
+    );
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.34, 1.4, 0.64, 1);
+  }
+  .aura-hiring-process__step.is-reached .aura-hiring-process__number-ring {
+    opacity: 0.55;
+    transform: scale(1);
+    animation: aura-hiring-ring-spin 10s linear infinite;
+  }
+  .aura-hiring-process__step.is-reached.is-active .aura-hiring-process__number-ring {
+    opacity: 0.85;
+  }
+  .aura-hiring-process__card:hover .aura-hiring-process__number-ring {
+    opacity: 0.85;
+    inset: -8px;
+    transition: inset 0.35s ease, opacity 0.35s ease;
+  }
+  @keyframes aura-hiring-ring-spin {
+    to { transform: rotate(360deg); }
+  }
+  .aura-hiring-process__number {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--aura-color-border) 55%, var(--aura-color-card));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--aura-color-border) 80%, transparent);
+    transform: scale(0.94);
+    transition:
+      transform 0.55s cubic-bezier(0.34, 1.45, 0.64, 1),
+      background 0.45s ease,
+      box-shadow 0.45s ease;
+  }
+  .aura-hiring-process__step.is-reached .aura-hiring-process__number {
+    transform: scale(1);
+    background: var(--aura-gradient-primary);
+    box-shadow:
+      0 8px 20px color-mix(in srgb, var(--aura-color-primary) 35%, transparent),
+      inset 0 1px 0 color-mix(in srgb, var(--aura-color-card) 35%, transparent);
+  }
+  .aura-hiring-process__step.is-reached.is-active .aura-hiring-process__number {
+    transform: scale(1.06);
+    box-shadow:
+      0 12px 28px color-mix(in srgb, var(--aura-color-primary) 45%, transparent),
+      inset 0 1px 0 color-mix(in srgb, var(--aura-color-card) 40%, transparent);
+  }
+  .aura-hiring-process__number span {
+    font-family: var(--aura-font-heading);
+    font-size: var(--aura-text-2xl);
+    font-weight: 700;
+    color: color-mix(in srgb, var(--aura-color-text-muted) 90%, var(--aura-color-text));
+    line-height: 1;
+    letter-spacing: -0.02em;
+    transition: color 0.35s ease;
+  }
+  .aura-hiring-process__step.is-reached .aura-hiring-process__number span {
+    color: var(--aura-color-card);
+  }
+  .aura-hiring-process__content h3 {
+    font-family: var(--aura-font-heading);
+    font-size: var(--aura-text-xl);
+    font-weight: 700;
+    color: color-mix(in srgb, var(--aura-color-text-muted) 65%, var(--aura-color-text));
+    margin: 0 0 var(--aura-space-3);
+    letter-spacing: -0.01em;
+    transition: color 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translateY(6px);
+  }
+  .aura-hiring-process__step.is-reached .aura-hiring-process__content h3 {
+    color: var(--aura-color-text);
+    transform: translateY(0);
+  }
+  .aura-hiring-process__content p {
+    font-size: var(--aura-text-sm);
+    color: var(--aura-color-text-muted);
+    line-height: 1.65;
+    margin: 0;
+    opacity: 0.7;
+    transition: opacity 0.45s ease 0.08s, color 0.45s ease 0.08s;
+  }
+  .aura-hiring-process__step.is-reached .aura-hiring-process__content p {
+    opacity: 1;
+    color: var(--aura-color-text-secondary);
+  }
+
+  @media (max-width: 991px) {
+    .aura-hiring-process__steps {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--aura-space-8);
+    }
+    .aura-hiring-process__track {
+      display: none;
+    }
+  }
+  @media (max-width: 575px) {
+    .aura-hiring-process { padding: var(--aura-section-padding) var(--aura-space-4); }
+    .aura-hiring-process__timeline {
+      --aura-hiring-icon-size: 72px;
+    }
+    .aura-hiring-process__steps {
+      grid-template-columns: 1fr;
+      gap: 0;
+      padding-left: var(--aura-space-6);
+    }
+    .aura-hiring-process__track {
+      display: block;
+    }
+    .aura-hiring-process__step {
+      padding-bottom: var(--aura-space-8);
+    }
+    .aura-hiring-process__card {
+      text-align: left;
+      display: grid;
+      grid-template-columns: var(--aura-hiring-icon-size) 1fr;
+      gap: var(--aura-space-4);
+      align-items: center;
+    }
+    .aura-hiring-process__number-wrap {
+      margin: 0;
+    }
+    .aura-hiring-process__content h3 { margin-bottom: var(--aura-space-2); }
+    .aura-hiring-process__header h2 { font-size: var(--aura-text-3xl); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .aura-hiring-process__badge,
+    .aura-hiring-process__header h2,
+    .aura-hiring-process__header p,
+    .aura-hiring-process__card {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+    .aura-hiring-process__track-draw {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    .aura-hiring-process__track-glow {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    .aura-hiring-process__track-head,
+    .aura-hiring-process__track-head-glow { opacity: 0; }
+    .aura-hiring-process__number-ring { animation: none; }
+    .aura-hiring-process__step .aura-hiring-process__number {
+      transform: scale(1);
+      background: var(--aura-gradient-primary);
+    }
+    .aura-hiring-process__step .aura-hiring-process__number span { color: var(--aura-color-card); }
+    .aura-hiring-process__step .aura-hiring-process__content h3 {
+      color: var(--aura-color-text);
+      transform: none;
+    }
+    .aura-hiring-process__step .aura-hiring-process__content p {
+      opacity: 1;
+      color: var(--aura-color-text-secondary);
+    }
+  }
+  {% end_scope_css %}
+</style>
+{% end_require_css %}
+
+{% require_js %}
+<script>
+(function() {
+  var sections = document.querySelectorAll('[data-aura-hiring-process]');
+  if (!sections.length) return;
+
+  var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function easeOutExpo(t) {
+    return t >= 1 ? 1 : 1 - Math.pow(2, -10 * t);
+  }
+
+  function isHorizontalLayout() {
+    return window.matchMedia('(min-width: 992px)').matches;
+  }
+
+  function isVerticalLayout() {
+    return window.matchMedia('(max-width: 575px)').matches;
+  }
+
+  function getAnchorPoints(section) {
+    var timeline = section.querySelector('.aura-hiring-process__timeline');
+    var steps = section.querySelectorAll('.aura-hiring-process__step');
+    if (!timeline || !steps.length) return [];
+
+    var tlRect = timeline.getBoundingClientRect();
+    var points = [];
+    steps.forEach(function(step) {
+      var wrap = step.querySelector('.aura-hiring-process__number-wrap');
+      if (!wrap) return;
+      var rect = wrap.getBoundingClientRect();
+      points.push({
+        x: rect.left + rect.width / 2 - tlRect.left,
+        y: rect.top + rect.height / 2 - tlRect.top,
+      });
+    });
+    return points;
+  }
+
+  function getStepThresholds(points) {
+    var count = points.length;
+    if (count < 2) return [0];
+
+    if (isHorizontalLayout()) {
+      var x0 = points[0].x;
+      var span = points[count - 1].x - x0;
+      return points.map(function(p) {
+        return span <= 0 ? 0 : (p.x - x0) / span;
+      });
+    }
+
+    if (isVerticalLayout()) {
+      var y0 = points[0].y;
+      var span = points[count - 1].y - y0;
+      return points.map(function(p) {
+        return span <= 0 ? 0 : (p.y - y0) / span;
+      });
+    }
+
+    return points.map(function(_, index) {
+      return index / (count - 1);
+    });
+  }
+
+  function buildStraightPath(points) {
+    if (points.length < 2) return { d: '', grad: null };
+
+    if (isHorizontalLayout()) {
+      var y = points[0].y;
+      var xStart = points[0].x;
+      var xEnd = points[points.length - 1].x;
+      return {
+        d: 'M ' + xStart + ' ' + y + ' L ' + xEnd + ' ' + y,
+        grad: { x1: xStart, y1: y, x2: xEnd, y2: y },
+      };
+    }
+
+    if (isVerticalLayout()) {
+      var x = points[0].x;
+      for (var j = 1; j < points.length; j++) {
+        x += points[j].x;
+      }
+      x /= points.length;
+      var yStart = points[0].y;
+      var yEnd = points[points.length - 1].y;
+      return {
+        d: 'M ' + x + ' ' + yStart + ' L ' + x + ' ' + yEnd,
+        grad: { x1: x, y1: yStart, x2: x, y2: yEnd },
+      };
+    }
+
+    var d = 'M ' + points[0].x + ' ' + points[0].y;
+    for (var k = 1; k < points.length; k++) {
+      d += ' L ' + points[k].x + ' ' + points[k].y;
+    }
+    return { d: d, grad: null };
+  }
+
+  function getAnimatedPaths(section) {
+    return section.querySelectorAll(
+      '.aura-hiring-process__track-glow, .aura-hiring-process__track-draw'
+    );
+  }
+
+  function getPathLength(draw) {
+    if (!draw || !draw.getTotalLength) return 0;
+    return draw.getTotalLength();
+  }
+
+  function setPathDashOffset(section, offset) {
+    getAnimatedPaths(section).forEach(function(path) {
+      path.style.strokeDashoffset = String(offset);
+    });
+  }
+
+  function resetPathDash(section, draw) {
+    var length = getPathLength(draw);
+    if (!length) return 0;
+    getAnimatedPaths(section).forEach(function(path) {
+      path.style.strokeDasharray = String(length);
+      path.style.strokeDashoffset = String(length);
+    });
+    return length;
+  }
+
+  function layoutTrack(section) {
+    var timeline = section.querySelector('.aura-hiring-process__timeline');
+    var svg = section.querySelector('.aura-hiring-process__track-svg');
+    var bg = section.querySelector('.aura-hiring-process__track-bg');
+    var glow = section.querySelector('.aura-hiring-process__track-glow');
+    var draw = section.querySelector('.aura-hiring-process__track-draw');
+    var gradient = svg ? svg.querySelector('linearGradient') : null;
+    if (!timeline || !svg || !bg || !draw) return null;
+
+    var points = getAnchorPoints(section);
+    if (points.length < 2) return null;
+
+    var tlRect = timeline.getBoundingClientRect();
+    svg.setAttribute('viewBox', '0 0 ' + Math.max(tlRect.width, 1) + ' ' + Math.max(tlRect.height, 1));
+
+    var path = buildStraightPath(points);
+    bg.setAttribute('d', path.d);
+    draw.setAttribute('d', path.d);
+    if (glow) glow.setAttribute('d', path.d);
+
+    if (gradient && path.grad) {
+      gradient.setAttribute('gradientUnits', 'userSpaceOnUse');
+      gradient.setAttribute('x1', String(path.grad.x1));
+      gradient.setAttribute('y1', String(path.grad.y1));
+      gradient.setAttribute('x2', String(path.grad.x2));
+      gradient.setAttribute('y2', String(path.grad.y2));
+    }
+
+    var pathLength = resetPathDash(section, draw);
+
+    var thresholds = getStepThresholds(points);
+    section.dataset.stepThresholds = thresholds.join(',');
+
+    section.classList.add('is-line-ready');
+    return { draw: draw, points: points, thresholds: thresholds, pathLength: pathLength };
+  }
+
+  function setHeadPosition(section, draw, progress) {
+    var head = section.querySelector('.aura-hiring-process__track-head');
+    var headGlow = section.querySelector('.aura-hiring-process__track-head-glow');
+    if (!head || !draw || !draw.getTotalLength) return;
+
+    var length = getPathLength(draw);
+    if (!length) return;
+    var point = draw.getPointAtLength(Math.max(0, Math.min(1, progress)) * length);
+    head.setAttribute('cx', point.x);
+    head.setAttribute('cy', point.y);
+    if (headGlow) {
+      headGlow.setAttribute('cx', point.x);
+      headGlow.setAttribute('cy', point.y);
+    }
+  }
+
+  function getStoredThresholds(section) {
+    var raw = section.dataset.stepThresholds;
+    if (!raw) return null;
+    return raw.split(',').map(function(value) {
+      return parseFloat(value, 10);
+    });
+  }
+
+  function activateSteps(section, progress) {
+    var steps = section.querySelectorAll('.aura-hiring-process__step');
+    var count = steps.length;
+    if (count < 2) return;
+
+    var thresholds = getStoredThresholds(section);
+    if (!thresholds || thresholds.length !== count) {
+      thresholds = [];
+      for (var i = 0; i < count; i++) {
+        thresholds.push(i / (count - 1));
+      }
+    }
+
+    steps.forEach(function(step, index) {
+      var threshold = thresholds[index];
+      if (progress + 0.02 >= threshold) {
+        step.classList.add('is-reached');
+      }
+      if (Math.abs(progress - threshold) < 0.06 || (progress >= 0.98 && index === count - 1)) {
+        step.classList.add('is-active');
+      } else {
+        step.classList.remove('is-active');
+      }
+    });
+  }
+
+  function shouldDrawLine() {
+    return isHorizontalLayout() || isVerticalLayout();
+  }
+
+  function revealStepsWithoutLine(section) {
+    section.querySelectorAll('.aura-hiring-process__step').forEach(function(step) {
+      step.classList.add('is-reached');
+    });
+  }
+
+  function animateLine(section) {
+    if (section.dataset.lineAnimated === 'true') return;
+    if (!shouldDrawLine()) {
+      revealStepsWithoutLine(section);
+      section.dataset.lineAnimated = 'true';
+      return;
+    }
+    var track = layoutTrack(section);
+    if (!track) return;
+
+    section.dataset.lineAnimated = 'true';
+    section.classList.add('is-line-animating');
+
+    var draw = track.draw;
+    var pathLength = track.pathLength || getPathLength(draw);
+    var duration = 3600;
+    var start = null;
+
+    function frame(timestamp) {
+      if (!start) start = timestamp;
+      var elapsed = timestamp - start;
+      var t = Math.min(elapsed / duration, 1);
+      var eased = easeOutExpo(t);
+      var offset = pathLength * (1 - eased);
+
+      setPathDashOffset(section, offset);
+      setHeadPosition(section, draw, eased);
+      activateSteps(section, eased);
+
+      if (t < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        setPathDashOffset(section, 0);
+        activateSteps(section, 1);
+        section.querySelectorAll('.aura-hiring-process__step').forEach(function(step) {
+          step.classList.add('is-reached');
+          step.classList.remove('is-active');
+        });
+        var last = section.querySelector('.aura-hiring-process__step:last-child');
+        if (last) last.classList.add('is-active');
+        setTimeout(function() {
+          section.classList.remove('is-line-animating');
+        }, 400);
+      }
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  function reveal(section) {
+    if (section.dataset.revealed === 'true') return;
+    section.dataset.revealed = 'true';
+    section.classList.add('is-visible');
+
+    if (prefersReduced) {
+      if (shouldDrawLine()) layoutTrack(section);
+      setPathDashOffset(section, 0);
+      revealStepsWithoutLine(section);
+      return;
+    }
+
+    setTimeout(function() { animateLine(section); }, 420);
+  }
+
+  function bindResize(section) {
+    var resizeTimer;
+    window.addEventListener('resize', function() {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function() {
+        if (section.dataset.lineAnimated === 'true') {
+          var track = layoutTrack(section);
+          setPathDashOffset(section, 0);
+          if (track && track.draw) {
+            setHeadPosition(section, track.draw, 1);
+          }
+        } else {
+          layoutTrack(section);
+        }
+      }, 120);
+    });
+  }
+
+  sections.forEach(function(section) {
+    bindResize(section);
+    if (shouldDrawLine()) layoutTrack(section);
+  });
+
+  if (prefersReduced) {
+    sections.forEach(reveal);
+    return;
+  }
+
+  if (!('IntersectionObserver' in window)) {
+    sections.forEach(reveal);
+    return;
+  }
+
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        reveal(entry.target);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.25, rootMargin: '0px 0px -8% 0px' });
+
+  sections.forEach(function(section) { observer.observe(section); });
+})();
+</script>
+{% end_require_js %}

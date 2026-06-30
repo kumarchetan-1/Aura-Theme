@@ -1,0 +1,78 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  label: FAQ
+  screenshotPath: ../images/aura-previews/templates/faq.png
+-->
+{% extends './layouts/base.html' %}
+{% import '../macros/aura-page-footer-cta.html' as aura_page_footer %}
+{% block body %}
+{{ require_css(get_asset_url('../css/aura-faq-sections.css')) }}
+<main id="main-content" class="body-container-wrapper" data-aura-faq-page>
+  {% dnd_area 'faq-main-v2', label='FAQ' %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-hero.module',
+        badge='FAQ',
+        heading='Frequently Asked Questions',
+        subheading='Find answers to common questions about our HubSpot theme',
+        buttons=[],
+        styles={
+          'layout': 'centered',
+          'background_treatment': 'mesh-light',
+          'background_color': { 'color': theme.global_colors.surfaces.background.color, 'opacity': 100 },
+          'padding_top': 96,
+          'padding_bottom': 72
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } }, margin={ 'default': { 'top': -30, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-faq-search.module' %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-faq-categories.module' %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-faq-popular.module' %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-faq.module',
+        badge='More Questions',
+        badge_style='aura-badge--outline',
+        heading='Additional Information',
+        subheading='Everything else you might want to know',
+        faqs=[
+          { 'question': 'What HubSpot CMS version is required?', 'answer': '<p>The theme works with all current HubSpot CMS Hub tiers. We recommend using the latest HubSpot CMS features for the best experience.</p>' },
+          { 'question': 'Does the theme include blog templates?', 'answer': '<p>Yes! The theme includes beautifully designed blog listing and blog post templates that match the overall design system.</p>' },
+          { 'question': 'Can I add custom modules?', 'answer': '<p>Absolutely. The theme is built with extensibility in mind. You can create custom modules that automatically inherit the design tokens and styling.</p>' },
+          { 'question': 'Is documentation included?', 'answer': '<p>Yes, comprehensive documentation is included covering installation, customization, module usage, and best practices.</p>' },
+          { 'question': 'How often do you release updates?', 'answer': '<p>We release updates regularly, typically every 4-6 weeks, with bug fixes, new features, and compatibility improvements.</p>' },
+          { 'question': 'Can I white-label the theme for clients?', 'answer': '<p>Yes, the theme is perfect for agencies. You can customize branding and use it across unlimited client projects with the appropriate license.</p>' }
+        ],
+        styles={
+          'columns': '1',
+          'background_color': { 'color': theme.global_colors.surfaces.background.color, 'opacity': 100 }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-faq-help.module' %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {{ aura_page_footer.aura_page_footer_cta_dnd(
+      'Still Have Questions?',
+      'Our team is happy to walk you through setup, modules, and best practices.',
+      'Contact Us',
+      '/aura-contact',
+      'View Documentation',
+      '/aura-documentation'
+    ) }}
+
+  {% end_dnd_area %}
+</main>
+{% endblock body %}

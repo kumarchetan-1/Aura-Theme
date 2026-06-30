@@ -1,0 +1,389 @@
+{% from '../../macros/aura-bg.html' import aura_section_background %}
+<section class="aura-product-overview aura-product-overview--image-{{ module.image_position }}" aria-labelledby="aura-product-overview-heading-{{ name }}">
+  <div class="aura-product-overview__inner">
+    <div class="aura-product-overview__content">
+      {% if module.badge %}
+        <span class="aura-badge {{ module.badge_style|default('aura-badge--gradient') }} aura-product-overview__badge">{{ module.badge }}</span>
+      {% endif %}
+      {% if module.heading %}<h2 id="aura-product-overview-heading-{{ name }}">{{ module.heading }}</h2>{% endif %}
+      {% if module.content %}<div class="aura-product-overview__body">{{ module.content }}</div>{% endif %}
+      {% if module.checklist %}
+        <ul class="aura-product-overview__checklist">
+          {% for item in module.checklist %}
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>{{ item.item_text }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+    <div class="aura-product-overview__media">
+      {% if module.image.src %}
+        {% set loadingAttr = module.image.loading != 'disabled' ? 'loading="' ~ module.image.loading ~ '"' : '' %}
+        <img src="{{ module.image.src|escape_url }}" alt="{{ module.image.alt|escape_attr }}" width="{{ module.image.width }}" height="{{ module.image.height }}" {{ loadingAttr }} />
+      {% else %}
+        <div class="aura-product-overview__visual" aria-hidden="true">
+          <div class="aura-product-overview__visual-glow aura-product-overview__visual-glow--primary"></div>
+          <div class="aura-product-overview__visual-glow aura-product-overview__visual-glow--secondary"></div>
+
+          <div class="aura-product-overview__dashboard">
+            <div class="aura-product-overview__dashboard-header">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <div class="aura-product-overview__dashboard-grid">
+              <div class="aura-product-overview__metric">
+                <span>Templates</span>
+                <strong>20+</strong>
+              </div>
+              <div class="aura-product-overview__metric">
+                <span>Modules</span>
+                <strong>50</strong>
+              </div>
+              <div class="aura-product-overview__metric aura-product-overview__metric--wide">
+                <span>Design Control</span>
+                <div class="aura-product-overview__progress">
+                  <i style="--aura-product-progress: 92%"></i>
+                </div>
+              </div>
+            </div>
+            <div class="aura-product-overview__chart">
+              <span style="--aura-chart-height: 38%"></span>
+              <span style="--aura-chart-height: 58%"></span>
+              <span style="--aura-chart-height: 46%"></span>
+              <span style="--aura-chart-height: 78%"></span>
+              <span style="--aura-chart-height: 64%"></span>
+              <span style="--aura-chart-height: 88%"></span>
+            </div>
+          </div>
+
+          <div class="aura-product-overview__floating-card aura-product-overview__floating-card--top">
+            <span class="aura-product-overview__icon">✓</span>
+            <div>
+              <strong>Theme Settings</strong>
+              <small>Global tokens synced</small>
+            </div>
+          </div>
+
+          <div class="aura-product-overview__floating-card aura-product-overview__floating-card--bottom">
+            <div class="aura-product-overview__mini-stack">
+              <span></span><span></span><span></span>
+            </div>
+            <div>
+              <strong>Drag & Drop</strong>
+              <small>Reusable sections</small>
+            </div>
+          </div>
+        </div>
+      {% endif %}
+      <div class="aura-product-overview__accent aura-gradient-secondary" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+{% require_css %}
+<style>
+  {% scope_css %}
+  .aura-product-overview {
+    padding: var(--aura-section-padding) var(--aura-space-6);
+    background: {{ aura_section_background(module.styles, theme.global_colors.surfaces.section_dark.color) }};
+  }
+  .aura-product-overview__inner {
+    max-width: var(--aura-container-lg);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--aura-space-16);
+    align-items: center;
+  }
+  .aura-product-overview--image-left .aura-product-overview__media { order: -1; }
+  .aura-product-overview__badge { margin-bottom: var(--aura-space-6); }
+  .aura-product-overview__content h2 {
+    font-family: var(--aura-font-heading);
+    font-size: var(--aura-text-4xl);
+    color: var(--aura-color-text);
+    margin: 0 0 var(--aura-space-6);
+  }
+  .aura-product-overview__body {
+    font-size: var(--aura-text-xl);
+    color: var(--aura-color-text-secondary);
+    line-height: 1.7;
+    margin-bottom: var(--aura-space-8);
+  }
+  .aura-product-overview__body p { margin: 0; }
+  .aura-product-overview__checklist {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--aura-space-4);
+  }
+  .aura-product-overview__checklist li {
+    display: flex;
+    align-items: center;
+    gap: var(--aura-space-3);
+    font-size: var(--aura-text-lg);
+    color: var(--aura-color-text);
+  }
+  .aura-product-overview__checklist li svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    color: var(--aura-color-success);
+  }
+  .aura-product-overview__media {
+    position: relative;
+  }
+  .aura-product-overview__media img,
+  .aura-product-overview__visual {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--aura-radius-lg);
+    box-shadow: var(--aura-shadow-floating);
+    display: block;
+    object-fit: cover;
+  }
+  .aura-product-overview__visual {
+    position: relative;
+    overflow: hidden;
+    min-height: 320px;
+    padding: var(--aura-space-8);
+    background:
+      radial-gradient(circle at 18% 16%, color-mix(in srgb, var(--aura-color-card) 35%, transparent) 0%, transparent 28%),
+      radial-gradient(circle at 82% 76%, color-mix(in srgb, var(--aura-color-secondary) 32%, transparent) 0%, transparent 34%),
+      var(--aura-gradient-neon);
+    border: 1px solid color-mix(in srgb, var(--aura-color-card) 28%, transparent);
+    isolation: isolate;
+  }
+  .aura-product-overview__visual::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--aura-color-card) 12%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--aura-color-card) 12%, transparent) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: linear-gradient(135deg, color-mix(in srgb, var(--aura-color-text) 55%, transparent), transparent 72%);
+    opacity: 0.55;
+    z-index: -1;
+  }
+  .aura-product-overview__visual-glow {
+    position: absolute;
+    border-radius: var(--aura-radius-pill);
+    filter: blur(18px);
+    opacity: 0.72;
+    z-index: -1;
+  }
+  .aura-product-overview__visual-glow--primary {
+    width: 10rem;
+    height: 10rem;
+    top: -3rem;
+    right: 8%;
+    background: color-mix(in srgb, var(--aura-color-highlight) 72%, transparent);
+  }
+  .aura-product-overview__visual-glow--secondary {
+    width: 13rem;
+    height: 13rem;
+    bottom: -5rem;
+    left: -2rem;
+    background: color-mix(in srgb, var(--aura-color-secondary) 52%, transparent);
+  }
+  .aura-product-overview__dashboard {
+    width: min(78%, 440px);
+    min-height: 250px;
+    padding: var(--aura-space-5);
+    border-radius: var(--aura-radius-lg);
+    background: color-mix(in srgb, var(--aura-color-card) 88%, transparent);
+    border: 1px solid color-mix(in srgb, var(--aura-color-card) 62%, transparent);
+    box-shadow:
+      0 24px 60px color-mix(in srgb, var(--aura-color-text) 22%, transparent),
+      inset 0 1px 0 color-mix(in srgb, var(--aura-color-card) 75%, transparent);
+    backdrop-filter: blur(18px);
+  }
+  .aura-product-overview__dashboard-header {
+    display: flex;
+    gap: var(--aura-space-2);
+    margin-bottom: var(--aura-space-5);
+  }
+  .aura-product-overview__dashboard-header span {
+    width: 10px;
+    height: 10px;
+    border-radius: var(--aura-radius-pill);
+    background: var(--aura-color-primary);
+  }
+  .aura-product-overview__dashboard-header span:nth-child(2) { background: var(--aura-color-highlight); }
+  .aura-product-overview__dashboard-header span:nth-child(3) { background: var(--aura-color-secondary); }
+  .aura-product-overview__dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--aura-space-3);
+  }
+  .aura-product-overview__metric {
+    padding: var(--aura-space-4);
+    border-radius: var(--aura-radius-md);
+    background: var(--aura-color-card);
+    border: 1px solid color-mix(in srgb, var(--aura-color-border) 82%, transparent);
+  }
+  .aura-product-overview__metric span {
+    display: block;
+    margin-bottom: var(--aura-space-2);
+    color: var(--aura-color-text-secondary);
+    font-size: var(--aura-text-sm);
+  }
+  .aura-product-overview__metric strong {
+    display: block;
+    color: var(--aura-color-text);
+    font-family: var(--aura-font-heading);
+    font-size: var(--aura-text-3xl);
+    line-height: 1;
+  }
+  .aura-product-overview__metric--wide {
+    grid-column: 1 / -1;
+  }
+  .aura-product-overview__progress {
+    height: 10px;
+    border-radius: var(--aura-radius-pill);
+    background: color-mix(in srgb, var(--aura-color-primary) 10%, var(--aura-color-surface));
+    overflow: hidden;
+  }
+  .aura-product-overview__progress i {
+    display: block;
+    width: var(--aura-product-progress);
+    height: 100%;
+    border-radius: inherit;
+    background: var(--aura-gradient-primary);
+  }
+  .aura-product-overview__chart {
+    height: 88px;
+    margin-top: var(--aura-space-5);
+    display: flex;
+    align-items: end;
+    gap: var(--aura-space-3);
+  }
+  .aura-product-overview__chart span {
+    flex: 1;
+    height: var(--aura-chart-height);
+    min-height: 18px;
+    border-radius: var(--aura-radius-pill) var(--aura-radius-pill) 8px 8px;
+    background: linear-gradient(180deg, var(--aura-color-secondary) 0%, var(--aura-color-primary) 100%);
+    box-shadow: 0 8px 18px color-mix(in srgb, var(--aura-color-primary) 24%, transparent);
+  }
+  .aura-product-overview__floating-card {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: var(--aura-space-3);
+    min-width: 210px;
+    padding: var(--aura-space-4);
+    border-radius: var(--aura-radius-lg);
+    background: color-mix(in srgb, var(--aura-color-card) 90%, transparent);
+    border: 1px solid color-mix(in srgb, var(--aura-color-card) 65%, transparent);
+    box-shadow: 0 18px 38px color-mix(in srgb, var(--aura-color-text) 18%, transparent);
+    backdrop-filter: blur(18px);
+  }
+  .aura-product-overview__floating-card--top {
+    top: var(--aura-space-8);
+    right: var(--aura-space-6);
+  }
+  .aura-product-overview__floating-card--bottom {
+    right: var(--aura-space-10);
+    bottom: var(--aura-space-8);
+  }
+  .aura-product-overview__floating-card strong {
+    display: block;
+    color: var(--aura-color-text);
+    font-family: var(--aura-font-heading);
+    font-size: var(--aura-text-sm);
+  }
+  .aura-product-overview__floating-card small {
+    display: block;
+    margin-top: 2px;
+    color: var(--aura-color-text-secondary);
+    font-size: var(--aura-text-xs);
+  }
+  .aura-product-overview__icon {
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--aura-radius-pill);
+    color: var(--aura-color-card);
+    background: var(--aura-color-success);
+    font-weight: 800;
+  }
+  .aura-product-overview__mini-stack {
+    display: grid;
+    gap: 4px;
+  }
+  .aura-product-overview__mini-stack span {
+    display: block;
+    width: 34px;
+    height: 8px;
+    border-radius: var(--aura-radius-pill);
+    background: var(--aura-gradient-primary);
+  }
+  .aura-product-overview__mini-stack span:nth-child(2) {
+    width: 26px;
+    background: var(--aura-gradient-secondary);
+  }
+  .aura-product-overview__mini-stack span:nth-child(3) {
+    width: 40px;
+    background: var(--aura-gradient-golden);
+  }
+  .aura-product-overview__accent {
+    position: absolute;
+    bottom: -24px;
+    right: -24px;
+    width: 12rem;
+    height: 12rem;
+    border-radius: var(--aura-radius-lg);
+    opacity: 0.5;
+    z-index: -1;
+  }
+  .aura-product-overview--image-left .aura-product-overview__accent {
+    right: auto;
+    left: -24px;
+  }
+
+  @media (max-width: 991px) {
+    .aura-product-overview__inner {
+      grid-template-columns: 1fr;
+      gap: var(--aura-space-12);
+    }
+    .aura-product-overview--image-left .aura-product-overview__media { order: 0; }
+    .aura-product-overview__accent { display: none; }
+    .aura-product-overview__floating-card--top { right: var(--aura-space-4); }
+    .aura-product-overview__floating-card--bottom { right: var(--aura-space-6); }
+  }
+
+  @media (max-width: 575px) {
+    .aura-product-overview {
+      padding: var(--aura-section-padding) var(--aura-space-4);
+    }
+    .aura-product-overview__visual {
+      min-height: 420px;
+      padding: var(--aura-space-5);
+    }
+    .aura-product-overview__dashboard {
+      width: 100%;
+    }
+    .aura-product-overview__floating-card {
+      min-width: 0;
+      left: var(--aura-space-5);
+      right: var(--aura-space-5);
+    }
+    .aura-product-overview__floating-card--top {
+      top: auto;
+      bottom: 104px;
+    }
+    .aura-product-overview__floating-card--bottom {
+      bottom: var(--aura-space-5);
+    }
+  }
+  {% end_scope_css %}
+</style>
+{% end_require_css %}

@@ -1,0 +1,14 @@
+{
+  "global": false,
+  "content_types": [
+    "LANDING_PAGE",
+    "SITE_PAGE"
+  ],
+  "host_template_types": [
+    "PAGE"
+  ],
+  "module_id": 214409896810,
+  "label": "Section Header",
+  "icon": "../../images/module-icons/heading.svg",
+  "is_available_for_new_content": true
+}

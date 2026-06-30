@@ -1,0 +1,248 @@
+[
+  {
+    "id": "section_head",
+    "name": "section_head",
+    "label": "Section Header",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "id": "section_head.enable",
+        "name": "enable",
+        "label": "Show Section Header",
+        "required": false,
+        "locked": false,
+        "display": "toggle",
+        "type": "boolean",
+        "display_width": null,
+        "default": true
+      },
+      {
+        "id": "section_head.heading",
+        "name": "heading",
+        "label": "Heading",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Alerts"
+      }
+    ],
+    "tab": "CONTENT",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null
+  },
+  {
+    "id": "display_mode",
+    "name": "display_mode",
+    "label": "Display Mode",
+    "required": false,
+    "locked": false,
+    "display": "select",
+    "choices": [
+      [
+        "custom",
+        "Custom Alerts"
+      ],
+      [
+        "showcase_all",
+        "Showcase All Types"
+      ]
+    ],
+    "multiple": false,
+    "reordering_enabled": true,
+    "preset": null,
+    "type": "choice",
+    "display_width": null,
+    "default": "showcase_all"
+  },
+  {
+    "id": "alerts",
+    "name": "alerts",
+    "label": "Alerts",
+    "required": false,
+    "locked": false,
+    "occurrence": {
+      "min": 1,
+      "max": 6,
+      "sorting_label_field": null,
+      "default": 1
+    },
+    "visibility": {
+      "controlling_field": null,
+      "controlling_field_path": "display_mode",
+      "controlling_value_regex": "custom",
+      "property": null,
+      "operator": "EQUAL",
+      "access": null
+    },
+    "children": [
+      {
+        "id": "alerts.alert_title",
+        "name": "alert_title",
+        "label": "Title",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Alert"
+      },
+      {
+        "id": "alerts.alert_message",
+        "name": "alert_message",
+        "label": "Message",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Message text."
+      },
+      {
+        "id": "alerts.alert_type",
+        "name": "alert_type",
+        "label": "Type",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "choices": [
+          [
+            "success",
+            "Success"
+          ],
+          [
+            "warning",
+            "Warning"
+          ],
+          [
+            "danger",
+            "Error"
+          ],
+          [
+            "info",
+            "Info"
+          ]
+        ],
+        "multiple": false,
+        "reordering_enabled": true,
+        "preset": null,
+        "type": "choice",
+        "display_width": null,
+        "default": "info"
+      }
+    ],
+    "tab": "CONTENT",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null
+  },
+  {
+    "id": "module_styles",
+    "name": "module_styles",
+    "label": "Module Styles",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "id": "module_styles.background_color",
+        "name": "background_color",
+        "label": "Background",
+        "required": false,
+        "locked": false,
+        "type": "color",
+        "display_width": null,
+        "default": {
+          "color": "#FFFBF5",
+          "opacity": 100
+        },
+        "inherited_value": {
+          "property_value_paths": {
+            "color": "theme.global_colors.surfaces.background.color"
+          }
+        }
+      }
+    ],
+    "tab": "CONTENT",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null
+  },
+  {
+    "id": "paddings",
+    "name": "paddings",
+    "label": "Paddings",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "id": "paddings.padding_top",
+        "name": "padding_top",
+        "label": "Top (px)",
+        "required": false,
+        "locked": false,
+        "display": "text",
+        "step": 1,
+        "type": "number",
+        "display_width": null,
+        "default": 32
+      },
+      {
+        "id": "paddings.padding_bottom",
+        "name": "padding_bottom",
+        "label": "Bottom (px)",
+        "required": false,
+        "locked": false,
+        "display": "text",
+        "step": 1,
+        "type": "number",
+        "display_width": null,
+        "default": 64
+      }
+    ],
+    "tab": "CONTENT",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null
+  },
+  {
+    "id": "settings",
+    "name": "settings",
+    "label": "Settings",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "id": "settings.css__id",
+        "name": "css__id",
+        "label": "CSS ID",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null
+      },
+      {
+        "id": "settings.css__class",
+        "name": "css__class",
+        "label": "CSS Class",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null
+      }
+    ],
+    "tab": "CONTENT",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null
+  }
+]

@@ -1,0 +1,28 @@
+/* Use Case page — section contrast and even responsive spacing */
+
+#hs_cos_wrapper_use-case-main .dnd-section,
+#hs_cos_wrapper_use-case-main .dnd-section[class*="padding"],
+#hs_cos_wrapper_use-case-main > .row-fluid-wrapper,
+#hs_cos_wrapper_use-case-main .row-fluid-wrapper {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#hs_cos_wrapper_use-case-main .dnd-section > .row-fluid-wrapper,
+#hs_cos_wrapper_use-case-main .dnd-section > .row-fluid,
+#hs_cos_wrapper_use-case-main .dnd-section .row-fluid-wrapper,
+#hs_cos_wrapper_use-case-main .dnd-section .row-fluid,
+#hs_cos_wrapper_use-case-main .dnd-section .span12 {
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: none !important;
+}
+
+#hs_cos_wrapper_use-case-main .aura-hero,
+#hs_cos_wrapper_use-case-main .aura-use-cases,
+#hs_cos_wrapper_use-case-main .aura-success-stories,
+#hs_cos_wrapper_use-case-main .aura-stats,
+#hs_cos_wrapper_use-case-main .aura-cta {
+  margin: 0 !important;
+}
+

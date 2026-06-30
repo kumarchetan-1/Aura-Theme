@@ -1,0 +1,38 @@
+/* Contact page — DnD resets and even responsive spacing */
+
+#hs_cos_wrapper_contact-main .dnd-section,
+#hs_cos_wrapper_contact-main-v2 .dnd-section,
+#hs_cos_wrapper_contact-main .dnd-section[class*="padding"],
+#hs_cos_wrapper_contact-main-v2 .dnd-section[class*="padding"],
+#hs_cos_wrapper_contact-main > .row-fluid-wrapper,
+#hs_cos_wrapper_contact-main-v2 > .row-fluid-wrapper,
+#hs_cos_wrapper_contact-main .row-fluid-wrapper,
+#hs_cos_wrapper_contact-main-v2 .row-fluid-wrapper {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#hs_cos_wrapper_contact-main .dnd-section > .row-fluid-wrapper,
+#hs_cos_wrapper_contact-main-v2 .dnd-section > .row-fluid-wrapper,
+#hs_cos_wrapper_contact-main .dnd-section > .row-fluid,
+#hs_cos_wrapper_contact-main-v2 .dnd-section > .row-fluid,
+#hs_cos_wrapper_contact-main .dnd-section .row-fluid-wrapper,
+#hs_cos_wrapper_contact-main-v2 .dnd-section .row-fluid-wrapper,
+#hs_cos_wrapper_contact-main .dnd-section .row-fluid,
+#hs_cos_wrapper_contact-main-v2 .dnd-section .row-fluid,
+#hs_cos_wrapper_contact-main .dnd-section .span12,
+#hs_cos_wrapper_contact-main-v2 .dnd-section .span12 {
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: none !important;
+}
+
+#hs_cos_wrapper_contact-main .aura-hero,
+#hs_cos_wrapper_contact-main-v2 .aura-hero,
+#hs_cos_wrapper_contact-main .aura-contact,
+#hs_cos_wrapper_contact-main-v2 .aura-contact,
+#hs_cos_wrapper_contact-main .aura-faq,
+#hs_cos_wrapper_contact-main-v2 .aura-faq {
+  margin: 0 !important;
+}
+

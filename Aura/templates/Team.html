@@ -1,0 +1,144 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  label: Team
+  screenshotPath: ../images/aura-previews/templates/team.png
+-->
+{% extends './layouts/base.html' %}
+{% block body %}
+{{ require_css(get_asset_url('../css/aura-team-sections.css')) }}
+<main id="main-content" class="body-container-wrapper">
+  {% dnd_area 'team-main-v2', label='Team' %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-hero.module',
+        badge='Our Team',
+        heading='Meet the People Behind This Theme',
+        highlight_text='',
+        subheading='A passionate team dedicated to helping you succeed online',
+        buttons=[],
+        styles={
+          'layout': 'centered',
+          'background_treatment': 'image',
+          'background_image': {
+            'src': 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1400&q=75&auto=format',
+            'alt': 'Team working together'
+          },
+          'image_overlay': 'gradient',
+          'background_color': { 'color': theme.global_colors.surfaces.background.color, 'opacity': 100 },
+          'padding_top': 96,
+          'padding_bottom': 72
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-team.module',
+        heading='',
+        subheading='',
+        members=[
+          {
+            'member_name': 'Chetan Kumar',
+            'role': 'CEO & Founder',
+            'bio': '5+ years of experience in full-stack development and DevOps.',
+            'avatar': { 'src': get_asset_url('../images/team/chetan-kumar-ceo.png'), 'alt': 'Chetan Kumar' },
+            'linkedin_url': 'https://www.linkedin.com/in/kumar-chetan/',
+            'twitter_url': 'https://x.com/ChetanK81816140',
+            'email': 'kumarchetan.npr@gmail.com'
+          },
+          {
+            'member_name': 'Aryan Antal',
+            'role': 'CTO',
+            'bio': 'Senior HubSpot CMS Developer focused on scalable theme architecture, CRO, and Core Web Vitals.',
+            'avatar': { 'src': get_asset_url('../images/team/aryan-antal-cto.png'), 'alt': 'Aryan Antal' },
+            'linkedin_url': 'https://www.linkedin.com/in/aryan-antal-74310920b/',
+            'github_url': '#',
+            'email': 'aryan@example.com'
+          },
+          {
+            'member_name': 'Emily Rodriguez',
+            'role': 'Lead Designer',
+            'bio': 'Award-winning designer passionate about user experience',
+            'avatar': { 'src': 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=160&h=160&fit=crop&q=70&auto=format', 'alt': 'Emily Rodriguez' },
+            'linkedin_url': '#',
+            'twitter_url': '#',
+            'email': 'emily@example.com'
+          },
+          {
+            'member_name': 'David Kim',
+            'role': 'Head of Development',
+            'bio': 'Full-stack developer with expertise in React and HubSpot',
+            'avatar': { 'src': 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=160&h=160&fit=crop&q=70&auto=format', 'alt': 'David Kim' },
+            'linkedin_url': '#',
+            'github_url': '#',
+            'email': 'david@example.com'
+          },
+          {
+            'member_name': 'Lisa Thompson',
+            'role': 'Customer Success Manager',
+            'bio': 'Dedicated to ensuring every customer achieves their goals',
+            'avatar': { 'src': 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=160&h=160&fit=crop&q=70&auto=format', 'alt': 'Lisa Thompson' },
+            'linkedin_url': '#',
+            'twitter_url': '#',
+            'email': 'lisa@example.com'
+          },
+          {
+            'member_name': 'James Anderson',
+            'role': 'Product Manager',
+            'bio': 'Strategic thinker focused on delivering exceptional products',
+            'avatar': { 'src': 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=160&h=160&fit=crop&q=70&auto=format', 'alt': 'James Anderson' },
+            'linkedin_url': '#',
+            'twitter_url': '#',
+            'email': 'james@example.com'
+          }
+        ],
+        styles={
+          'card_variant': 'detailed',
+          'columns': '3',
+          'background_color': { 'color': theme.global_colors.surfaces.background.color, 'opacity': 100 }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-team-values.module' %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-stats.module',
+        heading='',
+        subheading='',
+        items=[
+          { 'value': '50', 'suffix': '+', 'stat_label': 'Team Members' },
+          { 'value': '10', 'suffix': '+', 'stat_label': 'Countries' },
+          { 'value': '2500', 'suffix': '+', 'stat_label': 'Happy Clients' },
+          { 'value': '15', 'suffix': '+', 'stat_label': 'Years Experience' }
+        ],
+        styles={
+          'variant': 'gradient_text',
+          'background_color': { 'color': theme.global_colors.surfaces.background.color, 'opacity': 100 },
+          'accent_color': { 'color': theme.primary_color.color, 'opacity': 100 }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-cta-banner.module',
+        heading='Want to Join Our Team?',
+        subheading="We're always looking for talented people to join our mission",
+        buttons=[
+          { 'text': 'View Open Positions', 'style': 'aura-btn--white-solid', 'link': { 'url': { 'href': '/aura-careers' } } },
+          { 'text': 'Learn More', 'style': 'aura-btn--outline-white', 'link': { 'url': { 'href': '/aura-about' } } }
+        ],
+        styles={
+          'layout': 'full_bleed',
+          'variant': 'gradient',
+          'section_background': 'gradient',
+          'background_color': { 'color': theme.primary_color.color, 'opacity': 100 }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+  {% end_dnd_area %}
+</main>
+{% endblock body %}

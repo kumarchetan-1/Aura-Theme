@@ -1,0 +1,14 @@
+{
+  "global": false,
+  "content_types": [
+    "LANDING_PAGE",
+    "SITE_PAGE"
+  ],
+  "host_template_types": [
+    "PAGE"
+  ],
+  "module_id": 214522976687,
+  "label": "Conversion Split",
+  "icon": "../../images/module-icons/target.svg",
+  "is_available_for_new_content": true
+}

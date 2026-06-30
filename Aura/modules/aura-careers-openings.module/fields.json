@@ -1,0 +1,304 @@
+[
+  {
+    "id": "badge",
+    "name": "badge",
+    "label": "Badge Text",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Open Positions"
+  },
+  {
+    "id": "badge_style",
+    "name": "badge_style",
+    "label": "Badge Style",
+    "required": false,
+    "locked": false,
+    "display": "select",
+    "choices": [
+      [
+        "aura-badge--outline",
+        "Outline"
+      ],
+      [
+        "aura-badge--gradient",
+        "Gradient"
+      ]
+    ],
+    "multiple": false,
+    "reordering_enabled": true,
+    "preset": null,
+    "type": "choice",
+    "display_width": null,
+    "default": "aura-badge--gradient"
+  },
+  {
+    "id": "heading",
+    "name": "heading",
+    "label": "Heading",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Current Openings"
+  },
+  {
+    "id": "subheading",
+    "name": "subheading",
+    "label": "Subheading",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Find your next opportunity with us"
+  },
+  {
+    "id": "section_anchor",
+    "name": "section_anchor",
+    "label": "Section Anchor ID",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "openings"
+  },
+  {
+    "id": "openings",
+    "name": "openings",
+    "label": "Job Openings",
+    "required": false,
+    "locked": false,
+    "occurrence": {
+      "min": 1,
+      "max": 12,
+      "sorting_label_field": null,
+      "default": 6
+    },
+    "children": [
+      {
+        "id": "openings.job_title",
+        "name": "job_title",
+        "label": "Job Title",
+        "required": true,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Senior Frontend Developer"
+      },
+      {
+        "id": "openings.department",
+        "name": "department",
+        "label": "Department",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Engineering"
+      },
+      {
+        "id": "openings.location",
+        "name": "location",
+        "label": "Location",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Remote"
+      },
+      {
+        "id": "openings.job_type",
+        "name": "job_type",
+        "label": "Job Type",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Full-time"
+      },
+      {
+        "id": "openings.salary_range",
+        "name": "salary_range",
+        "label": "Salary Range",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "$90k - $130k"
+      },
+      {
+        "id": "openings.description",
+        "name": "description",
+        "label": "Description",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Build beautiful, responsive interfaces using React and modern web technologies"
+      },
+      {
+        "id": "openings.apply_link",
+        "name": "apply_link",
+        "label": "Apply Link",
+        "required": false,
+        "locked": false,
+        "supported_types": [
+          "EXTERNAL",
+          "CONTENT"
+        ],
+        "show_advanced_rel_options": false,
+        "type": "link",
+        "display_width": null,
+        "default": {
+          "url": {
+            "href": "/aura-contact"
+          }
+        }
+      },
+      {
+        "id": "openings.apply_text",
+        "name": "apply_text",
+        "label": "Apply Button Text",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Apply Now"
+      }
+    ],
+    "tab": "CONTENT",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null,
+    "default": [
+      {
+        "job_title": "Senior Frontend Developer",
+        "department": "Engineering",
+        "location": "Remote",
+        "job_type": "Full-time",
+        "salary_range": "$90k - $130k",
+        "description": "Build beautiful, responsive interfaces using React and modern web technologies",
+        "apply_text": "Apply Now",
+        "apply_link": {
+          "url": {
+            "href": "/aura-contact"
+          }
+        }
+      },
+      {
+        "job_title": "UX/UI Designer",
+        "department": "Design",
+        "location": "New York, NY",
+        "job_type": "Full-time",
+        "salary_range": "$80k - $110k",
+        "description": "Create stunning user experiences that delight customers and drive results",
+        "apply_text": "Apply Now",
+        "apply_link": {
+          "url": {
+            "href": "/aura-contact"
+          }
+        }
+      },
+      {
+        "job_title": "Customer Success Manager",
+        "department": "Customer Success",
+        "location": "Remote",
+        "job_type": "Full-time",
+        "salary_range": "$60k - $85k",
+        "description": "Help our customers achieve their goals and maximize value from our products",
+        "apply_text": "Apply Now",
+        "apply_link": {
+          "url": {
+            "href": "/aura-contact"
+          }
+        }
+      },
+      {
+        "job_title": "HubSpot Developer",
+        "department": "Engineering",
+        "location": "Remote",
+        "job_type": "Full-time",
+        "salary_range": "$85k - $120k",
+        "description": "Develop custom HubSpot themes, modules, and integrations for our clients",
+        "apply_text": "Apply Now",
+        "apply_link": {
+          "url": {
+            "href": "/aura-contact"
+          }
+        }
+      },
+      {
+        "job_title": "Content Marketing Manager",
+        "department": "Marketing",
+        "location": "Remote",
+        "job_type": "Full-time",
+        "salary_range": "$70k - $95k",
+        "description": "Create compelling content that attracts and engages our target audience",
+        "apply_text": "Apply Now",
+        "apply_link": {
+          "url": {
+            "href": "/aura-contact"
+          }
+        }
+      },
+      {
+        "job_title": "DevOps Engineer",
+        "department": "Engineering",
+        "location": "San Francisco, CA",
+        "job_type": "Full-time",
+        "salary_range": "$100k - $140k",
+        "description": "Build and maintain our infrastructure, CI/CD pipelines, and deployment systems",
+        "apply_text": "Apply Now",
+        "apply_link": {
+          "url": {
+            "href": "/aura-contact"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "styles",
+    "name": "styles",
+    "label": "Styles",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "id": "styles.background_color",
+        "name": "background_color",
+        "label": "Background",
+        "required": false,
+        "locked": false,
+        "type": "color",
+        "display_width": null,
+        "default": {
+          "color": "#FFFFFF",
+          "opacity": 100
+        },
+        "inherited_value": {
+          "property_value_paths": {
+            "color": "theme.global_colors.surfaces.section_dark.color"
+          }
+        }
+      }
+    ],
+    "tab": "STYLE",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null
+  }
+]

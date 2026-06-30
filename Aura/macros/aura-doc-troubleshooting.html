@@ -1,0 +1,92 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: false
+  label: Aura documentation troubleshooting
+-->
+{% from '../../macros/aura-icon.html' import aura_doc_icon %}
+
+{%- macro aura_doc_troubleshooting(doc_id, items) -%}
+<article class="aura-docs-hub__article" id="{{ doc_id }}-troubleshooting">
+  <h2>Troubleshooting</h2>
+  <p>Common issues and quick fixes. Expand each item for details.</p>
+
+  {%- if items and items|length > 0 -%}
+    {%- for item in items -%}
+      <details class="aura-docs-hub__accordion">
+        <summary>
+          {%- if item.icon_type -%}
+            <span class="aura-docs-hub__accordion-icon aura-gradient-primary" aria-hidden="true">{{ aura_doc_icon(item.icon_type) }}</span>
+          {%- endif -%}
+          <span>{{ item.title }}</span>
+        </summary>
+        {%- if item.content -%}
+          <div class="aura-docs-hub__accordion-body">{{ item.content }}</div>
+        {%- endif -%}
+      </details>
+    {%- endfor -%}
+  {%- else -%}
+    <details class="aura-docs-hub__accordion">
+      <summary>
+        <span class="aura-docs-hub__accordion-icon aura-gradient-primary" aria-hidden="true">{{ aura_doc_icon('settings') }}</span>
+        <span>Theme settings changes not visible</span>
+      </summary>
+      <div class="aura-docs-hub__accordion-body">
+        <ul>
+          <li>Hard-refresh the preview (<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>).</li>
+          <li>Republish the page after saving theme settings.</li>
+          <li>Check if a module <strong>Style</strong> tab overrides the global background or colors.</li>
+          <li>Clear HubSpot CDN cache by republishing the theme from Design Manager.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="aura-docs-hub__accordion">
+      <summary>
+        <span class="aura-docs-hub__accordion-icon aura-gradient-secondary" aria-hidden="true">{{ aura_doc_icon('blog') }}</span>
+        <span>Blog tag filters are empty</span>
+      </summary>
+      <div class="aura-docs-hub__accordion-body">
+        <ul>
+          <li>Confirm posts have <strong>tags</strong> assigned in the blog editor.</li>
+          <li>Verify <strong>Blog Listing</strong> is set as the blog listing template.</li>
+          <li>Publish at least one tagged post — draft-only tags may not appear in filters.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="aura-docs-hub__accordion">
+      <summary>
+        <span class="aura-docs-hub__accordion-icon aura-gradient-accent" aria-hidden="true">{{ aura_doc_icon('forms') }}</span>
+        <span>Forms look unstyled</span>
+      </summary>
+      <div class="aura-docs-hub__accordion-body">
+        <ul>
+          <li>Ensure the form is a HubSpot form (not a raw HTML embed).</li>
+          <li>New form editor forms use <code>hsfc-*</code> classes — Aura includes styles for both editors.</li>
+          <li>Check that the page uses an Aura template (system form CSS loads with the theme).</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="aura-docs-hub__accordion">
+      <summary>
+        <span class="aura-docs-hub__accordion-icon aura-gradient-primary" aria-hidden="true">{{ aura_doc_icon('mobile') }}</span>
+        <span>Mobile layout issues</span>
+      </summary>
+      <div class="aura-docs-hub__accordion-body">
+        <p>The Aura mobile breakpoint is <strong>767px</strong>. Preview at 375px and 477px in HubSpot responsive mode. The header collapses to a hamburger menu; multi-column grids stack to single column.</p>
+      </div>
+    </details>
+
+    <details class="aura-docs-hub__accordion">
+      <summary>
+        <span class="aura-docs-hub__accordion-icon aura-gradient-secondary" aria-hidden="true">{{ aura_doc_icon('modules') }}</span>
+        <span>Module changes affected other pages</span>
+      </summary>
+      <div class="aura-docs-hub__accordion-body">
+        <p>Modules are shared assets. Editing module <em>source</em> in Design Manager updates every instance. For page-specific content, edit the module <em>instance</em> in the page editor fields — not the module HTML/CSS files.</p>
+      </div>
+    </details>
+  {%- endif -%}
+</article>
+{%- endmacro -%}

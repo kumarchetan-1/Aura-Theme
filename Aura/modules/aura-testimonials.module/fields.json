@@ -1,0 +1,369 @@
+[
+  {
+    "id": "settings",
+    "name": "settings",
+    "label": "Settings",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "id": "settings.autoplay_interval",
+        "name": "autoplay_interval",
+        "label": "Autoplay Interval (ms)",
+        "required": false,
+        "locked": false,
+        "display": "text",
+        "min": 2000,
+        "max": 15000,
+        "step": 500,
+        "type": "number",
+        "display_width": null,
+        "default": 4500
+      },
+      {
+        "id": "settings.show_arrows",
+        "name": "show_arrows",
+        "label": "Show Navigation Arrows",
+        "required": false,
+        "locked": false,
+        "display": "checkbox",
+        "type": "boolean",
+        "display_width": null,
+        "default": false
+      },
+      {
+        "id": "settings.show_pagination",
+        "name": "show_pagination",
+        "label": "Show Pagination Dots",
+        "required": false,
+        "locked": false,
+        "display": "checkbox",
+        "type": "boolean",
+        "display_width": null,
+        "default": false
+      },
+      {
+        "id": "settings.transition",
+        "name": "transition",
+        "label": "Transition",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "choices": [
+          [
+            "slide",
+            "Slide"
+          ],
+          [
+            "fade",
+            "Fade"
+          ]
+        ],
+        "multiple": false,
+        "reordering_enabled": true,
+        "preset": null,
+        "type": "choice",
+        "display_width": null,
+        "default": "slide"
+      }
+    ],
+    "tab": "CONTENT",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null
+  },
+  {
+    "id": "styles",
+    "name": "styles",
+    "label": "Styles",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "id": "styles.layout",
+        "name": "layout",
+        "label": "Layout",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "choices": [
+          [
+            "slider",
+            "Multi-card Slider (3 per view)"
+          ],
+          [
+            "featured",
+            "Single Slide (featured quote)"
+          ]
+        ],
+        "multiple": false,
+        "reordering_enabled": true,
+        "preset": null,
+        "type": "choice",
+        "display_width": null,
+        "default": "slider"
+      },
+      {
+        "id": "styles.background_color",
+        "name": "background_color",
+        "label": "Section Background",
+        "required": false,
+        "locked": false,
+        "type": "color",
+        "display_width": null,
+        "default": {
+          "color": "#FFFBF5",
+          "opacity": 100
+        },
+        "inherited_value": {
+          "property_value_paths": {
+            "color": "theme.global_colors.surfaces.background.color"
+          }
+        }
+      },
+      {
+        "id": "styles.card_background",
+        "name": "card_background",
+        "label": "Card Background (Single slide layout)",
+        "required": false,
+        "locked": false,
+        "type": "color",
+        "display_width": null,
+        "default": {
+          "color": "#FFFFFF",
+          "opacity": 100
+        },
+        "inherited_value": {
+          "property_value_paths": {
+            "color": "theme.global_colors.surfaces.section_dark.color"
+          }
+        }
+      }
+    ],
+    "tab": "STYLE",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null
+  },
+  {
+    "id": "badge",
+    "name": "badge",
+    "label": "Badge Text",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": ""
+  },
+  {
+    "id": "badge_style",
+    "name": "badge_style",
+    "label": "Badge Style",
+    "required": false,
+    "locked": false,
+    "visibility": {
+      "controlling_field": null,
+      "controlling_field_path": "badge",
+      "controlling_value_regex": ".+",
+      "property": null,
+      "operator": "MATCHES_REGEX",
+      "access": null
+    },
+    "display": "select",
+    "choices": [
+      [
+        "aura-badge--outline",
+        "Outline"
+      ],
+      [
+        "aura-badge--gradient",
+        "Gradient"
+      ]
+    ],
+    "multiple": false,
+    "reordering_enabled": true,
+    "preset": null,
+    "type": "choice",
+    "display_width": null,
+    "default": "aura-badge--outline"
+  },
+  {
+    "id": "heading",
+    "name": "heading",
+    "label": "Heading",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Loved by Developers & Marketers"
+  },
+  {
+    "id": "subheading",
+    "name": "subheading",
+    "label": "Subheading",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Join hundreds of satisfied customers who have transformed their HubSpot websites with our premium theme."
+  },
+  {
+    "id": "testimonials",
+    "name": "testimonials",
+    "label": "Testimonials",
+    "required": false,
+    "locked": false,
+    "occurrence": {
+      "min": 1,
+      "max": 9,
+      "sorting_label_field": null,
+      "default": 5
+    },
+    "children": [
+      {
+        "id": "testimonials.quote",
+        "name": "quote",
+        "label": "Quote",
+        "required": true,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "This theme transformed our HubSpot website. The design is modern, professional, and our conversion rate increased by 40%."
+      },
+      {
+        "id": "testimonials.author",
+        "name": "author",
+        "label": "Author",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Sarah Johnson"
+      },
+      {
+        "id": "testimonials.role",
+        "name": "role",
+        "label": "Role",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Marketing Director"
+      },
+      {
+        "id": "testimonials.company",
+        "name": "company",
+        "label": "Company",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "TechCorp"
+      },
+      {
+        "id": "testimonials.rating",
+        "name": "rating",
+        "label": "Star Rating",
+        "required": false,
+        "locked": false,
+        "display": "text",
+        "min": 0,
+        "max": 5,
+        "step": 1,
+        "type": "number",
+        "display_width": null,
+        "default": 5
+      },
+      {
+        "id": "testimonials.avatar",
+        "name": "avatar",
+        "label": "Avatar",
+        "required": false,
+        "locked": false,
+        "responsive": true,
+        "resizable": true,
+        "show_loading": true,
+        "type": "image",
+        "display_width": null,
+        "default": {
+          "src": "https://images.unsplash.com/photo-1689600944138-da3b150d9cb8?w=400&q=80",
+          "alt": "Sarah Johnson",
+          "loading": "lazy",
+          "width": 80,
+          "height": 80
+        }
+      }
+    ],
+    "tab": "CONTENT",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null,
+    "default": [
+      {
+        "quote": "This theme transformed our HubSpot website. The design is modern, professional, and our conversion rate increased by 40%.",
+        "author": "Sarah Johnson",
+        "role": "Marketing Director",
+        "company": "TechCorp",
+        "rating": 5,
+        "avatar": {
+          "src": "https://images.unsplash.com/photo-1689600944138-da3b150d9cb8?w=400&q=80",
+          "alt": "Sarah Johnson"
+        }
+      },
+      {
+        "quote": "Incredible value for money. The documentation is excellent and the theme is so easy to customize. Highly recommend!",
+        "author": "Michael Chen",
+        "role": "CEO",
+        "company": "StartupHub",
+        "rating": 5,
+        "avatar": {
+          "src": "https://images.unsplash.com/photo-1568585105565-e372998a195d?w=400&q=80",
+          "alt": "Michael Chen"
+        }
+      },
+      {
+        "quote": "The design system is beautifully crafted. It saved us months of development time and our clients love the modern aesthetic.",
+        "author": "Emily Rodriguez",
+        "role": "Lead Designer",
+        "company": "Creative Agency",
+        "rating": 5,
+        "avatar": {
+          "src": "https://images.unsplash.com/photo-1762522921456-cdfe882d36c3?w=400&q=80",
+          "alt": "Emily Rodriguez"
+        }
+      },
+      {
+        "quote": "We launched our new site in under two weeks. The modular sections and documentation made customization straightforward for our whole team.",
+        "author": "David Park",
+        "role": "Customer Success Lead",
+        "company": "GrowthLabs",
+        "rating": 5,
+        "avatar": {
+          "src": "https://images.unsplash.com/photo-1761522002071-67755dc6c820?w=400&q=80",
+          "alt": "David Park"
+        }
+      },
+      {
+        "quote": "Our bounce rate dropped and demo requests went up within the first month. The theme pays for itself.",
+        "author": "Lisa Thompson",
+        "role": "VP Marketing",
+        "company": "CloudScale",
+        "rating": 5,
+        "avatar": {
+          "src": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80",
+          "alt": "Lisa Thompson"
+        }
+      }
+    ]
+  }
+]

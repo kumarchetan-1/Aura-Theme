@@ -1,0 +1,699 @@
+{# HubSpot forms — legacy (.hs-form) + new editor (.hsfc- / --hsf-* variables) #}
+{% set forms = theme.forms %}
+{% set btn = theme.buttons.primary_button %}
+
+/* ── New HubSpot forms (Form Editor / hsfc island) — CSS variables from theme Forms tab ── */
+.aura-body,
+.aura-body [data-hs-island="true"],
+.aura-body .hsfc-Renderer,
+.aura-body .hsfc-FormWrapper,
+.aura-body form.hsfc-Form {
+  --hsf-global__font-family: var(--aura-font-body);
+  --hsf-global__font-size: {{ theme.typography.base_size }}px;
+  --hsf-global__color: {{ forms.label_color.color }};
+  --hsf-global-error__color: var(--aura-color-danger);
+
+  --hsf-row__horizontal-spacing: var(--aura-space-6);
+  --hsf-row__vertical-spacing: var(--aura-space-6);
+  --hsf-module__vertical-spacing: var(--aura-space-4);
+
+  --hsf-button__font-family: var(--aura-font-body);
+  --hsf-button__font-size: {{ theme.typography.base_size }}px;
+  --hsf-button__color: {{ btn.text_color.color }};
+  --hsf-button__background-color: {{ btn.background_color.color }};
+  --hsf-button__background-image: none;
+  --hsf-button__border-radius: {{ btn.border_radius }}px;
+  --hsf-button__padding: {{ btn.padding_y }}px {{ btn.padding_x }}px;
+  --hsf-button__box-shadow: none;
+
+  --hsf-background__background-color: transparent;
+  --hsf-background__background-image: none;
+  --hsf-background__border-style: none;
+  --hsf-background__border-color: transparent;
+  --hsf-background__border-radius: 0;
+  --hsf-background__border-width: 0;
+  --hsf-background__padding: 0;
+
+  --hsf-field-label__font-family: var(--aura-font-body);
+  --hsf-field-label__font-size: var(--aura-text-sm);
+  --hsf-field-label__color: {{ forms.label_color.color }};
+  --hsf-field-label-requiredindicator__color: var(--aura-color-danger);
+  --hsf-field-description__font-family: var(--aura-font-body);
+  --hsf-field-description__color: var(--aura-color-text-secondary);
+  --hsf-field-footer__font-family: var(--aura-font-body);
+  --hsf-field-footer__color: var(--aura-color-text-secondary);
+
+  --hsf-field-input__font-family: var(--aura-font-body);
+  --hsf-field-input__color: var(--aura-color-text);
+  --hsf-field-input__background-color: {{ forms.field_background.color }};
+  --hsf-field-input__placeholder-color: var(--aura-color-text-muted);
+  --hsf-field-input__border-color: {{ forms.field_border_color.color }};
+  --hsf-field-input__border-width: 1px;
+  --hsf-field-input__border-style: solid;
+  --hsf-field-input__border-radius: {{ forms.field_radius }}px;
+  --hsf-field-input__padding: 12px 16px;
+
+  --hsf-field-textarea__font-family: var(--aura-font-body);
+  --hsf-field-textarea__color: var(--aura-color-text);
+  --hsf-field-textarea__background-color: {{ forms.field_background.color }};
+  --hsf-field-textarea__placeholder-color: var(--aura-color-text-muted);
+  --hsf-field-textarea__border-color: {{ forms.field_border_color.color }};
+  --hsf-field-textarea__border-width: 1px;
+  --hsf-field-textarea__border-style: solid;
+  --hsf-field-textarea__border-radius: {{ forms.field_radius }}px;
+  --hsf-field-textarea__padding: 12px 16px;
+
+  --hsf-field-checkbox__background-color: {{ forms.field_background.color }};
+  --hsf-field-checkbox__color: var(--aura-color-text);
+  --hsf-field-checkbox__border-color: {{ forms.field_border_color.color }};
+
+  --hsf-field-radio__background-color: {{ forms.field_background.color }};
+  --hsf-field-radio__color: var(--aura-color-text);
+  --hsf-field-radio__border-color: {{ forms.field_border_color.color }};
+
+  --hsf-erroralert__font-family: var(--aura-font-body);
+  --hsf-erroralert__color: var(--aura-color-danger);
+  --hsf-infoalert__font-family: var(--aura-font-body);
+  --hsf-infoalert__color: var(--aura-color-text-secondary);
+}
+
+/* New forms — direct overrides (focus, buttons, layout) */
+.aura-body .hsfc-Form,
+.aura-body .hsfc-FormWrapper,
+.aura-body [data-hs-island="true"] .hsfc-Form {
+  font-family: var(--aura-font-body) !important;
+  width: 100% !important;
+}
+
+.aura-body .hsfc-Form .hsfc-TextInput,
+.aura-body .hsfc-Form .hsfc-TextareaInput,
+.aura-body .hsfc-Form .hsfc-EmailInput,
+.aura-body .hsfc-Form .hsfc-NumberInput,
+.aura-body .hsfc-Form .hsfc-DateInput,
+.aura-body .hsfc-Form .hsfc-FileInput,
+.aura-body .hsfc-Form select:not([class*="Phone"]):not([class*="phone"]) {
+  width: 100% !important;
+  max-width: 100% !important;
+  display: block !important;
+  box-sizing: border-box !important;
+  font-family: var(--aura-font-body) !important;
+  font-size: var(--aura-text-base) !important;
+  color: var(--aura-color-text) !important;
+  background: {{ forms.field_background.color }} !important;
+  border: 1px solid {{ forms.field_border_color.color }} !important;
+  border-radius: {{ forms.field_radius }}px !important;
+  padding: 12px 16px !important;
+  box-shadow: none !important;
+}
+
+.aura-body .hsfc-Form .hsfc-TextInput:focus,
+.aura-body .hsfc-Form .hsfc-TextareaInput:focus,
+.aura-body .hsfc-Form .hsfc-EmailInput:focus,
+.aura-body .hsfc-Form .hsfc-NumberInput:focus,
+.aura-body .hsfc-Form .hsfc-DateInput:focus,
+.aura-body .hsfc-Form select:not([class*="Phone"]):not([class*="phone"]):focus {
+  outline: none !important;
+  border-color: {{ forms.focus_color.color }} !important;
+  box-shadow: 0 0 0 3px {{ forms.focus_color.color }}26 !important;
+}
+
+/* Phone field — intl-tel-input (new + legacy HubSpot forms) */
+.aura-body .hsfc-Form .hsfc-PhoneInput,
+.aura-body .hsfc-Form .hsfc-Field:has(.iti) {
+  overflow: visible !important;
+}
+
+.aura-body .hsfc-Form .hsfc-PhoneInput:has(.iti) {
+  display: block !important;
+  width: 100% !important;
+  border: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+.aura-body .hsfc-Form .iti,
+.aura-body form.hs-form .iti {
+  --iti-border-color: {{ forms.field_border_color.color }};
+  --iti-spacer-horizontal: 12px;
+  display: block !important;
+  width: 100% !important;
+  position: relative !important;
+  overflow: visible !important;
+  border: 1px solid {{ forms.field_border_color.color }} !important;
+  border-radius: {{ forms.field_radius }}px !important;
+  background: {{ forms.field_background.color }} !important;
+}
+
+.aura-body .hsfc-Form .iti:focus-within,
+.aura-body form.hs-form .iti:focus-within {
+  border-color: {{ forms.focus_color.color }} !important;
+  box-shadow: 0 0 0 3px {{ forms.focus_color.color }}26 !important;
+}
+
+.aura-body .hsfc-Form .iti .iti__country-container,
+.aura-body .hsfc-Form .iti .iti__flag-container,
+.aura-body form.hs-form .iti .iti__country-container,
+.aura-body form.hs-form .iti .iti__flag-container {
+  position: absolute !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  z-index: 2;
+  display: flex !important;
+  align-items: center !important;
+  padding: 0 10px 0 16px !important;
+}
+
+.aura-body .hsfc-Form .iti button.iti__selected-country,
+.aura-body .hsfc-Form .iti .iti__selected-flag,
+.aura-body form.hs-form .iti button.iti__selected-country,
+.aura-body form.hs-form .iti .iti__selected-flag {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin: 0 !important;
+  padding: 0 8px 0 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-family: var(--aura-font-body) !important;
+  font-size: var(--aura-text-sm) !important;
+  font-weight: 500 !important;
+  color: var(--aura-color-text) !important;
+  cursor: pointer;
+  transform: none !important;
+  min-height: 0 !important;
+  width: auto !important;
+}
+
+.aura-body .hsfc-Form .iti .iti__selected-dial-code,
+.aura-body form.hs-form .iti .iti__selected-dial-code {
+  margin-left: 4px !important;
+  padding-right: 10px !important;
+  font-family: var(--aura-font-body) !important;
+  font-size: var(--aura-text-sm) !important;
+  color: var(--aura-color-text-muted) !important;
+  white-space: nowrap;
+}
+
+.aura-body .hsfc-Form .iti input[type="tel"],
+.aura-body .hsfc-Form .iti .iti__tel-input,
+.aura-body form.hs-form .iti input[type="tel"],
+.aura-body form.hs-form .iti .iti__tel-input,
+.aura-body form.hs-form .hs-fieldtype-intl-phone .hs-input {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 12px 16px 12px 7.25rem !important;
+  border: none !important;
+  border-radius: {{ forms.field_radius }}px !important;
+  background: transparent !important;
+  font-family: var(--aura-font-body) !important;
+  font-size: var(--aura-text-base) !important;
+  color: var(--aura-color-text) !important;
+  box-shadow: none !important;
+}
+
+.aura-body .iti__dropdown-content,
+.aura-body .iti--container,
+.aura-body .iti__country-list {
+  z-index: 10000 !important;
+}
+
+.aura-body .iti--container {
+  position: fixed !important;
+}
+
+/* Phone field — native HubSpot composite (no intl-tel-input) */
+.aura-body .hsfc-Form .hsfc-PhoneInput:not(:has(.iti)) {
+  display: flex !important;
+  align-items: stretch !important;
+  flex-wrap: nowrap !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  border: 1px solid {{ forms.field_border_color.color }} !important;
+  border-radius: {{ forms.field_radius }}px !important;
+  background: {{ forms.field_background.color }} !important;
+  overflow: visible !important;
+  padding: 0 !important;
+  gap: 0 !important;
+}
+
+.aura-body .hsfc-Form .hsfc-PhoneInput:not(:has(.iti)) select,
+.aura-body .hsfc-Form .hsfc-PhoneInput:not(:has(.iti)) button,
+.aura-body .hsfc-Form .hsfc-PhoneInput:not(:has(.iti)) [role="combobox"],
+.aura-body .hsfc-Form .hsfc-PhoneInput:not(:has(.iti)) [class*="Country"] {
+  width: auto !important;
+  min-width: 5.5rem !important;
+  max-width: 9rem !important;
+  flex: 0 0 auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+  padding: 12px 16px !important;
+  border: none !important;
+  border-right: 1px solid {{ forms.field_border_color.color }} !important;
+  border-radius: 0 !important;
+  background: {{ forms.field_background.color }} !important;
+  font-family: var(--aura-font-body) !important;
+  font-size: var(--aura-text-sm) !important;
+  color: var(--aura-color-text) !important;
+  box-shadow: none !important;
+  appearance: auto;
+  transform: none !important;
+}
+
+.aura-body .hsfc-Form .hsfc-PhoneInput:not(:has(.iti)) input,
+.aura-body .hsfc-Form .hsfc-PhoneInput:not(:has(.iti)) .hsfc-TextInput,
+.aura-body .hsfc-Form .hsfc-PhoneInput:not(:has(.iti)) input[type="tel"],
+.aura-body .hsfc-Form .hsfc-PhoneInput:not(:has(.iti)) input[type="text"] {
+  flex: 1 1 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  display: block !important;
+  margin: 0 !important;
+  padding: 12px 16px !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-family: var(--aura-font-body) !important;
+  font-size: var(--aura-text-base) !important;
+  color: var(--aura-color-text) !important;
+}
+
+.aura-body .hsfc-Form .hsfc-PhoneInput:not(:has(.iti)):focus-within {
+  border-color: {{ forms.focus_color.color }} !important;
+  box-shadow: 0 0 0 3px {{ forms.focus_color.color }}26 !important;
+}
+
+.aura-body form.hs-form .hs-fieldtype-phonenumber .hs-input {
+  width: 100% !important;
+}
+
+.aura-body .hsfc-Form label,
+.aura-body .hsfc-Form .hsfc-FieldLabel {
+  font-family: var(--aura-font-body) !important;
+  font-size: var(--aura-text-sm) !important;
+  font-weight: 500 !important;
+  color: {{ forms.label_color.color }} !important;
+}
+
+.aura-body .hsfc-Form .hsfc-NavigationRow button,
+.aura-body .hsfc-Form input[type="submit"],
+.aura-body .hsfc-Form button[type="submit"] {
+  font-family: var(--aura-font-body) !important;
+  font-size: var(--aura-text-base) !important;
+  font-weight: 500 !important;
+  color: {{ btn.text_color.color }} !important;
+  background: {{ btn.background_color.color }} !important;
+  border: 2px solid transparent !important;
+  border-radius: {{ btn.border_radius }}px !important;
+  padding: {{ btn.padding_y }}px {{ btn.padding_x }}px !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease, filter 0.2s ease;
+}
+
+.aura-body .hsfc-Form .hsfc-NavigationRow button:hover,
+.aura-body .hsfc-Form .hsfc-NavigationRow button:focus,
+.aura-body .hsfc-Form input[type="submit"]:hover,
+.aura-body .hsfc-Form input[type="submit"]:focus,
+.aura-body .hsfc-Form button[type="submit"]:hover,
+.aura-body .hsfc-Form button[type="submit"]:focus {
+  background: {{ btn.background_hover.color }} !important;
+  color: {{ btn.text_color.color }} !important;
+  transform: translateY(-1px);
+}
+
+.aura-body .hsfc-Row {
+  gap: var(--aura-space-6);
+}
+
+@media (max-width: 767px) {
+  .aura-body .hsfc-Row {
+    grid-template-columns: 1fr !important;
+  }
+
+  .aura-body .hsfc-Form .iti input[type="tel"],
+  .aura-body .hsfc-Form .iti .iti__tel-input,
+  .aura-body form.hs-form .iti input[type="tel"],
+  .aura-body form.hs-form .iti .iti__tel-input {
+    padding-left: 6.75rem !important;
+  }
+
+  .aura-body .hsfc-Form .iti .iti__country-container,
+  .aura-body .hsfc-Form .iti .iti__flag-container,
+  .aura-body form.hs-form .iti .iti__country-container,
+  .aura-body form.hs-form .iti .iti__flag-container {
+    padding-left: 12px !important;
+  }
+
+  .aura-body .hsfc-Form .hsfc-PhoneInput:not(:has(.iti)) select,
+  .aura-body .hsfc-Form .hsfc-PhoneInput:not(:has(.iti)) button,
+  .aura-body .hsfc-Form .hsfc-PhoneInput:not(:has(.iti)) [role="combobox"] {
+    min-width: 5rem !important;
+    padding: 12px 12px !important;
+  }
+}
+
+/* ── Legacy HubSpot forms (.hs-form) ── */
+.aura-body form.hs-form,
+.aura-body .hs-form-frame form {
+  font-family: var(--aura-font-body);
+}
+
+.aura-body form.hs-form fieldset {
+  max-width: none !important;
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.aura-body form.hs-form .hs-form-field {
+  margin-bottom: var(--aura-space-6) !important;
+  float: none !important;
+  width: 100% !important;
+}
+
+.aura-body form.hs-form .hs-form-field > label,
+.aura-body form.hs-form .hs-form-field > label span,
+.aura-body form.hs-form legend {
+  display: block;
+  font-family: var(--aura-font-body);
+  font-size: var(--aura-text-sm) !important;
+  font-weight: 500 !important;
+  color: {{ forms.label_color.color }} !important;
+  margin-bottom: var(--aura-space-2) !important;
+  padding: 0 !important;
+  width: auto !important;
+  text-align: left !important;
+}
+
+.aura-body form.hs-form .hs-form-required {
+  color: var(--aura-color-danger) !important;
+}
+
+.aura-body form.hs-form .input {
+  margin-right: 0 !important;
+  width: 100% !important;
+}
+
+.aura-body form.hs-form .hs-input,
+.aura-body form.hs-form input[type="text"],
+.aura-body form.hs-form input[type="email"],
+.aura-body form.hs-form input[type="tel"],
+.aura-body form.hs-form input[type="number"],
+.aura-body form.hs-form input[type="password"],
+.aura-body form.hs-form input[type="file"],
+.aura-body form.hs-form select.hs-input,
+.aura-body form.hs-form textarea.hs-input {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 12px 16px !important;
+  font-family: var(--aura-font-body) !important;
+  font-size: var(--aura-text-base) !important;
+  color: var(--aura-color-text) !important;
+  background: {{ forms.field_background.color }} !important;
+  border: 1px solid {{ forms.field_border_color.color }} !important;
+  border-radius: {{ forms.field_radius }}px !important;
+  box-shadow: none !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.aura-body form.hs-form .hs-input:focus,
+.aura-body form.hs-form input:focus,
+.aura-body form.hs-form select:focus,
+.aura-body form.hs-form textarea:focus {
+  outline: none !important;
+  border-color: {{ forms.focus_color.color }} !important;
+  box-shadow: 0 0 0 3px {{ forms.focus_color.color }}26 !important;
+}
+
+.aura-body form.hs-form .hs-error-msgs label,
+.aura-body form.hs-form .hs-error-msg {
+  color: var(--aura-color-danger) !important;
+  font-size: var(--aura-text-sm) !important;
+}
+
+.aura-body form.hs-form .legal-consent-container,
+.aura-body form.hs-form .legal-consent-container p,
+.aura-body form.hs-form .legal-consent-container label {
+  font-size: var(--aura-text-sm) !important;
+  color: var(--aura-color-text-secondary) !important;
+  line-height: 1.5;
+}
+
+.aura-body form.hs-form fieldset.form-columns-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--aura-space-6);
+  margin-bottom: 0 !important;
+}
+
+.aura-body form.hs-form fieldset.form-columns-2 .hs-form-field {
+  margin-bottom: 0 !important;
+}
+
+.aura-body form.hs-form input[type="submit"],
+.aura-body form.hs-form .hs-button,
+.aura-body form.hs-form a.hs-button {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: auto !important;
+  min-height: auto !important;
+  padding: {{ btn.padding_y }}px {{ btn.padding_x }}px !important;
+  font-family: var(--aura-font-body) !important;
+  font-size: var(--aura-text-base) !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+  color: {{ btn.text_color.color }} !important;
+  background: {{ btn.background_color.color }} !important;
+  border: 2px solid transparent !important;
+  border-radius: {{ btn.border_radius }}px !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  text-decoration: none !important;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.aura-body form.hs-form input[type="submit"]:hover,
+.aura-body form.hs-form input[type="submit"]:focus,
+.aura-body form.hs-form .hs-button:hover,
+.aura-body form.hs-form .hs-button:focus,
+.aura-body form.hs-form a.hs-button:hover,
+.aura-body form.hs-form a.hs-button:focus {
+  background: {{ btn.background_hover.color }} !important;
+  color: {{ btn.text_color.color }} !important;
+  transform: translateY(-1px);
+}
+
+.aura-body form.hs-form .submitted-message {
+  font-family: var(--aura-font-body);
+  color: var(--aura-color-text);
+  padding: var(--aura-space-4);
+  border-radius: var(--aura-radius-md);
+  background: var(--aura-color-surface);
+}
+
+/* Contact — full-width gradient submit (legacy + new forms) */
+.aura-body .aura-hs-form--full-width-submit .hs-submit,
+.aura-body .aura-hs-form--full-width-submit .hs-submit .actions,
+.aura-body .aura-hs-form--full-width-submit .hsfc-NavigationRow {
+  width: 100% !important;
+  text-align: center;
+}
+
+.aura-body .aura-hs-form--full-width-submit input[type="submit"],
+.aura-body .aura-hs-form--full-width-submit .hs-button,
+.aura-body .aura-hs-form--full-width-submit a.hs-button,
+.aura-body .aura-hs-form--full-width-submit .hsfc-Form button[type="submit"],
+.aura-body .aura-hs-form--full-width-submit .hsfc-NavigationRow button {
+  width: 100% !important;
+  padding: 16px 32px !important;
+  font-size: var(--aura-text-lg) !important;
+}
+
+.aura-body .aura-hs-form--gradient-submit input[type="submit"],
+.aura-body .aura-hs-form--gradient-submit .hs-button,
+.aura-body .aura-hs-form--gradient-submit a.hs-button,
+.aura-body .aura-hs-form--gradient-submit .hsfc-Form button[type="submit"],
+.aura-body .aura-hs-form--gradient-submit .hsfc-NavigationRow button {
+  background: var(--aura-gradient-primary) !important;
+  border: none !important;
+  --hsf-button__background-color: transparent;
+  --hsf-button__background-image: var(--aura-gradient-primary);
+}
+
+.aura-body .aura-hs-form--gradient-submit input[type="submit"]:hover,
+.aura-body .aura-hs-form--gradient-submit input[type="submit"]:focus,
+.aura-body .aura-hs-form--gradient-submit .hs-button:hover,
+.aura-body .aura-hs-form--gradient-submit .hsfc-Form button[type="submit"]:hover,
+.aura-body .aura-hs-form--gradient-submit .hsfc-NavigationRow button:hover {
+  background: var(--aura-gradient-primary) !important;
+  filter: brightness(1.05);
+}
+
+/* Lead capture — inline email + submit (legacy + new forms) */
+.aura-body .aura-hs-form--inline-submit {
+  --aura-inline-field-height: 52px;
+}
+
+.aura-body .aura-hs-form--inline-submit form.hs-form {
+  display: flex !important;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--aura-space-3);
+  margin: 0 !important;
+}
+
+.aura-body .aura-hs-form--inline-submit form.hs-form fieldset {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0;
+  max-width: none !important;
+}
+
+.aura-body .aura-hs-form--inline-submit form.hs-form .hs-form-field {
+  margin-bottom: 0 !important;
+  width: 100%;
+}
+
+.aura-body .aura-hs-form--inline-submit form.hs-form .hs-form-field > label {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.aura-body .aura-hs-form--inline-submit form.hs-form .hs-input,
+.aura-body .aura-hs-form--inline-submit form.hs-form input[type="email"],
+.aura-body .aura-hs-form--inline-submit form.hs-form input[type="text"] {
+  height: var(--aura-inline-field-height) !important;
+  min-height: var(--aura-inline-field-height) !important;
+  margin: 0 !important;
+}
+
+.aura-body .aura-hs-form--inline-submit form.hs-form .hs-submit,
+.aura-body .aura-hs-form--inline-submit form.hs-form .hs-submit .actions {
+  margin: 0 !important;
+  padding: 0 !important;
+  flex: 0 0 auto;
+}
+
+.aura-body .aura-hs-form--inline-submit form.hs-form input[type="submit"],
+.aura-body .aura-hs-form--inline-submit form.hs-form .hs-button {
+  height: var(--aura-inline-field-height) !important;
+  min-height: var(--aura-inline-field-height) !important;
+  max-height: var(--aura-inline-field-height) !important;
+  margin: 0 !important;
+  padding: 0 28px !important;
+  white-space: nowrap;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+}
+
+/* New HubSpot form editor */
+.aura-body .aura-hs-form--inline-submit .hsfc-Form,
+.aura-body .aura-hs-form--inline-submit .hsfc-FormWrapper,
+.aura-body .aura-hs-form--inline-submit [data-hs-island="true"] .hsfc-Form {
+  --hsf-row__horizontal-spacing: var(--aura-space-3);
+  --hsf-row__vertical-spacing: 0px;
+  --hsf-module__vertical-spacing: 0px;
+}
+
+.aura-body .aura-hs-form--inline-submit .hsfc-Form {
+  display: flex !important;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--aura-space-3);
+}
+
+.aura-body .aura-hs-form--inline-submit .hsfc-Row {
+  display: contents !important;
+}
+
+.aura-body .aura-hs-form--inline-submit .hsfc-Field,
+.aura-body .aura-hs-form--inline-submit .hsfc-EmailField {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0 !important;
+}
+
+.aura-body .aura-hs-form--inline-submit .hsfc-FieldLabel,
+.aura-body .aura-hs-form--inline-submit .hsfc-Form label {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.aura-body .aura-hs-form--inline-submit .hsfc-TextInput,
+.aura-body .aura-hs-form--inline-submit .hsfc-EmailInput,
+.aura-body .aura-hs-form--inline-submit .hsfc-Form input[type="email"],
+.aura-body .aura-hs-form--inline-submit .hsfc-Form input[type="text"] {
+  height: var(--aura-inline-field-height) !important;
+  min-height: var(--aura-inline-field-height) !important;
+  margin: 0 !important;
+}
+
+.aura-body .aura-hs-form--inline-submit .hsfc-NavigationRow {
+  flex: 0 0 auto;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: auto !important;
+}
+
+.aura-body .aura-hs-form--inline-submit .hsfc-Form button[type="submit"],
+.aura-body .aura-hs-form--inline-submit .hsfc-NavigationRow button {
+  height: var(--aura-inline-field-height) !important;
+  min-height: var(--aura-inline-field-height) !important;
+  max-height: var(--aura-inline-field-height) !important;
+  margin: 0 !important;
+  padding: 0 28px !important;
+  white-space: nowrap;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+}
+
+@media (max-width: 575px) {
+  .aura-body .aura-hs-form--inline-submit form.hs-form,
+  .aura-body .aura-hs-form--inline-submit .hsfc-Form {
+    flex-direction: column !important;
+    align-items: stretch;
+  }
+
+  .aura-body .aura-hs-form--inline-submit form.hs-form .hs-submit,
+  .aura-body .aura-hs-form--inline-submit form.hs-form input[type="submit"],
+  .aura-body .aura-hs-form--inline-submit form.hs-form .hs-button,
+  .aura-body .aura-hs-form--inline-submit .hsfc-NavigationRow,
+  .aura-body .aura-hs-form--inline-submit .hsfc-Form button[type="submit"] {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .aura-body form.hs-form fieldset.form-columns-2 {
+    grid-template-columns: 1fr;
+  }
+}

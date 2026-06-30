@@ -1,0 +1,217 @@
+/* Aura — system & utility pages */
+
+.aura-system-page {
+  min-height: 60vh;
+  padding: 96px var(--aura-space-6);
+  background: var(--aura-color-bg);
+}
+
+.aura-system-page--flush {
+  min-height: auto;
+  padding: 0;
+}
+
+.aura-system-page--center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.aura-system-page__inner {
+  max-width: var(--aura-container-lg);
+  margin: 0 auto;
+  width: 100%;
+}
+
+.aura-system-page__inner--narrow { max-width: 42rem; }
+.aura-system-page__inner--medium { max-width: 56rem; }
+
+/* HubSpot system module wrappers */
+.aura-system-hubspot {
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+.aura-system-hubspot .hs-subscriptions,
+.aura-system-hubspot .email-subscriptions,
+.aura-system-hubspot form,
+.aura-system-hubspot .password-prompt {
+  font-family: var(--aura-font-body);
+}
+
+/* HubSpot system module buttons — shared submit styles */
+.aura-system-hubspot .hs-button,
+.aura-system-hubspot input[type="submit"],
+.aura-system-hubspot button[type="submit"],
+.aura-system-page .hs-button,
+.aura-system-page input[type="submit"],
+.aura-system-page button[type="submit"],
+#email-prefs-form input[type="submit"],
+#email-prefs-form input[type="submit"].hs-button,
+#email-prefs-form .hs-button,
+#email-prefs-form a.cta_button,
+.backup-unsubscribe input[type="submit"],
+.password-prompt input[type="submit"],
+#hs-membership-form input[type="submit"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  background: var(--aura-gradient-primary) !important;
+  background-image: var(--aura-gradient-primary) !important;
+  color: var(--aura-color-card) !important;
+  border: none !important;
+  border-radius: var(--aura-btn-radius) !important;
+  padding: var(--aura-btn-padding-y) var(--aura-btn-padding-x) !important;
+  min-height: auto !important;
+  height: auto !important;
+  width: auto !important;
+  font-family: var(--aura-font-body) !important;
+  font-size: var(--aura-text-base) !important;
+  font-weight: var(--aura-btn-font-weight) !important;
+  line-height: 1.5 !important;
+  box-shadow: var(--aura-shadow-card) !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.aura-system-hubspot .hs-button:hover,
+.aura-system-hubspot .hs-button:focus,
+.aura-system-hubspot input[type="submit"]:hover,
+.aura-system-hubspot input[type="submit"]:focus,
+.aura-system-hubspot button[type="submit"]:hover,
+.aura-system-hubspot button[type="submit"]:focus,
+.aura-system-page .hs-button:hover,
+.aura-system-page .hs-button:focus,
+.aura-system-page input[type="submit"]:hover,
+.aura-system-page input[type="submit"]:focus,
+.aura-system-page button[type="submit"]:hover,
+.aura-system-page button[type="submit"]:focus,
+#email-prefs-form input[type="submit"]:hover,
+#email-prefs-form input[type="submit"]:focus,
+#email-prefs-form .hs-button:hover,
+#email-prefs-form .hs-button:focus,
+#email-prefs-form a.cta_button:hover,
+#email-prefs-form a.cta_button:focus,
+.backup-unsubscribe input[type="submit"]:hover,
+.backup-unsubscribe input[type="submit"]:focus,
+.password-prompt input[type="submit"]:hover,
+.password-prompt input[type="submit"]:focus,
+#hs-membership-form input[type="submit"]:hover,
+#hs-membership-form input[type="submit"]:focus {
+  background: var(--aura-gradient-primary) !important;
+  background-image: var(--aura-gradient-primary) !important;
+  color: var(--aura-color-card) !important;
+  box-shadow: var(--aura-shadow-hover) !important;
+  transform: translateY(-1px) !important;
+}
+
+.aura-system-hubspot input[type="email"],
+.aura-system-hubspot input[type="text"],
+.aura-system-hubspot input[type="password"],
+.aura-system-hubspot select,
+.aura-system-hubspot textarea {
+  width: 100%;
+  padding: 12px 16px;
+  font-family: var(--aura-font-body);
+  font-size: var(--aura-text-base);
+  color: var(--aura-color-text);
+  background: var(--aura-color-input-bg);
+  border: 1px solid var(--aura-color-border);
+  border-radius: var(--aura-radius-md);
+}
+
+.aura-system-hubspot label {
+  display: block;
+  font-size: var(--aura-text-sm);
+  font-weight: 500;
+  margin-bottom: var(--aura-space-2);
+  color: var(--aura-color-text);
+}
+
+/* Email subscription preferences — HubSpot #email-prefs-form */
+#email-prefs-form,
+#email-prefs-form .page-header,
+#email-prefs-form .header {
+  font-family: var(--aura-font-body);
+  color: var(--aura-color-text);
+}
+
+#email-prefs-form .page-header,
+#email-prefs-form .header {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin-bottom: var(--aura-space-6);
+}
+
+#email-prefs-form .page-header h2,
+#email-prefs-form .page-header h1 {
+  font-family: var(--aura-font-heading);
+  font-size: var(--aura-text-2xl);
+  font-weight: var(--aura-heading-weight);
+  margin: 0 0 var(--aura-space-2);
+  color: var(--aura-color-text);
+}
+
+#email-prefs-form .page-header p,
+#email-prefs-form .subscriber-email {
+  font-size: var(--aura-text-lg);
+  font-weight: 600;
+  color: var(--aura-color-text);
+  margin: 0 0 var(--aura-space-6);
+}
+
+#email-prefs-form p,
+#email-prefs-form .item {
+  font-size: var(--aura-text-base);
+  color: var(--aura-color-text-secondary);
+  line-height: 1.6;
+}
+
+#email-prefs-form label {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--aura-space-3);
+  font-size: var(--aura-text-base);
+  font-weight: 500;
+  color: var(--aura-color-text);
+  margin-bottom: var(--aura-space-4);
+  cursor: pointer;
+}
+
+#email-prefs-form input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--aura-color-primary);
+  flex-shrink: 0;
+}
+
+#email-prefs-form input[type="submit"] {
+  margin-top: var(--aura-space-6);
+}
+
+.aura-system-prefs__form #email-prefs-form .page-header h2,
+.aura-system-prefs__form #email-prefs-form .page-header h1 {
+  display: none;
+}
+
+.aura-system-hubspot--compact {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 0 var(--aura-space-6) var(--aura-space-8);
+  text-align: center;
+  font-size: var(--aura-text-sm);
+  color: var(--aura-color-text-secondary);
+}
+
+@media (max-width: 991px) {
+  .aura-system-page { padding: 64px var(--aura-space-6); }
+}
+
+@media (max-width: 575px) {
+  .aura-system-page { padding: 48px var(--aura-space-4); }
+}

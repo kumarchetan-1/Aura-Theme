@@ -1,0 +1,188 @@
+[
+  {
+    "id": "heading",
+    "name": "heading",
+    "label": "Heading",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Still Have Questions?"
+  },
+  {
+    "id": "subheading",
+    "name": "subheading",
+    "label": "Subheading",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Can't find what you're looking for? Our support team is here to help."
+  },
+  {
+    "id": "buttons",
+    "name": "buttons",
+    "label": "Buttons",
+    "required": false,
+    "locked": false,
+    "occurrence": {
+      "min": 0,
+      "max": 2,
+      "sorting_label_field": null,
+      "default": 2
+    },
+    "children": [
+      {
+        "id": "buttons.text",
+        "name": "text",
+        "label": "Text",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Contact Support"
+      },
+      {
+        "id": "buttons.link",
+        "name": "link",
+        "label": "Link",
+        "required": false,
+        "locked": false,
+        "supported_types": [
+          "EXTERNAL",
+          "CONTENT"
+        ],
+        "show_advanced_rel_options": false,
+        "type": "link",
+        "display_width": null,
+        "default": {
+          "url": {
+            "href": "/aura-contact"
+          }
+        }
+      },
+      {
+        "id": "buttons.style",
+        "name": "style",
+        "label": "Style",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "choices": [
+          [
+            "aura-btn--gradient-primary",
+            "Gradient Primary"
+          ],
+          [
+            "aura-btn--primary",
+            "Primary"
+          ],
+          [
+            "aura-btn--outline",
+            "Outline"
+          ]
+        ],
+        "multiple": false,
+        "reordering_enabled": true,
+        "preset": null,
+        "type": "choice",
+        "display_width": null,
+        "default": "aura-btn--gradient-primary"
+      },
+      {
+        "id": "buttons.icon_type",
+        "name": "icon_type",
+        "label": "Icon",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "choices": [
+          [
+            "mail",
+            "Mail"
+          ],
+          [
+            "book",
+            "Book"
+          ],
+          [
+            "message",
+            "Message"
+          ],
+          [
+            "none",
+            "None"
+          ]
+        ],
+        "multiple": false,
+        "reordering_enabled": true,
+        "preset": null,
+        "type": "choice",
+        "display_width": null,
+        "default": "mail"
+      }
+    ],
+    "tab": "CONTENT",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null,
+    "default": [
+      {
+        "text": "Contact Support",
+        "style": "aura-btn--gradient-primary",
+        "icon_type": "mail",
+        "link": {
+          "url": {
+            "href": "/aura-contact"
+          }
+        }
+      },
+      {
+        "text": "View Documentation",
+        "style": "aura-btn--outline",
+        "icon_type": "book",
+        "link": {
+          "url": {
+            "href": "/aura-documentation"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "styles",
+    "name": "styles",
+    "label": "Styles",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "id": "styles.background_color",
+        "name": "background_color",
+        "label": "Section Background",
+        "required": false,
+        "locked": false,
+        "type": "color",
+        "display_width": null,
+        "default": {
+          "color": "#FFFFFF",
+          "opacity": 100
+        },
+        "inherited_value": {
+          "property_value_paths": {
+            "color": "theme.global_colors.surfaces.section_dark.color"
+          }
+        }
+      }
+    ],
+    "tab": "STYLE",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null
+  }
+]

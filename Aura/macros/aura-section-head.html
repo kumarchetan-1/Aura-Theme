@@ -1,0 +1,20 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: false
+  label: Aura section head
+-->
+{% from '../../macros/aura-icon.html' import aura_icon %}
+
+{%- macro aura_section_head(section_head) -%}
+  {%- if section_head and section_head.enable -%}
+  <div class="aura-sg__section-head">
+    {%- if section_head.icon != 'none' -%}
+    <div class="aura-sg__section-icon aura-gradient-{{ section_head.icon_gradient }}" aria-hidden="true">
+      {{ aura_icon(section_head.icon) }}
+    </div>
+    {%- endif -%}
+    {%- if section_head.heading -%}<h2>{{ section_head.heading }}</h2>{%- endif -%}
+  </div>
+  {%- if section_head.subheading -%}<p class="aura-sg__section-sub">{{ section_head.subheading }}</p>{%- endif -%}
+  {%- endif -%}
+{%- endmacro -%}

@@ -1,0 +1,100 @@
+{% from '../../macros/aura-bg.html' import aura_section_background %}
+<section class="aura-product-specs" aria-labelledby="aura-product-specs-heading-{{ name }}">
+  <div class="aura-product-specs__inner">
+    <header class="aura-product-specs__header">
+      {% if module.badge %}
+        <span class="aura-badge {{ module.badge_style|default('aura-badge--outline') }}">{{ module.badge }}</span>
+      {% endif %}
+      {% if module.heading %}<h2 id="aura-product-specs-heading-{{ name }}">{{ module.heading }}</h2>{% endif %}
+      {% if module.subheading %}<p>{{ module.subheading }}</p>{% endif %}
+    </header>
+    {% if module.specs %}
+      <ul class="aura-product-specs__grid">
+        {% for spec in module.specs %}
+          <li class="aura-product-specs__card aura-card-preset aura-card-preset--hover">
+            <div class="aura-product-specs__value aura-gradient-text">{{ spec.value }}</div>
+            <div class="aura-product-specs__label">{{ spec.spec_label }}</div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+</section>
+
+{% require_css %}
+<style>
+  {% scope_css %}
+  .aura-product-specs {
+    padding: var(--aura-section-padding) var(--aura-space-6);
+    background: {{ aura_section_background(module.styles, theme.global_colors.surfaces.background.color) }};
+  }
+  .aura-product-specs__inner {
+    max-width: var(--aura-container-lg);
+    margin: 0 auto;
+  }
+  .aura-product-specs__header {
+    text-align: center;
+    max-width: 48rem;
+    margin: 0 auto var(--aura-space-16);
+  }
+  .aura-product-specs__header .aura-badge { margin-bottom: var(--aura-space-6); }
+  .aura-product-specs__header h2 {
+    font-family: var(--aura-font-heading);
+    font-size: var(--aura-text-4xl);
+    color: var(--aura-color-text);
+    margin: 0 0 var(--aura-space-6);
+  }
+  .aura-product-specs__header p {
+    margin: 0;
+    font-size: var(--aura-text-xl);
+    color: var(--aura-color-text-secondary);
+    line-height: 1.7;
+  }
+  .aura-product-specs__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--aura-space-6);
+  }
+  .aura-product-specs__card {
+    text-align: center;
+    padding: var(--aura-space-6) var(--aura-space-4);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .aura-product-specs__card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--aura-shadow-floating);
+  }
+  .aura-product-specs__value {
+    font-family: var(--aura-font-heading);
+    font-size: var(--aura-text-4xl);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: var(--aura-space-3);
+  }
+  .aura-product-specs__label {
+    font-size: var(--aura-text-sm);
+    color: var(--aura-color-text-secondary);
+    line-height: 1.4;
+  }
+
+  @media (max-width: 1199px) {
+    .aura-product-specs__grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  @media (max-width: 767px) {
+    .aura-product-specs__grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 575px) {
+    .aura-product-specs {
+      padding: var(--aura-section-padding) var(--aura-space-4);
+    }
+    .aura-product-specs__header { margin-bottom: var(--aura-space-12); }
+    .aura-product-specs__value { font-size: var(--aura-text-3xl); }
+  }
+  {% end_scope_css %}
+</style>
+{% end_require_css %}

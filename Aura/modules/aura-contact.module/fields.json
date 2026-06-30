@@ -1,0 +1,338 @@
+[
+  {
+    "id": "form_heading",
+    "name": "form_heading",
+    "label": "Form Heading",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Send us a message"
+  },
+  {
+    "id": "contact_form",
+    "name": "contact_form",
+    "label": "HubSpot Form",
+    "required": false,
+    "locked": false,
+    "embed_versions": [
+      "v2",
+      "v4"
+    ],
+    "type": "form",
+    "display_width": null,
+    "default": {
+      "form_id": "9f24e337-eaa0-4cbc-a656-07efe20f4032",
+      "response_type": "inline",
+      "message": "Thanks for submitting the form.",
+      "form_type": "HUBSPOT"
+    }
+  },
+  {
+    "id": "info_heading",
+    "name": "info_heading",
+    "label": "Info Heading",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Contact Information"
+  },
+  {
+    "id": "contact_methods",
+    "name": "contact_methods",
+    "label": "Contact Methods",
+    "required": false,
+    "locked": false,
+    "occurrence": {
+      "min": 1,
+      "max": 8,
+      "sorting_label_field": null,
+      "default": 4
+    },
+    "children": [
+      {
+        "id": "contact_methods.icon_type",
+        "name": "icon_type",
+        "label": "Icon",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "choices": [
+          [
+            "mail",
+            "Email"
+          ],
+          [
+            "chat",
+            "Live Chat"
+          ],
+          [
+            "phone",
+            "Phone"
+          ],
+          [
+            "map",
+            "Office / Map"
+          ]
+        ],
+        "multiple": false,
+        "reordering_enabled": true,
+        "preset": null,
+        "type": "choice",
+        "display_width": null,
+        "default": "mail"
+      },
+      {
+        "id": "contact_methods.icon_gradient",
+        "name": "icon_gradient",
+        "label": "Icon Gradient",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "choices": [
+          [
+            "aura-gradient-primary",
+            "Primary"
+          ],
+          [
+            "aura-gradient-secondary",
+            "Secondary"
+          ],
+          [
+            "aura-gradient-accent",
+            "Accent"
+          ],
+          [
+            "aura-gradient-golden",
+            "Highlight"
+          ]
+        ],
+        "multiple": false,
+        "reordering_enabled": true,
+        "preset": null,
+        "type": "choice",
+        "display_width": null,
+        "default": "aura-gradient-primary"
+      },
+      {
+        "id": "contact_methods.method_title",
+        "name": "method_title",
+        "label": "Title",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Email"
+      },
+      {
+        "id": "contact_methods.method_description",
+        "name": "method_description",
+        "label": "Description",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Our team is here to help"
+      },
+      {
+        "id": "contact_methods.contact_detail",
+        "name": "contact_detail",
+        "label": "Contact Detail",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "hello@hubspottheme.com"
+      },
+      {
+        "id": "contact_methods.detail_link",
+        "name": "detail_link",
+        "label": "Detail Link (optional)",
+        "required": false,
+        "locked": false,
+        "supported_types": [
+          "EXTERNAL",
+          "EMAIL_ADDRESS",
+          "PHONE_NUMBER"
+        ],
+        "show_advanced_rel_options": false,
+        "type": "link",
+        "display_width": null,
+        "default": {
+          "url": {
+            "type": "EMAIL_ADDRESS",
+            "href": "mailto:hello@hubspottheme.com"
+          }
+        }
+      }
+    ],
+    "tab": "CONTENT",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null,
+    "default": [
+      {
+        "icon_type": "mail",
+        "icon_gradient": "aura-gradient-primary",
+        "method_title": "Email",
+        "method_description": "Our team is here to help",
+        "contact_detail": "hello@hubspottheme.com",
+        "detail_link": {
+          "url": {
+            "type": "EMAIL_ADDRESS",
+            "href": "mailto:hello@hubspottheme.com"
+          }
+        }
+      },
+      {
+        "icon_type": "chat",
+        "icon_gradient": "aura-gradient-secondary",
+        "method_title": "Live Chat",
+        "method_description": "Available Mon-Fri, 9am-5pm EST",
+        "contact_detail": "Start a conversation",
+        "detail_link": {
+          "url": {
+            "href": "#"
+          }
+        }
+      },
+      {
+        "icon_type": "phone",
+        "icon_gradient": "aura-gradient-accent",
+        "method_title": "Phone",
+        "method_description": "Mon-Fri from 8am to 6pm EST",
+        "contact_detail": "+1 (555) 123-4567",
+        "detail_link": {
+          "url": {
+            "type": "PHONE_NUMBER",
+            "href": "tel:+15551234567"
+          }
+        }
+      },
+      {
+        "icon_type": "map",
+        "icon_gradient": "aura-gradient-golden",
+        "method_title": "Office",
+        "method_description": "Come say hello",
+        "contact_detail": "123 Design Street, San Francisco, CA",
+        "detail_link": {
+          "url": {
+            "href": "#"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hours_heading",
+    "name": "hours_heading",
+    "label": "Business Hours Heading",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Business Hours"
+  },
+  {
+    "id": "business_hours",
+    "name": "business_hours",
+    "label": "Business Hours",
+    "required": false,
+    "locked": false,
+    "occurrence": {
+      "min": 1,
+      "max": 7,
+      "sorting_label_field": null,
+      "default": 3
+    },
+    "children": [
+      {
+        "id": "business_hours.day_label",
+        "name": "day_label",
+        "label": "Day",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Monday - Friday"
+      },
+      {
+        "id": "business_hours.hours_label",
+        "name": "hours_label",
+        "label": "Hours",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "9:00 AM - 6:00 PM EST"
+      }
+    ],
+    "tab": "CONTENT",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null,
+    "default": [
+      {
+        "day_label": "Monday - Friday",
+        "hours_label": "9:00 AM - 6:00 PM EST"
+      },
+      {
+        "day_label": "Saturday",
+        "hours_label": "10:00 AM - 4:00 PM EST"
+      },
+      {
+        "day_label": "Sunday",
+        "hours_label": "Closed"
+      }
+    ]
+  },
+  {
+    "id": "styles",
+    "name": "styles",
+    "label": "Styles",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "id": "styles.background_color",
+        "name": "background_color",
+        "label": "Section Background",
+        "required": false,
+        "locked": false,
+        "type": "color",
+        "display_width": null,
+        "default": {
+          "color": "#FFFBF5",
+          "opacity": 100
+        },
+        "inherited_value": {
+          "property_value_paths": {
+            "color": "theme.global_colors.surfaces.background.color"
+          }
+        }
+      }
+    ],
+    "tab": "STYLE",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null,
+    "default": {
+      "background_color": {
+        "color": "#FFFBF5",
+        "opacity": 100
+      }
+    }
+  }
+]

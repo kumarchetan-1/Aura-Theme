@@ -1,0 +1,137 @@
+/* Aura testimonials — Slick navigation (global, not scoped) */
+
+.aura-testimonials .aura-testimonials__slider.slick-slider {
+  position: relative;
+}
+
+/* ── Pagination dots ── */
+.aura-testimonials .slick-dots {
+  position: relative;
+  bottom: auto;
+  left: auto;
+  right: auto;
+  display: flex !important;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin: var(--aura-space-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.aura-testimonials .slick-dots li {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+}
+
+.aura-testimonials .slick-dots li button {
+  display: block;
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--aura-color-border);
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.aura-testimonials .slick-dots li button:before,
+.aura-testimonials .slick-dots li button:after {
+  display: none !important;
+  content: none !important;
+}
+
+.aura-testimonials .slick-dots li button:hover {
+  background: var(--aura-color-text-muted);
+}
+
+.aura-testimonials .slick-dots li.slick-active button {
+  background: var(--aura-color-primary);
+  transform: scale(1.2);
+}
+
+/* ── Prev / next arrows ── */
+.aura-testimonials .slick-prev,
+.aura-testimonials .slick-next {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--aura-color-border);
+  border-radius: 50%;
+  background: var(--aura-color-card);
+  box-shadow: var(--aura-shadow-card);
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.aura-testimonials .slick-prev {
+  left: -12px;
+}
+
+.aura-testimonials .slick-next {
+  right: -12px;
+}
+
+.aura-testimonials .slick-prev:before,
+.aura-testimonials .slick-next:before {
+  display: none !important;
+  content: none !important;
+}
+
+.aura-testimonials .slick-prev .aura-slick-icon,
+.aura-testimonials .slick-next .aura-slick-icon {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-style: solid;
+  border-color: var(--aura-color-text);
+  border-width: 0 2px 2px 0;
+}
+
+.aura-testimonials .slick-prev .aura-slick-icon {
+  transform: rotate(135deg);
+  margin-left: 3px;
+}
+
+.aura-testimonials .slick-next .aura-slick-icon {
+  transform: rotate(-45deg);
+  margin-right: 3px;
+}
+
+.aura-testimonials .slick-prev:hover,
+.aura-testimonials .slick-next:hover {
+  background: var(--aura-color-surface);
+  box-shadow: var(--aura-shadow-hover);
+}
+
+.aura-testimonials--featured .slick-dots {
+  margin-top: var(--aura-space-8);
+}
+
+@media (max-width: 575px) {
+  .aura-testimonials .slick-prev { left: 0; }
+  .aura-testimonials .slick-next { right: 0; }
+}

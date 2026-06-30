@@ -1,0 +1,343 @@
+{% from '../../macros/aura-bg.html' import aura_section_background, aura_badge_gradient_class %}
+{% set team_card_variant = module.styles.card_variant|default('simple') %}
+{% set role_badge_gradient = module.styles.role_badge_gradient|default('primary') %}
+<section class="aura-team aura-team--{{ team_card_variant }}"{% if module.heading %} aria-labelledby="aura-team-title-{{ name }}"{% else %} aria-label="Team members"{% endif %}>
+  <div class="aura-team__inner">
+    {% if module.heading or module.subheading %}
+      <header class="aura-team__header">
+        {% if module.heading %}<h2 id="aura-team-title-{{ name }}">{{ module.heading }}</h2>{% endif %}
+        {% if module.subheading %}<p>{{ module.subheading }}</p>{% endif %}
+      </header>
+    {% endif %}
+    {% if module.members %}
+      <div class="aura-team__grid aura-team__grid--cols-{{ module.styles.columns|default('4') }}">
+        {% for member in module.members %}
+          <article class="aura-team__card aura-card-preset aura-card-preset--hover">
+            <div class="aura-team__card-accent" aria-hidden="true"></div>
+            <div class="aura-team__photo">
+              <div class="aura-team__photo-glow" aria-hidden="true"></div>
+              <div class="aura-team__photo-ring">
+                {% if member.avatar.src %}
+                  <img
+                    class="aura-team__avatar"
+                    src="{{ member.avatar.src|escape_url }}"
+                    alt="{{ member.avatar.alt|escape_attr }}"
+                    width="140"
+                    height="140"
+                    loading="lazy"
+                  />
+                {% endif %}
+              </div>
+              {% if member.role and team_card_variant == 'detailed' %}
+                <span class="aura-team__role aura-badge {{ aura_badge_gradient_class(role_badge_gradient) }}">{{ member.role }}</span>
+              {% endif %}
+            </div>
+            <div class="aura-team__body">
+              <h3>{{ member.member_name }}</h3>
+              {% if team_card_variant == 'simple' and member.role %}
+                <p class="aura-team__role-text">{{ member.role }}</p>
+              {% endif %}
+              {% if member.bio and team_card_variant == 'detailed' %}<p class="aura-team__bio">{{ member.bio }}</p>{% endif %}
+              {% if team_card_variant == 'detailed' and (member.linkedin_url or member.twitter_url or member.github_url or member.email) %}
+                <div class="aura-team__social">
+                  {% if member.linkedin_url %}
+                    <a href="{{ member.linkedin_url|escape_url }}" class="aura-team__social-link" aria-label="{{ member.member_name }} on LinkedIn" target="_blank" rel="noopener noreferrer">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                    </a>
+                  {% endif %}
+                  {% if member.twitter_url %}
+                    <a href="{{ member.twitter_url|escape_url }}" class="aura-team__social-link" aria-label="{{ member.member_name }} on X" target="_blank" rel="noopener noreferrer">
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </a>
+                  {% endif %}
+                  {% if member.github_url %}
+                    <a href="{{ member.github_url|escape_url }}" class="aura-team__social-link" aria-label="{{ member.member_name }} on GitHub" target="_blank" rel="noopener noreferrer">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                    </a>
+                  {% endif %}
+                  {% if member.email %}
+                    <a href="mailto:{{ member.email|escape_attr }}" class="aura-team__social-link" aria-label="Email {{ member.member_name }}">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    </a>
+                  {% endif %}
+                </div>
+              {% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% require_css %}
+<style>
+  {% scope_css %}
+  .aura-team {
+    padding: var(--aura-section-padding) var(--aura-space-6);
+    background: {{ aura_section_background(module.styles, theme.global_colors.surfaces.background.color) }};
+  }
+  .aura-team__inner {
+    max-width: var(--aura-container-lg);
+    margin: 0 auto;
+  }
+  .aura-team__header {
+    text-align: center;
+    max-width: 48rem;
+    margin: 0 auto var(--aura-space-12);
+  }
+  .aura-team__header h2 {
+    font-family: var(--aura-font-heading);
+    font-size: var(--aura-text-4xl);
+    color: var(--aura-color-text);
+    margin: 0 0 var(--aura-space-6);
+  }
+  .aura-team__header p {
+    color: var(--aura-color-text-secondary);
+    font-size: var(--aura-text-xl);
+    line-height: 1.7;
+    margin: 0;
+  }
+  .aura-team__grid {
+    display: grid;
+    gap: var(--aura-space-8);
+  }
+  .aura-team__grid--cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .aura-team__grid--cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .aura-team__grid--cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+  .aura-team__card {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    margin: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--aura-space-10) var(--aura-space-6) var(--aura-space-8);
+    border: 1px solid color-mix(in srgb, var(--aura-color-border) 80%, transparent);
+    background: linear-gradient(
+      165deg,
+      var(--aura-color-card) 0%,
+      color-mix(in srgb, var(--aura-color-surface) 55%, var(--aura-color-card)) 100%
+    );
+    transition:
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.35s ease;
+  }
+  .aura-team__card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      ellipse 80% 50% at 50% -10%,
+      color-mix(in srgb, var(--aura-color-primary) 10%, transparent) 0%,
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+  }
+  .aura-team__card-accent {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 72%;
+    height: 3px;
+    border-radius: 0 0 var(--aura-radius-pill) var(--aura-radius-pill);
+    background: var(--aura-gradient-primary);
+    opacity: 0.55;
+    transition: width 0.35s ease, opacity 0.35s ease;
+  }
+  .aura-team__card:hover {
+    transform: translateY(-8px);
+    border-color: color-mix(in srgb, var(--aura-color-primary) 28%, var(--aura-color-border));
+    box-shadow:
+      0 24px 48px -12px color-mix(in srgb, var(--aura-color-primary) 18%, transparent),
+      0 8px 16px -8px color-mix(in srgb, var(--aura-color-text) 8%, transparent);
+  }
+  .aura-team__card:hover::before { opacity: 1; }
+  .aura-team__card:hover .aura-team__card-accent {
+    width: 88%;
+    opacity: 1;
+  }
+
+  .aura-team__photo {
+    position: relative;
+    margin-bottom: var(--aura-space-6);
+    width: fit-content;
+    z-index: 1;
+  }
+  .aura-team__photo-glow {
+    position: absolute;
+    inset: -18px;
+    border-radius: 50%;
+    background: var(--aura-gradient-primary);
+    opacity: 0.18;
+    filter: blur(22px);
+    transform: scale(0.85);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+  .aura-team__card:hover .aura-team__photo-glow {
+    opacity: 0.38;
+    transform: scale(1);
+  }
+  .aura-team__photo-ring {
+    position: relative;
+    padding: 4px;
+    border-radius: 50%;
+    background: var(--aura-gradient-primary);
+    box-shadow:
+      0 8px 24px color-mix(in srgb, var(--aura-color-primary) 22%, transparent),
+      inset 0 1px 0 color-mix(in srgb, var(--aura-color-card) 40%, transparent);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .aura-team__card:hover .aura-team__photo-ring {
+    transform: scale(1.04);
+  }
+  .aura-team__avatar {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    border: 3px solid var(--aura-color-card);
+    background: var(--aura-color-surface);
+  }
+
+  .aura-team__role {
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    box-shadow:
+      0 4px 14px color-mix(in srgb, var(--aura-color-primary) 28%, transparent),
+      0 1px 0 color-mix(in srgb, var(--aura-color-card) 25%, transparent) inset;
+    z-index: 2;
+  }
+
+  .aura-team__body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    width: 100%;
+    z-index: 1;
+  }
+  .aura-team__card h3 {
+    font-family: var(--aura-font-heading);
+    font-size: var(--aura-text-xl);
+    font-weight: 700;
+    color: var(--aura-color-text);
+    margin: 0 0 var(--aura-space-3);
+    letter-spacing: -0.02em;
+    transition: color 0.25s ease;
+  }
+  .aura-team--detailed .aura-team__card:hover h3 {
+    color: color-mix(in srgb, var(--aura-color-primary) 75%, var(--aura-color-text));
+  }
+  .aura-team__role-text {
+    color: var(--aura-color-primary);
+    margin: 0;
+    font-size: var(--aura-text-sm);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .aura-team__bio {
+    color: var(--aura-color-text-secondary);
+    margin: 0 0 var(--aura-space-6);
+    font-size: var(--aura-text-base);
+    line-height: 1.75;
+    flex-grow: 1;
+    max-width: 22rem;
+  }
+  .aura-team__social {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--aura-space-2);
+    margin-top: auto;
+    padding-top: var(--aura-space-5);
+    width: 100%;
+    border-top: 1px solid color-mix(in srgb, var(--aura-color-border) 70%, transparent);
+  }
+  .aura-team__social-link {
+    width: 42px;
+    height: 42px;
+    border-radius: var(--aura-radius-md);
+    background: color-mix(in srgb, var(--aura-color-surface) 80%, var(--aura-color-card));
+    color: var(--aura-color-text-secondary);
+    border: 1px solid color-mix(in srgb, var(--aura-color-border) 80%, transparent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition:
+      background 0.25s ease,
+      color 0.25s ease,
+      border-color 0.25s ease,
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+  .aura-team__social-link:hover {
+    background: var(--aura-gradient-primary);
+    color: var(--aura-color-card);
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--aura-color-primary) 30%, transparent);
+  }
+  .aura-team__social-link svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .aura-team--simple .aura-team__card {
+    padding: var(--aura-space-8) var(--aura-space-5);
+  }
+  .aura-team--simple .aura-team__avatar {
+    width: 120px;
+    height: 120px;
+  }
+  .aura-team--simple .aura-team__photo-glow { display: none; }
+  .aura-team--simple .aura-team__photo-ring {
+    padding: 3px;
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--aura-color-primary) 70%, transparent),
+      color-mix(in srgb, var(--aura-color-secondary) 70%, transparent)
+    );
+  }
+
+  @media (max-width: 991px) {
+    .aura-team__grid--cols-3,
+    .aura-team__grid--cols-4 { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 575px) {
+    .aura-team { padding: var(--aura-section-padding) var(--aura-space-4); }
+    .aura-team__grid { grid-template-columns: 1fr !important; }
+    .aura-team__avatar { width: 120px; height: 120px; }
+    .aura-team__card { padding: var(--aura-space-8) var(--aura-space-5); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .aura-team__card,
+    .aura-team__photo-ring,
+    .aura-team__photo-glow,
+    .aura-team__social-link { transition: none; }
+    .aura-team__card:hover { transform: none; }
+    .aura-team__card:hover .aura-team__photo-ring { transform: none; }
+    .aura-team__social-link:hover { transform: none; }
+  }
+  {% end_scope_css %}
+</style>
+{% end_require_css %}

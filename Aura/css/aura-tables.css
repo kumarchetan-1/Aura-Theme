@@ -1,0 +1,232 @@
+/* Global table styles — driven by theme settings via CSS variables */
+
+.aura-table-wrap,
+.aura-docs-hub__table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: var(--aura-space-6) 0;
+  border-radius: var(--aura-table-radius);
+  border: var(--aura-table-border-width) solid var(--aura-table-border-color);
+  background: var(--aura-table-cell-bg);
+  box-shadow: var(--aura-shadow-card);
+}
+
+.aura-table,
+.aura-table-wrap table,
+.aura-docs-hub__table-wrap table,
+.aura-blog-post__body table,
+.hs-richtext table,
+.widget-type-rich_text table {
+  width: 100%;
+  min-width: 32rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--aura-text-sm);
+  line-height: 1.55;
+  margin: var(--aura-space-6) 0;
+  border: var(--aura-table-border-width) solid var(--aura-table-border-color);
+  border-radius: var(--aura-table-radius);
+  overflow: hidden;
+  box-shadow: var(--aura-shadow-card);
+}
+
+.aura-table-wrap table,
+.aura-docs-hub__table-wrap table {
+  margin: 0;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.aura-table thead th,
+.aura-table-wrap table thead th,
+.aura-docs-hub__table-wrap table thead th,
+.aura-blog-post__body table thead th,
+.hs-richtext table thead th,
+.widget-type-rich_text table thead th,
+.aura-table tbody td,
+.aura-table-wrap table tbody td,
+.aura-docs-hub__table-wrap table tbody td,
+.aura-blog-post__body table tbody td,
+.hs-richtext table tbody td,
+.widget-type-rich_text table tbody td,
+.aura-table tbody th,
+.aura-table-wrap table tbody th,
+.aura-docs-hub__table-wrap table tbody th,
+.aura-blog-post__body table tbody th,
+.hs-richtext table tbody th,
+.widget-type-rich_text table tbody th,
+.aura-blog-post__body table th,
+.aura-blog-post__body table td,
+.hs-richtext table th,
+.hs-richtext table td,
+.widget-type-rich_text table th,
+.widget-type-rich_text table td {
+  text-align: left !important;
+}
+
+.aura-table thead th,
+.aura-table-wrap table thead th,
+.aura-docs-hub__table-wrap table thead th,
+.aura-blog-post__body table thead th,
+.hs-richtext table thead th,
+.widget-type-rich_text table thead th {
+  font-family: var(--aura-font-heading);
+  font-weight: 600;
+  font-size: var(--aura-text-sm);
+  color: var(--aura-table-header-text);
+  background: var(--aura-table-header-bg);
+  padding: calc(var(--aura-table-cell-padding) + 2px) var(--aura-table-cell-padding);
+  border-bottom: var(--aura-table-border-width) solid var(--aura-table-header-border);
+  white-space: nowrap;
+}
+
+.aura-table thead th:first-child,
+.aura-table-wrap table thead th:first-child,
+.aura-docs-hub__table-wrap table thead th:first-child,
+.aura-blog-post__body table thead th:first-child,
+.hs-richtext table thead th:first-child,
+.widget-type-rich_text table thead th:first-child {
+  border-top-left-radius: calc(var(--aura-table-radius) - 1px);
+}
+
+.aura-table thead th:last-child,
+.aura-table-wrap table thead th:last-child,
+.aura-docs-hub__table-wrap table thead th:last-child,
+.aura-blog-post__body table thead th:last-child,
+.hs-richtext table thead th:last-child,
+.widget-type-rich_text table thead th:last-child {
+  border-top-right-radius: calc(var(--aura-table-radius) - 1px);
+}
+
+.aura-table tbody td,
+.aura-table-wrap table tbody td,
+.aura-docs-hub__table-wrap table tbody td,
+.aura-blog-post__body table tbody td,
+.hs-richtext table tbody td,
+.widget-type-rich_text table tbody td,
+.aura-table tbody th,
+.aura-table-wrap table tbody th,
+.aura-docs-hub__table-wrap table tbody th,
+.aura-blog-post__body table tbody th,
+.hs-richtext table tbody th,
+.widget-type-rich_text table tbody th {
+  padding: var(--aura-table-cell-padding);
+  color: var(--aura-table-cell-text);
+  background: var(--aura-table-cell-bg);
+  border-bottom: var(--aura-table-border-width) solid var(--aura-table-border-color);
+  vertical-align: top;
+}
+
+.aura-table tbody tr:last-child td,
+.aura-table-wrap table tbody tr:last-child td,
+.aura-docs-hub__table-wrap table tbody tr:last-child td,
+.aura-blog-post__body table tbody tr:last-child td,
+.hs-richtext table tbody tr:last-child td,
+.widget-type-rich_text table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.aura-table tbody tr:last-child td:first-child,
+.aura-table-wrap table tbody tr:last-child td:first-child,
+.aura-docs-hub__table-wrap table tbody tr:last-child td:first-child,
+.aura-blog-post__body table tbody tr:last-child td:first-child,
+.hs-richtext table tbody tr:last-child td:first-child,
+.widget-type-rich_text table tbody tr:last-child td:first-child {
+  border-bottom-left-radius: calc(var(--aura-table-radius) - 1px);
+}
+
+.aura-table tbody tr:last-child td:last-child,
+.aura-table-wrap table tbody tr:last-child td:last-child,
+.aura-docs-hub__table-wrap table tbody tr:last-child td:last-child,
+.aura-blog-post__body table tbody tr:last-child td:last-child,
+.hs-richtext table tbody tr:last-child td:last-child,
+.widget-type-rich_text table tbody tr:last-child td:last-child {
+  border-bottom-right-radius: calc(var(--aura-table-radius) - 1px);
+}
+
+.aura-table tbody td a,
+.aura-table-wrap table tbody td a,
+.aura-docs-hub__table-wrap table tbody td a,
+.aura-blog-post__body table tbody td a,
+.hs-richtext table tbody td a,
+.widget-type-rich_text table tbody td a {
+  color: var(--aura-color-primary);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.aura-table tbody td a:hover,
+.aura-table-wrap table tbody td a:hover,
+.aura-docs-hub__table-wrap table tbody td a:hover,
+.aura-blog-post__body table tbody td a:hover,
+.hs-richtext table tbody td a:hover,
+.widget-type-rich_text table tbody td a:hover {
+  color: var(--aura-color-primary-hover, var(--aura-color-primary));
+}
+
+.aura-tables-striped .aura-table tbody tr:nth-child(even) td,
+.aura-tables-striped .aura-table-wrap table tbody tr:nth-child(even) td,
+.aura-tables-striped .aura-docs-hub__table-wrap table tbody tr:nth-child(even) td,
+.aura-tables-striped .aura-blog-post__body table tbody tr:nth-child(even) td,
+.aura-tables-striped .hs-richtext table tbody tr:nth-child(even) td,
+.aura-tables-striped .widget-type-rich_text table tbody tr:nth-child(even) td {
+  background: var(--aura-table-stripe-bg);
+}
+
+.aura-tables-hover .aura-table tbody tr:hover td,
+.aura-tables-hover .aura-table-wrap table tbody tr:hover td,
+.aura-tables-hover .aura-docs-hub__table-wrap table tbody tr:hover td,
+.aura-tables-hover .aura-blog-post__body table tbody tr:hover td,
+.aura-tables-hover .hs-richtext table tbody tr:hover td,
+.aura-tables-hover .widget-type-rich_text table tbody tr:hover td {
+  background: color-mix(in srgb, var(--aura-color-primary) 7%, var(--aura-table-cell-bg));
+}
+
+.aura-tables-header-minimal .aura-table thead th,
+.aura-tables-header-minimal .aura-table-wrap table thead th,
+.aura-tables-header-minimal .aura-docs-hub__table-wrap table thead th,
+.aura-tables-header-minimal .aura-blog-post__body table thead th,
+.aura-tables-header-minimal .hs-richtext table thead th,
+.aura-tables-header-minimal .widget-type-rich_text table thead th {
+  background: transparent;
+  color: var(--aura-color-text);
+  border-bottom: 2px solid var(--aura-color-primary);
+  padding-top: var(--aura-table-cell-padding);
+}
+
+.aura-tables__caption {
+  caption-side: bottom;
+  padding: var(--aura-space-3) var(--aura-space-2) 0;
+  font-size: var(--aura-text-xs);
+  color: var(--aura-color-text-muted);
+  text-align: left;
+}
+
+@media (max-width: 767px) {
+  .aura-table,
+  .aura-table-wrap table,
+  .aura-docs-hub__table-wrap table,
+  .aura-blog-post__body table,
+  .hs-richtext table,
+  .widget-type-rich_text table {
+    min-width: 28rem;
+    font-size: 0.8125rem;
+  }
+
+  .aura-table thead th,
+  .aura-table-wrap table thead th,
+  .aura-docs-hub__table-wrap table thead th,
+  .aura-blog-post__body table thead th,
+  .hs-richtext table thead th,
+  .widget-type-rich_text table thead th,
+  .aura-table tbody td,
+  .aura-table-wrap table tbody td,
+  .aura-docs-hub__table-wrap table tbody td,
+  .aura-blog-post__body table tbody td,
+  .hs-richtext table tbody td,
+  .widget-type-rich_text table tbody td {
+    padding: calc(var(--aura-table-cell-padding) - 2px) calc(var(--aura-table-cell-padding) - 4px);
+  }
+}

@@ -1,0 +1,30 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: false
+  label: Aura page footer CTA defaults
+-->
+{%- macro aura_page_footer_cta_dnd(
+  heading='Ready to Build Your Dream Website?',
+  subheading='Get started today with our premium HubSpot theme and transform your online presence.',
+  primary_text='View Pricing',
+  primary_href='/aura-pricing',
+  secondary_text='Contact Us',
+  secondary_href='/aura-contact'
+) -%}
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-cta-banner.module',
+        heading=heading,
+        subheading=subheading,
+        buttons=[
+          { 'text': primary_text, 'style': 'aura-btn--white-solid', 'link': { 'url': { 'href': primary_href } } },
+          { 'text': secondary_text, 'style': 'aura-btn--outline-white', 'link': { 'url': { 'href': secondary_href } } }
+        ],
+        styles={
+          'layout': 'full_bleed',
+          'variant': 'gradient',
+          'section_background': 'gradient',
+          'background_color': { 'color': theme.primary_color.color, 'opacity': 100 }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+{%- endmacro -%}

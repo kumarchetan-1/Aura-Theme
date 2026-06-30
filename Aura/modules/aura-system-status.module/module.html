@@ -1,0 +1,229 @@
+{% from '../../macros/aura-bg.html' import aura_section_background %}
+{% from '../../macros/aura-icon.html' import aura_icon %}
+<section class="aura-system-status" aria-labelledby="aura-system-status-heading-{{ name }}">
+  <div class="aura-system-status__inner">
+    {% if module.styles.icon_type and module.styles.icon_type != 'none' %}
+      <div class="aura-system-status__icon aura-system-status__icon--{{ module.styles.icon_type }}" aria-hidden="true">
+        {{ aura_icon(module.styles.icon_type) }}
+      </div>
+    {% endif %}
+
+    {% if module.badge %}
+      <span class="aura-badge {{ module.badge_style|default('aura-badge--gradient') }} aura-system-status__badge">{{ module.badge }}</span>
+    {% endif %}
+
+    {% if module.display_code %}
+      <div class="aura-system-status__code aura-gradient-text" aria-hidden="true">{{ module.display_code }}</div>
+    {% endif %}
+
+    {% if module.heading %}<h1 id="aura-system-status-heading-{{ name }}" class="aura-system-status__heading">{{ module.heading }}</h1>{% endif %}
+    {% if module.subheading %}<p class="aura-system-status__subheading">{{ module.subheading }}</p>{% endif %}
+
+    {% if module.buttons %}
+      <div class="aura-system-status__actions">
+        {% for btn in module.buttons %}
+          {% set href = btn.link.url.href %}
+          {% if btn.link.url.type is equalto "CONTENT" and btn.link.url.content_id %}
+            {% set href = content_by_id(btn.link.url.content_id).absolute_url %}
+          {% endif %}
+          <a href="{{ href|escape_url }}" class="aura-btn {{ btn.style }}">{{ btn.text }}</a>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if module.checklist %}
+      <div class="aura-system-status__info aura-card-preset">
+        {% if module.info_box_heading %}<h3 class="aura-system-status__info-heading">{{ module.info_box_heading }}</h3>{% endif %}
+        <ul class="aura-system-status__checklist">
+          {% for item in module.checklist %}
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>{{ item.text }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+    {% if module.show_support %}
+      <div class="aura-system-status__support">
+        {% if module.support_text %}<p>{{ module.support_text }}</p>{% endif %}
+        {% set support_href = module.support_link.url.href %}
+        {% if module.support_link.url.type is equalto "CONTENT" and module.support_link.url.content_id %}
+          {% set support_href = content_by_id(module.support_link.url.content_id).absolute_url %}
+        {% endif %}
+        {% if support_href %}
+          <a href="{{ support_href|escape_url }}" class="aura-btn aura-btn--outline">{{ module.support_button_text|default('Contact Support') }}</a>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% if module.show_popular_links and module.popular_links %}
+      <div class="aura-system-status__popular">
+        <h3>Popular Pages</h3>
+        <div class="aura-system-status__popular-grid">
+          {% for link in module.popular_links %}
+            {% set plink = link.link.url.href %}
+            {% if link.link.url.type is equalto "CONTENT" and link.link.url.content_id %}
+              {% set plink = content_by_id(link.link.url.content_id).absolute_url %}
+            {% endif %}
+            <a href="{{ plink|escape_url }}" class="aura-system-status__popular-card">
+              <h4>{{ link.title }}</h4>
+              {% if link.description %}<p>{{ link.description }}</p>{% endif %}
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    {% if module.footer_note %}
+      <p class="aura-system-status__footer-note">{{ module.footer_note }}</p>
+    {% endif %}
+  </div>
+</section>
+
+{% require_css %}
+<style>
+  {% scope_css %}
+  .aura-system-status {
+    background: {{ aura_section_background(module.styles, theme.global_colors.surfaces.background.color) }};
+    text-align: center;
+  }
+  .aura-system-status__inner {
+    max-width: 42rem;
+    margin: 0 auto;
+  }
+  .aura-system-status__icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--aura-space-6);
+  }
+  .aura-system-status__icon svg { width: 40px; height: 40px; }
+  .aura-system-status__icon--success { background: color-mix(in srgb, var(--aura-color-success) 20%, transparent); color: var(--aura-color-success); }
+  .aura-system-status__icon--warning { background: color-mix(in srgb, var(--aura-color-warning) 20%, transparent); color: var(--aura-color-warning); }
+  .aura-system-status__icon--mail { background: color-mix(in srgb, var(--aura-color-primary) 15%, transparent); color: var(--aura-color-primary); }
+  .aura-system-status__badge { margin-bottom: var(--aura-space-6); }
+  .aura-system-status__code {
+    font-family: var(--aura-font-heading);
+    font-size: clamp(6rem, 18vw, 12.5rem);
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: var(--aura-space-6);
+  }
+  .aura-system-status__heading {
+    font-family: var(--aura-font-heading);
+    font-size: var(--aura-text-4xl);
+    color: var(--aura-color-text);
+    margin: 0 0 var(--aura-space-6);
+  }
+  .aura-system-status__subheading {
+    font-size: var(--aura-text-xl);
+    color: var(--aura-color-text-secondary);
+    line-height: 1.7;
+    margin: 0 0 var(--aura-space-12);
+  }
+  .aura-system-status__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--aura-space-4);
+    justify-content: center;
+    margin-bottom: var(--aura-space-12);
+  }
+  .aura-system-status__info {
+    text-align: left;
+    margin-bottom: var(--aura-space-8);
+    padding: var(--aura-space-8);
+  }
+  .aura-system-status__info-heading {
+    font-family: var(--aura-font-heading);
+    font-size: var(--aura-text-lg);
+    text-align: center;
+    margin: 0 0 var(--aura-space-4);
+  }
+  .aura-system-status__checklist {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--aura-space-3);
+    max-width: 28rem;
+    margin: 0 auto;
+  }
+  .aura-system-status__checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--aura-space-3);
+    color: var(--aura-color-text-secondary);
+    text-align: left;
+  }
+  .aura-system-status__checklist svg {
+    width: 20px;
+    height: 20px;
+    color: var(--aura-color-success);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .aura-system-status__support {
+    padding-top: var(--aura-space-12);
+    border-top: 1px solid var(--aura-color-border);
+    margin-top: var(--aura-space-8);
+  }
+  .aura-system-status__support p {
+    color: var(--aura-color-text-secondary);
+    margin: 0 0 var(--aura-space-6);
+  }
+  .aura-system-status__popular {
+    padding-top: var(--aura-space-12);
+    border-top: 1px solid var(--aura-color-border);
+    margin-top: var(--aura-space-12);
+    text-align: left;
+  }
+  .aura-system-status__popular h3 {
+    font-family: var(--aura-font-heading);
+    font-size: var(--aura-text-2xl);
+    text-align: center;
+    margin: 0 0 var(--aura-space-6);
+  }
+  .aura-system-status__popular-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--aura-space-4);
+  }
+  .aura-system-status__popular-card {
+    display: block;
+    padding: var(--aura-space-4);
+    border-radius: var(--aura-radius-md);
+    background: var(--aura-color-surface);
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+  .aura-system-status__popular-card:hover { background: color-mix(in srgb, var(--aura-color-primary) 10%, var(--aura-color-surface)); }
+  .aura-system-status__popular-card h4 {
+    font-family: var(--aura-font-heading);
+    font-size: var(--aura-text-base);
+    color: var(--aura-color-text);
+    margin: 0 0 var(--aura-space-2);
+  }
+  .aura-system-status__popular-card p {
+    font-size: var(--aura-text-sm);
+    color: var(--aura-color-text-secondary);
+    margin: 0;
+  }
+  .aura-system-status__footer-note {
+    font-size: var(--aura-text-sm);
+    color: var(--aura-color-text-secondary);
+    margin-top: var(--aura-space-8);
+    padding-top: var(--aura-space-8);
+    border-top: 1px solid var(--aura-color-border);
+  }
+  @media (max-width: 767px) {
+    .aura-system-status__popular-grid { grid-template-columns: 1fr; }
+  }
+  {% end_scope_css %}
+</style>
+{% end_require_css %}

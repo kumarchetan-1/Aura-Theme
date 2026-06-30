@@ -1,0 +1,28 @@
+/* Features page — DnD resets and section spacing */
+
+#hs_cos_wrapper_features-main .dnd-section,
+#hs_cos_wrapper_features-main .dnd-section[class*="padding"],
+#hs_cos_wrapper_features-main > .row-fluid-wrapper,
+#hs_cos_wrapper_features-main .row-fluid-wrapper {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#hs_cos_wrapper_features-main .dnd-section > .row-fluid-wrapper,
+#hs_cos_wrapper_features-main .dnd-section > .row-fluid,
+#hs_cos_wrapper_features-main .dnd-section .row-fluid-wrapper,
+#hs_cos_wrapper_features-main .dnd-section .row-fluid,
+#hs_cos_wrapper_features-main .dnd-section .span12 {
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: none !important;
+}
+
+#hs_cos_wrapper_features-main .aura-hero,
+#hs_cos_wrapper_features-main .aura-features,
+#hs_cos_wrapper_features-main .aura-comp-lib,
+#hs_cos_wrapper_features-main .aura-conv-split,
+#hs_cos_wrapper_features-main .aura-cta {
+  margin: 0 !important;
+}
+

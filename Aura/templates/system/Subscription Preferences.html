@@ -1,0 +1,19 @@
+<!--
+  templateType: email_subscription_preferences_page
+  isAvailableForNewContent: true
+  label: Subscription Preferences
+-->
+{% extends '../layouts/base.html' %}
+{% block body %}
+<main id="main-content" class="body-container-wrapper" style="padding:80px 24px;">
+  <div class="content-wrapper" style="max-width:640px;margin:0 auto;">
+    {% module "subscription_preferences"
+      path="@hubspot/email_subscriptions"
+      header="<h1>Email preferences</h1>"
+      subheader_text="Choose which emails you'd like to receive from us."
+      unsubscribe_single_text="<p>Select the types of email you want:</p>"
+      unsubscribe_all_text="<p>Or unsubscribe from all emails:</p>"
+    %}
+  </div>
+</main>
+{% endblock body %}

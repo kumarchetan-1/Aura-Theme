@@ -1,0 +1,298 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: false
+  label: Aura documentation articles macro
+-->
+{% from '../../macros/aura-doc-blocks.html' import aura_doc_figure, aura_doc_gallery, aura_doc_code %}
+{% from '../../macros/aura-doc-troubleshooting.html' import aura_doc_troubleshooting %}
+
+{%- macro aura_documentation_articles(doc_id, troubleshooting_items) -%}
+
+
+<article class="aura-docs-hub__article" id="{{ doc_id }}-installation">
+  <h2>Installation</h2>
+  <p>Get Aura Theme live on your HubSpot portal in a few minutes. These steps assume you have already installed the theme from the Template Marketplace or uploaded it via the CLI.</p>
+
+  <ol class="aura-docs-hub__steps">
+    <li class="aura-docs-hub__step">
+      <span class="aura-docs-hub__step-num">1</span>
+      <div class="aura-docs-hub__step-body"><strong>Open Themes &amp; Modules</strong> — Go to <em>Settings → Tools → Website → Themes &amp; Modules</em> and confirm <strong>Aura Theme</strong> appears in your library.</div>
+    </li>
+    <li class="aura-docs-hub__step">
+      <span class="aura-docs-hub__step-num">2</span>
+      <div class="aura-docs-hub__step-body"><strong>Set as active theme</strong> — Select Aura and click <em>Set as active theme</em> for the domain or specific pages you want to use it on.</div>
+    </li>
+    <li class="aura-docs-hub__step">
+      <span class="aura-docs-hub__step-num">3</span>
+      <div class="aura-docs-hub__step-body"><strong>Assign page templates</strong> — When creating pages, pick Aura templates (Home, About, Pricing, Landing, etc.) from <em>Settings → Advanced → Template</em>.</div>
+    </li>
+    <li class="aura-docs-hub__step">
+      <span class="aura-docs-hub__step-num">4</span>
+      <div class="aura-docs-hub__step-body"><strong>Configure blog templates</strong> — Go to <em>Settings → Website → Blog → Templates</em> and assign <strong>Blog Listing</strong> and <strong>Blog Post</strong>.</div>
+    </li>
+    <li class="aura-docs-hub__step">
+      <span class="aura-docs-hub__step-num">5</span>
+      <div class="aura-docs-hub__step-body"><strong>Open the Style Guide</strong> — Create a page with the Style Guide template to preview colors, buttons, and typography tied to your global settings.</div>
+    </li>
+  </ol>
+
+  {{ aura_doc_figure('../images/docs-hd/theme-detail-01-home.png', 'Aura Theme home page preview', 'The Home template — hero, stats, features, testimonials, pricing preview, FAQ, and CTA sections out of the box.') }}
+
+  <div class="aura-docs-hub__callout aura-docs-hub__callout--tip">
+    <h4>Pro tip</h4>
+    <p>Jump to the <a href="#{{ doc_id }}-theme-settings">Theme settings</a> section below for a step-by-step walkthrough of colors, typography, layout, and marketplace compliance.</p>
+  </div>
+</article>
+
+<article class="aura-docs-hub__article" id="{{ doc_id }}-theme-settings">
+  <h2>Theme settings</h2>
+  <p>Aura centralizes branding in <strong>Design → Theme settings</strong> (or <em>Edit → Theme: Aura Theme</em> from any page). Changes cascade site-wide unless a module overrides them in its <strong>Style</strong> tab.</p>
+
+  <div class="aura-docs-hub__pill-row">
+    <span class="aura-docs-hub__pill">Colors</span>
+    <span class="aura-docs-hub__pill">Typography</span>
+    <span class="aura-docs-hub__pill">Layout</span>
+    <span class="aura-docs-hub__pill">Buttons &amp; cards</span>
+    <span class="aura-docs-hub__pill">Forms</span>
+    <span class="aura-docs-hub__pill">Tables</span>
+    <span class="aura-docs-hub__pill">Header</span>
+  </div>
+
+  {{ aura_doc_figure('../images/docs-hd/feature-05-global-settings.png', 'Aura button tokens on the Style Guide', 'Button variants, sizes, presets, and dark-surface CTA styles — all driven by Theme Settings → Buttons.') }}
+
+  <div class="aura-docs-hub__tabs" data-aura-doc-tabs>
+    <div class="aura-docs-hub__tab-list" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-tab="colors">Colors</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="type">Typography</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="layout">Layout</button>
+    </div>
+    <div class="aura-docs-hub__tab-panel is-active" role="tabpanel" data-panel="colors">
+      <div class="aura-table-wrap aura-docs-hub__table-wrap">
+        <table>
+          <thead><tr><th>Token</th><th>Default</th><th>Used for</th></tr></thead>
+          <tbody>
+            <tr><td>Primary</td><td><code>#F97316</code></td><td>Buttons, links, accents, gradients</td></tr>
+            <tr><td>Secondary</td><td><code>#14B8A6</code></td><td>Secondary buttons, badges, highlights</td></tr>
+            <tr><td>Background</td><td><code>#FFFBF5</code></td><td>Page canvas, warm off-white surface</td></tr>
+            <tr><td>Section alternate</td><td><code>#FFFFFF</code></td><td>Alternating section bands on cream pages</td></tr>
+            <tr><td>Surface / Card</td><td><code>#FFF8F0</code> / <code>#FFFFFF</code></td><td>Elevated panels and cards</td></tr>
+            <tr><td>Text tiers</td><td>Stone palette</td><td>Headings, body, muted captions</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>All colors map to CSS custom properties (<code>--aura-color-*</code>) so modules inherit updates instantly after publish.</p>
+    </div>
+    <div class="aura-docs-hub__tab-panel" role="tabpanel" data-panel="type">
+      <ul>
+        <li><strong>Heading font:</strong> Sora (Google Fonts) — geometric, modern display type</li>
+        <li><strong>Body font:</strong> Inter — optimized for UI and long-form reading</li>
+        <li>Configurable base size, heading weight, and H1–H6 scale</li>
+        <li>Line height and letter-spacing tokens for section headers vs. body copy</li>
+      </ul>
+    </div>
+    <div class="aura-docs-hub__tab-panel" role="tabpanel" data-panel="layout">
+      <ul>
+        <li><strong>Content width</strong> — default 1280px max container</li>
+        <li><strong>Section padding</strong> — default 72px vertical rhythm</li>
+        <li><strong>Border radius</strong> — shared across buttons, cards, and inputs</li>
+        <li><strong>Shadows</strong> — card, hover, and floating elevation presets</li>
+      </ul>
+    </div>
+  </div>
+
+  {{ aura_doc_figure('../images/docs-hd/feature-03-design-system.png', 'Aura design system tokens', 'Live Style Guide template reflects every token — update theme settings and watch components update in real time.') }}
+</article>
+
+<article class="aura-docs-hub__article" id="{{ doc_id }}-header-footer">
+  <h2>Header &amp; footer</h2>
+  <p>Aura uses two <strong>global modules</strong> on every page and blog template. Edit once — changes propagate everywhere.</p>
+
+  <h3>Site Header</h3>
+  <ul>
+    <li>Logo upload (SVG or PNG, ~48px max height recommended)</li>
+    <li>HubSpot <strong>Navigation Menu</strong> field — supports nested child and sub-child items with dropdowns</li>
+    <li>Utility link plus up to two CTA buttons (primary / outline)</li>
+    <li>Sticky header toggle and mobile hamburger with slide-down panel</li>
+  </ul>
+  <p>Edit via <strong>Design Manager → Global modules → Site Header</strong>, or click the header on any page in the editor.</p>
+
+  <h3>Site Footer</h3>
+  <ul>
+    <li>Logo, short description, and social icon links</li>
+    <li>Repeater link columns — Product, Company, Resources, Legal</li>
+    <li>Newsletter form area and customizable copyright line</li>
+  </ul>
+
+  {{ aura_doc_gallery([
+    { 'path': '../images/docs-hd/theme-detail-03-contact.png', 'alt': 'Aura contact page with header and footer', 'caption': 'Global header &amp; footer on the Contact template' },
+    { 'path': '../images/docs-hd/theme-detail-02-about.png', 'alt': 'Aura about page layout', 'caption': 'Consistent navigation across all marketing pages' }
+  ]) }}
+</article>
+
+<article class="aura-docs-hub__article" id="{{ doc_id }}-page-templates">
+  <h2>Page templates</h2>
+  <p>Aura ships with <strong>23+ templates</strong> — marketing pages, conversion landings, blog, system pages, and documentation. Assign per page under <em>Settings → Advanced → Template</em>.</p>
+
+  <div class="aura-table-wrap aura-docs-hub__table-wrap">
+    <table>
+      <thead><tr><th>Category</th><th>Templates</th><th>Best for</th></tr></thead>
+      <tbody>
+        <tr><td>Marketing</td><td>Home, About, Features, Product, Services, Pricing, Team, Careers, Contact, FAQ, Case Study</td><td>Full-funnel company site</td></tr>
+        <tr><td>Landing</td><td>Landing, Demo Request, Webinar, Product Launch, Ebook Download, App Waitlist</td><td>Campaigns &amp; lead gen</td></tr>
+        <tr><td>Content</td><td>Blog Listing, Blog Post</td><td>SEO &amp; thought leadership</td></tr>
+        <tr><td>Reference</td><td>Style Guide, Documentation</td><td>Design system &amp; onboarding</td></tr>
+        <tr><td>System</td><td>404, 500, Search, Password, Membership login/register</td><td>HubSpot-required system pages</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  {{ aura_doc_gallery([
+    { 'path': '../images/docs-hd/aura-home.png', 'alt': 'Aura home page', 'caption': 'Home — full marketing stack' },
+    { 'path': '../images/docs-hd/aura-pricing.png', 'alt': 'Aura pricing page', 'caption': 'Pricing — plans, comparison, enterprise CTA' },
+    { 'path': '../images/docs-hd/aura-style-guide.png', 'alt': 'Aura style guide', 'caption': 'Style Guide — live component reference' },
+    { 'path': '../images/docs-hd/feature-01-page-templates.png', 'alt': 'Aura page template library', 'caption': 'Template picker in HubSpot' }
+  ]) }}
+</article>
+
+<article class="aura-docs-hub__article" id="{{ doc_id }}-modules">
+  <h2>Modules</h2>
+  <p>Aura includes <strong>50 custom modules</strong> (48 content + 2 global header/footer). Each module has content fields and a <strong>Style</strong> tab for layout variants, spacing, and background overrides.</p>
+
+  <div class="aura-docs-hub__pill-row">
+    <span class="aura-docs-hub__pill">Hero</span>
+    <span class="aura-docs-hub__pill">Stats</span>
+    <span class="aura-docs-hub__pill">Pricing</span>
+    <span class="aura-docs-hub__pill">FAQ</span>
+    <span class="aura-docs-hub__pill">Testimonials</span>
+    <span class="aura-docs-hub__pill">Lead capture</span>
+    <span class="aura-docs-hub__pill">Conversion split</span>
+    <span class="aura-docs-hub__pill">Style guide</span>
+  </div>
+
+  <h3>Module categories</h3>
+  <div class="aura-table-wrap aura-docs-hub__table-wrap">
+    <table>
+      <thead><tr><th>Category</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td>Layout &amp; heroes</td><td>Hero, Section Header, Stats Row, Feature Grid, Image with Text, Conversion Split</td></tr>
+        <tr><td>Marketing</td><td>Testimonials, Pricing Table, FAQ Accordion, CTA Banner, Lead Capture, Use Cases</td></tr>
+        <tr><td>Page-specific</td><td>Team Grid, Careers Openings, Case Study Intro, Blog Listing, Documentation</td></tr>
+        <tr><td>Style guide</td><td>Colors, Typography, Buttons, Badges, Cards, Forms, Tables, Alerts</td></tr>
+        <tr><td>Global</td><td>Site Header, Site Footer</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  {{ aura_doc_figure('../images/docs-hd/feature-02-dnd-modules.png', 'Aura custom module library', '50 aura-* modules — hero, stats, pricing, FAQ, testimonials, lead capture, and style guide components. Each module has content fields and a Style tab for layout variants.') }}
+
+  <div class="aura-docs-hub__callout aura-docs-hub__callout--warn">
+    <h4>Shared modules</h4>
+    <p>Editing a module file (e.g. <code>aura-conversion-split</code>) updates every page and section that uses it. For page-specific copy, edit the module instance in the page editor — not the module source in Design Manager unless you intend a global design change.</p>
+  </div>
+</article>
+
+<article class="aura-docs-hub__article" id="{{ doc_id }}-sections">
+  <h2>Drag-and-drop sections</h2>
+  <p>Click <strong>+ Add section</strong> in the page editor to insert <strong>18 pre-built Aura sections</strong>. Sections bundle modules with consistent spacing and backgrounds — ideal for marketers composing pages visually.</p>
+
+  <ul>
+    <li>Hero with Form, Landing Hero Neon, Conversion Split, Lead Capture</li>
+    <li>Features Grid, Stats Row, Image with Text, Use Cases, CTA Banner</li>
+    <li>Pricing, Testimonials, FAQ Page, Contact Form &amp; Info</li>
+    <li>Team Grid, Case Study — Intro, Case Study — Challenge &amp; Solution</li>
+    <li>Careers — Job Openings, Careers — Hiring Process, Landing Stats</li>
+  </ul>
+
+  {{ aura_doc_figure('../images/docs-hd/feature-dnd-sections.png', 'Aura drag-and-drop sections library', 'Sections appear in the HubSpot section picker — each is a curated stack of Aura modules with theme-aligned spacing.') }}
+</article>
+
+<article class="aura-docs-hub__article" id="{{ doc_id }}-blog">
+  <h2>Blog</h2>
+
+  <h3>Assign templates</h3>
+  <ol class="aura-docs-hub__steps">
+    <li class="aura-docs-hub__step">
+      <span class="aura-docs-hub__step-num">1</span>
+      <div class="aura-docs-hub__step-body">Go to <strong>Settings → Website → Blog</strong>.</div>
+    </li>
+    <li class="aura-docs-hub__step">
+      <span class="aura-docs-hub__step-num">2</span>
+      <div class="aura-docs-hub__step-body">Set listing template to <em>Blog Listing</em> and post template to <em>Blog Post</em>.</div>
+    </li>
+    <li class="aura-docs-hub__step">
+      <span class="aura-docs-hub__step-num">3</span>
+      <div class="aura-docs-hub__step-body">Publish a test post with tags and a meta description to preview cards and filters.</div>
+    </li>
+  </ol>
+
+  {{ aura_doc_gallery([
+    { 'path': '../images/docs-hd/aura-blog-listing.png', 'alt': 'Aura blog listing with tag filters', 'caption': 'Blog Listing — live tag filter pills and featured post' },
+    { 'path': '../images/docs-hd/theme-detail-05-blog.png', 'alt': 'Aura blog post template', 'caption': 'Blog Post — breadcrumbs, sidebar TOC, author card, share links, comments, and related posts' }
+  ]) }}
+
+  <h3>Tag filters</h3>
+  <p>Filters use HubSpot's <code>blog_tags()</code> — assign tags to posts and they appear as filter pills automatically. No manual configuration required.</p>
+
+  <div class="aura-docs-hub__callout aura-docs-hub__callout--tip">
+    <h4>Card excerpts</h4>
+    <p>Listing card excerpts pull from each post's <strong>meta description</strong>. Add meta descriptions in post settings for polished preview cards.</p>
+  </div>
+</article>
+
+<article class="aura-docs-hub__article" id="{{ doc_id }}-forms">
+  <h2>Forms</h2>
+  <p>Aura styles both legacy HubSpot forms (<code>.hs-form</code>) and the new form editor (<code>hsfc-*</code> classes). Form appearance inherits button radius, input borders, and focus rings from theme settings.</p>
+
+  <ul>
+    <li><strong>Contact page</strong> — Contact Form &amp; Info module with side-by-side layout</li>
+    <li><strong>Landing pages</strong> — Lead Capture and Conversion Split modules</li>
+    <li><strong>Hero with Form section</strong> — native HubSpot form in a hero layout</li>
+    <li><strong>Footer</strong> — optional newsletter form in Site Footer global module</li>
+  </ul>
+
+  {{ aura_doc_figure('../images/docs-hd/feature-04-blog-content.png', 'Styled contact form on an Aura page', 'Contact module form area — HubSpot forms inherit button radius, input borders, and focus rings from theme settings.') }}
+</article>
+
+<article class="aura-docs-hub__article" id="{{ doc_id }}-tables">
+  <h2>Tables</h2>
+  <p>Aura applies consistent table styling across blog posts, rich text modules, documentation pages, and the Style Guide. Customize appearance under <strong>Theme Settings → Tables</strong>.</p>
+
+  <ul>
+    <li><strong>Header style</strong> — solid fill, gradient, or minimal underline</li>
+    <li><strong>Colors</strong> — header background, header text, cell background, borders, and stripe rows</li>
+    <li><strong>Layout</strong> — border width, corner radius, and cell padding</li>
+    <li><strong>Interaction</strong> — optional striped rows and row hover highlight</li>
+  </ul>
+
+  <p>Wrap custom HTML tables in <code>&lt;div class="aura-table-wrap"&gt;</code> for horizontal scroll on small screens. Tables inserted via the rich text editor are styled automatically.</p>
+</article>
+
+<article class="aura-docs-hub__article" id="{{ doc_id }}-style-guide">
+  <h2>Style guide</h2>
+  <p>Create a page with the <strong>Style Guide</strong> template to preview live samples of every design token — colors, typography, spacing, buttons, badges, cards, form elements, tables, and alerts. All components are wired to global theme settings.</p>
+
+  {{ aura_doc_figure('../images/docs-hd/theme-detail-06-style-guide.png', 'Aura Style Guide template', 'Use this page as your brand QA checklist — change a theme setting, refresh, and confirm every component updated.') }}
+
+  <p>Recommended workflow: keep a draft Style Guide page open in one tab and Theme Settings in another. Use <strong>View on</strong> in the settings panel to preview changes on different templates before publishing.</p>
+</article>
+
+{{ aura_doc_troubleshooting(doc_id, troubleshooting_items) }}
+
+<article class="aura-docs-hub__article" id="{{ doc_id }}-support">
+  <h2>Support</h2>
+  <p>Free support is included with your Aura Theme purchase. Reach out for setup help, customization guidance, or licensing questions.</p>
+
+  <div class="aura-table-wrap aura-docs-hub__table-wrap">
+    <table>
+      <thead><tr><th>Channel</th><th>Details</th></tr></thead>
+      <tbody>
+        <tr><td>Email</td><td><a href="mailto:kumarchetan.npr@gmail.com">kumarchetan.npr@gmail.com</a></td></tr>
+        <tr><td>Author</td><td>Chetan Kumar</td></tr>
+        <tr><td>License</td><td>MIT</td></tr>
+        <tr><td>Live demo</td><td><a href="https://kumarchetan-23677927.hs-sites.com/aura-home" target="_blank" rel="noopener">kumarchetan-23677927.hs-sites.com/aura-home</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</article>
+
+{%- endmacro -%}

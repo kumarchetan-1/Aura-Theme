@@ -1,0 +1,146 @@
+{% from '../../macros/aura-bg.html' import aura_section_background, aura_gradient_var %}
+{% set stats_variant = module.styles.variant|default('default') %}
+{% set stats_gradient = module.styles.gradient_preset|default('primary') %}
+<section class="aura-stats aura-stats--{{ stats_variant }}" aria-label="Statistics" data-aura-stats>
+  <div class="aura-stats__inner">
+    {% if module.heading or module.subheading %}
+      <div class="aura-stats__header">
+        {% if module.heading %}<h2>{{ module.heading }}</h2>{% endif %}
+        {% if module.subheading %}<p>{{ module.subheading }}</p>{% endif %}
+      </div>
+    {% endif %}
+    <ul class="aura-stats__list">
+      {% for item in module.items %}
+        <li class="aura-stats__item">
+          <span class="aura-stats__value" data-stat-value="{{ item.value|escape_attr }}" data-stat-suffix="{{ item.suffix|escape_attr }}">
+            <span class="aura-stats__number" aria-hidden="true">0</span>{% if item.suffix %}<span class="aura-stats__suffix">{{ item.suffix }}</span>{% endif %}
+          </span>
+          <span class="aura-stats__label">{{ item.stat_label }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+{% require_css %}
+<style>
+  {% scope_css %}
+  .aura-stats {
+    background: {{ aura_section_background(module.styles, theme.global_colors.surfaces.section_dark.color) }};
+    padding: var(--aura-section-padding) var(--aura-space-6);
+  }
+  .aura-stats--gradient {
+    background: {{ aura_gradient_var(stats_gradient) }};
+  }
+  .aura-stats--gradient .aura-stats__value {
+    color: var(--aura-color-card) !important;
+  }
+  .aura-stats--gradient .aura-stats__label {
+    color: color-mix(in srgb, var(--aura-color-card) 90%, transparent);
+  }
+  .aura-stats--gradient_text .aura-stats__value {
+    background: {{ aura_gradient_var(stats_gradient) }};
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+  }
+  .aura-stats__header {
+    text-align: center;
+    max-width: 48rem;
+    margin: 0 auto var(--aura-space-12);
+  }
+  .aura-stats__header h2 {
+    font-family: var(--aura-font-heading);
+    font-size: var(--aura-text-4xl);
+    color: var(--aura-color-text);
+    margin: 0 0 var(--aura-space-6);
+  }
+  .aura-stats__header p {
+    color: var(--aura-color-text-secondary);
+    font-size: var(--aura-text-xl);
+    line-height: 1.7;
+    margin: 0;
+  }
+  .aura-stats__inner { max-width: var(--aura-container-lg); margin: 0 auto; }
+  .aura-stats__list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--aura-space-8);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+  }
+  .aura-stats__value {
+    display: block;
+    font-family: var(--aura-font-heading);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+    {% if stats_variant == 'default' %}
+    color: color-mix(in srgb, {{ module.styles.accent_color.color }} 72%, black);
+    {% else %}
+    color: var(--aura-color-primary-accessible);
+    {% endif %}
+  }
+  .aura-stats__suffix { font-size: 0.85em; }
+  .aura-stats__label {
+    display: block;
+    margin-top: var(--aura-space-2);
+    color: var(--aura-color-text-secondary);
+    font-size: var(--aura-text-base);
+  }
+  @media (max-width: 991px) {
+    .aura-stats__list { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 575px) {
+    .aura-stats__list { grid-template-columns: 1fr; gap: var(--aura-space-6); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .aura-stats__value.is-counting .aura-stats__number { transition: none; }
+  }
+  {% end_scope_css %}
+</style>
+{% end_require_css %}
+
+{% require_js %}
+<script>
+(function() {
+  var sections = document.querySelectorAll('[data-aura-stats]');
+  if (!sections.length) return;
+  var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function isNumeric(value) { return /^\d+(\.\d+)?$/.test(String(value).trim()); }
+  function animateCounter(numberEl, target, duration) {
+    var start = performance.now();
+    function tick(now) {
+      var progress = Math.min((now - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      numberEl.textContent = String(Math.round(target * eased));
+      if (progress < 1) requestAnimationFrame(tick);
+      else numberEl.textContent = String(target);
+    }
+    requestAnimationFrame(tick);
+  }
+  function runCounters(section) {
+    if (section.dataset.countersDone === 'true') return;
+    section.dataset.countersDone = 'true';
+    section.querySelectorAll('.aura-stats__value').forEach(function(valueEl, index) {
+      var raw = valueEl.getAttribute('data-stat-value') || '';
+      var numberEl = valueEl.querySelector('.aura-stats__number');
+      if (!numberEl) return;
+      if (!isNumeric(raw)) { numberEl.textContent = raw; return; }
+      if (prefersReduced) { numberEl.textContent = raw; return; }
+      valueEl.classList.add('is-counting');
+      numberEl.textContent = '0';
+      animateCounter(numberEl, parseFloat(raw), 1600 + index * 120);
+    });
+  }
+  if (!('IntersectionObserver' in window)) { sections.forEach(runCounters); return; }
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) { if (entry.isIntersecting) runCounters(entry.target); });
+  }, { threshold: 0.25 });
+  sections.forEach(function(section) { observer.observe(section); });
+})();
+</script>
+{% end_require_js %}

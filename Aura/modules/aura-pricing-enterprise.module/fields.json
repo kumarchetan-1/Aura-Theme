@@ -1,0 +1,167 @@
+[
+  {
+    "id": "heading",
+    "name": "heading",
+    "label": "Heading",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Enterprise Solutions"
+  },
+  {
+    "id": "subheading",
+    "name": "subheading",
+    "label": "Subheading",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Need something more? We offer custom solutions for large organizations"
+  },
+  {
+    "id": "columns",
+    "name": "columns",
+    "label": "Columns",
+    "required": false,
+    "locked": false,
+    "occurrence": {
+      "min": 1,
+      "max": 2,
+      "sorting_label_field": null,
+      "default": 2
+    },
+    "children": [
+      {
+        "id": "columns.title",
+        "name": "title",
+        "label": "Title",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Custom Development"
+      },
+      {
+        "id": "columns.description",
+        "name": "description",
+        "label": "Description",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Our team can build custom components, templates, and features tailored to your specific needs."
+      },
+      {
+        "id": "columns.items",
+        "name": "items",
+        "label": "List Items",
+        "required": false,
+        "locked": false,
+        "occurrence": {
+          "min": 1,
+          "max": 8,
+          "sorting_label_field": null,
+          "default": 4
+        },
+        "children": [
+          {
+            "id": "columns.items.text",
+            "name": "text",
+            "label": "Item",
+            "required": false,
+            "locked": false,
+            "allow_new_line": false,
+            "type": "text",
+            "display_width": null,
+            "default": "Custom HubSpot modules"
+          }
+        ],
+        "tab": "CONTENT",
+        "expanded": false,
+        "group_occurrence_meta": null,
+        "type": "group",
+        "display_width": null
+      }
+    ],
+    "tab": "CONTENT",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null,
+    "default": [
+      {
+        "title": "Custom Development",
+        "description": "Our team can build custom components, templates, and features tailored to your specific needs.",
+        "items": [
+          {
+            "text": "Custom HubSpot modules"
+          },
+          {
+            "text": "Integrations with third-party tools"
+          },
+          {
+            "text": "Performance optimization"
+          },
+          {
+            "text": "Migration from other platforms"
+          }
+        ]
+      },
+      {
+        "title": "Dedicated Support",
+        "description": "Get a dedicated support manager and development team for your organization.",
+        "items": [
+          {
+            "text": "24/7 priority support"
+          },
+          {
+            "text": "Quarterly strategy calls"
+          },
+          {
+            "text": "On-demand training"
+          },
+          {
+            "text": "SLA guarantees"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "styles",
+    "name": "styles",
+    "label": "Styles",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "id": "styles.background_color",
+        "name": "background_color",
+        "label": "Section Background",
+        "required": false,
+        "locked": false,
+        "type": "color",
+        "display_width": null,
+        "default": {
+          "color": "#FFFFFF",
+          "opacity": 100
+        },
+        "inherited_value": {
+          "property_value_paths": {
+            "color": "theme.global_colors.surfaces.section_dark.color"
+          }
+        }
+      }
+    ],
+    "tab": "STYLE",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null
+  }
+]

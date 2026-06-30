@@ -1,0 +1,80 @@
+/* Landing pages — full-width DnD rhythm (all landing-* areas) */
+
+[id^="hs_cos_wrapper_landing-"] .dnd-section,
+[id^="hs_cos_wrapper_landing-"] .dnd-section[class*="padding"],
+[id^="hs_cos_wrapper_landing-"] > .row-fluid-wrapper,
+[id^="hs_cos_wrapper_landing-"] .row-fluid-wrapper {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+[id^="hs_cos_wrapper_landing-"] .dnd-section > .row-fluid-wrapper,
+[id^="hs_cos_wrapper_landing-"] .dnd-section > .row-fluid,
+[id^="hs_cos_wrapper_landing-"] .dnd-section .row-fluid-wrapper,
+[id^="hs_cos_wrapper_landing-"] .dnd-section .row-fluid,
+[id^="hs_cos_wrapper_landing-"] .dnd-section .span12 {
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: none !important;
+}
+
+[id^="hs_cos_wrapper_landing-"] .aura-hero,
+[id^="hs_cos_wrapper_landing-"] .aura-stats,
+[id^="hs_cos_wrapper_landing-"] .aura-features,
+[id^="hs_cos_wrapper_landing-"] .aura-lead-capture,
+[id^="hs_cos_wrapper_landing-"] .aura-conv-split,
+[id^="hs_cos_wrapper_landing-"] .aura-faq,
+[id^="hs_cos_wrapper_landing-"] .aura-split,
+[id^="hs_cos_wrapper_landing-"] .aura-testimonials,
+[id^="hs_cos_wrapper_landing-"] .aura-pricing,
+[id^="hs_cos_wrapper_landing-"] .aura-use-cases,
+[id^="hs_cos_wrapper_landing-"] .aura-cta {
+  margin: 0 !important;
+}
+
+[id^="hs_cos_wrapper_landing-"] .aura-cta--full_bleed {
+  margin: 0 !important;
+}
+
+/* Ebook LP — taller, editorial hero visual (guide / playbook) */
+#hs_cos_wrapper_landing-ebook-v2 .aura-hero--split .aura-hero__inner {
+  align-items: center;
+}
+
+#hs_cos_wrapper_landing-ebook-v2 .aura-hero--split .aura-hero__media {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#hs_cos_wrapper_landing-ebook-v2 .aura-hero--split .aura-hero__media img {
+  width: 100%;
+  min-height: min(420px, 52vh);
+  max-height: 480px;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: var(--aura-radius-xl);
+  box-shadow:
+    0 32px 64px color-mix(in srgb, var(--aura-color-primary) 14%, transparent),
+    0 12px 24px color-mix(in srgb, var(--aura-color-text) 8%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--aura-color-card) 60%, transparent);
+}
+
+@media (max-width: 991px) {
+  #hs_cos_wrapper_landing-ebook-v2 .aura-hero--split .aura-hero__media img {
+    min-height: 300px;
+    max-height: 380px;
+    aspect-ratio: 16 / 11;
+    object-position: center center;
+  }
+}
+
+@media (max-width: 575px) {
+  #hs_cos_wrapper_landing-ebook-v2 .aura-hero--split .aura-hero__media img {
+    min-height: 220px;
+    max-height: 300px;
+    aspect-ratio: 16 / 10;
+  }
+}

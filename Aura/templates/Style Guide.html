@@ -1,0 +1,203 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  label: Style Guide
+  screenshotPath: ../images/aura-previews/templates/style-guide.png
+-->
+{% extends './layouts/base.html' %}
+{% import '../macros/aura-page-footer-cta.html' as aura_page_footer %}
+
+{% block body %}
+<main id="main-content" class="body-container-wrapper">
+  {% dnd_area 'style-guide-v2', label='Style Guide' %}
+
+    {% dnd_section %}
+      {% dnd_column offset=0, width=12 %}
+        {% dnd_row %}
+          {% dnd_module path='../modules/aura-section-header.module'
+            badge='Design System',
+            heading='HubSpot Theme Style Guide',
+            subheading='Live reference for every Aura design token, utility class, and theme setting used across the theme.',
+            layout='centered'
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section %}
+      {% dnd_column offset=0, width=12 %}
+        {% dnd_row %}
+          {% dnd_module path='../modules/aura-colors.module'
+            section_head={
+              'enable': true,
+              'heading': 'Color System',
+              'subheading': 'Brand palette, surfaces, status colors, and gradients from Theme Settings → Global Colors.',
+              'icon': 'palette',
+              'icon_gradient': 'primary'
+            },
+            display={
+              'show_theme_colors': true,
+              'show_surface_colors': true,
+              'show_brand_colors': true,
+              'show_gradients': true
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section %}
+      {% dnd_column offset=0, width=12 %}
+        {% dnd_row %}
+          {% dnd_module path='../modules/aura-typography.module'
+            section_head={
+              'enable': true,
+              'heading': 'Typography',
+              'subheading': 'Heading and body fonts, scale, text colors, links, and gradient text utilities.',
+              'icon': 'type',
+              'icon_gradient': 'accent'
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section %}
+      {% dnd_column offset=0, width=12 %}
+        {% dnd_row %}
+          {% dnd_module path='../modules/aura-spacing.module'
+            section_head={
+              'enable': true,
+              'heading': 'Spacing & Layout',
+              'subheading': 'Spacing scale and layout container tokens from Theme Settings → Layout.',
+              'icon': 'layout',
+              'icon_gradient': 'secondary'
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section %}
+      {% dnd_column offset=0, width=12 %}
+        {% dnd_row %}
+          {% dnd_module path='../modules/aura-radius.module'
+            section_head={
+              'enable': true,
+              'heading': 'Border Radius',
+              'subheading': 'Corner radius tokens from Theme Settings → Spacing & Radius.',
+              'icon': 'layout',
+              'icon_gradient': 'golden'
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section %}
+      {% dnd_column offset=0, width=12 %}
+        {% dnd_row %}
+          {% dnd_module path='../modules/aura-buttons.module'
+            display_mode='showcase_variants',
+            section_head={
+              'enable': true,
+              'heading': 'Buttons',
+              'subheading': 'All button variants, sizes, theme presets, and dark-surface CTA styles.',
+              'icon': 'zap',
+              'icon_gradient': 'primary'
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section %}
+      {% dnd_column offset=0, width=12 %}
+        {% dnd_row %}
+          {% dnd_module path='../modules/aura-badges.module'
+            display_mode='showcase_all',
+            section_head={
+              'enable': true,
+              'heading': 'Badges & Blog Tags',
+              'subheading': 'Status badges, gradient badges, blog topic tags, and listing filter pills.',
+              'icon': 'star',
+              'icon_gradient': 'accent'
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section %}
+      {% dnd_column offset=0, width=12 %}
+        {% dnd_row %}
+          {% dnd_module path='../modules/aura-cards.module'
+            display_mode='showcase_variants',
+            module_styles={ 'columns': '3' },
+            section_head={
+              'enable': true,
+              'heading': 'Cards & Shadows',
+              'subheading': 'Card variants and shadow presets from Theme Settings → Cards and Shadows.',
+              'icon': 'box',
+              'icon_gradient': 'secondary'
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section %}
+      {% dnd_column offset=0, width=12 %}
+        {% dnd_row %}
+          {% dnd_module path='../modules/aura-forms.module'
+            section_head={
+              'enable': true,
+              'heading': 'Forms',
+              'subheading': 'Field styles and submit button wired to Theme Settings → Forms and Buttons.',
+              'icon': 'forms',
+              'icon_gradient': 'primary'
+            },
+            display={ 'show_error_state': true }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section %}
+      {% dnd_column offset=0, width=12 %}
+        {% dnd_row %}
+          {% dnd_module path='../modules/aura-tables.module'
+            section_head={
+              'enable': true,
+              'heading': 'Tables',
+              'subheading': 'Table styling from Theme Settings → Tables (header style, stripes, borders).',
+              'icon': 'chart',
+              'icon_gradient': 'accent'
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section %}
+      {% dnd_column offset=0, width=12 %}
+        {% dnd_row %}
+          {% dnd_module path='../modules/aura-alerts.module'
+            display_mode='showcase_all',
+            section_head={
+              'enable': true,
+              'heading': 'Alerts',
+              'subheading': 'Success, warning, error, and info alert patterns.',
+              'icon': 'warning',
+              'icon_gradient': 'golden'
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {{ aura_page_footer.aura_page_footer_cta_dnd() }}
+
+  {% end_dnd_area %}
+</main>
+{% endblock body %}

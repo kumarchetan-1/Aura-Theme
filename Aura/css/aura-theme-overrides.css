@@ -1,0 +1,148 @@
+{# Aura Theme — token bridge (theme fields → semantic CSS classes) #}
+
+{% set primary = theme.global_colors.primary_colors.primary.color %}
+{% set secondary = theme.global_colors.secondary_colors.secondary.color %}
+{% set accent = theme.global_colors.status_colors.accent.color %}
+{% set success = theme.global_colors.status_colors.success.color %}
+{% set warning = theme.global_colors.status_colors.warning.color %}
+{% set danger = theme.global_colors.status_colors.danger.color %}
+
+{% set btn_primary = theme.buttons.primary_button %}
+{% set btn_secondary = theme.buttons.secondary_button %}
+{% set btn_outline = theme.buttons.outline_button %}
+{% set card = theme.cards %}
+{% set forms = theme.forms %}
+
+/* Button presets — modules pick class, theme settings drive styles */
+.aura-btn-preset-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: {{ btn_primary.padding_y }}px {{ btn_primary.padding_x }}px;
+  border-radius: {{ btn_primary.border_radius }}px;
+  background: {{ btn_primary.background_color.color }};
+  color: {{ btn_primary.text_color.color }} !important;
+  border: 2px solid transparent;
+  font-family: var(--aura-font-body);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.aura-btn-preset-primary:hover {
+  background: {{ btn_primary.background_hover.color }};
+  transform: translateY(-1px);
+}
+
+.aura-btn-preset-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: {{ btn_secondary.padding_y }}px {{ btn_secondary.padding_x }}px;
+  border-radius: {{ btn_secondary.border_radius }}px;
+  background: {{ btn_secondary.background_color.color }};
+  color: {{ btn_secondary.text_color.color }} !important;
+  border: 2px solid transparent;
+  font-family: var(--aura-font-body);
+  font-weight: 500;
+  text-decoration: none;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.aura-btn-preset-secondary:hover {
+  filter: brightness(0.95);
+  transform: translateY(-1px);
+}
+
+.aura-btn-preset-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: {{ btn_primary.padding_y }}px {{ btn_primary.padding_x }}px;
+  border-radius: {{ btn_outline.border_radius }}px;
+  background: transparent;
+  color: {{ btn_outline.text_color.color }} !important;
+  border: {{ btn_outline.border_width }}px solid {{ btn_outline.border_color.color }};
+  font-family: var(--aura-font-body);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.aura-btn-preset-outline:hover {
+  background: {{ btn_outline.border_color.color }};
+  color: var(--aura-color-card) !important;
+}
+
+/* Global card preset */
+.aura-card-preset {
+  background: {{ card.background_color.color }};
+  border: {{ card.border_width }}px solid {{ card.border_color.color }};
+  border-radius: {{ card.border_radius }}px;
+  padding: {{ card.padding }}px;
+  box-shadow: var(--aura-shadow-card);
+}
+
+{% if card.hover_effect == 'float' %}
+.aura-card-preset--hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.aura-card-preset--hover:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--aura-shadow-hover);
+}
+{% endif %}
+
+/* Form preset */
+.aura-form-preset-label {
+  color: {{ forms.label_color.color }};
+}
+
+.aura-form-preset-input {
+  background: {{ forms.field_background.color }};
+  border: 1px solid {{ forms.field_border_color.color }};
+  border-radius: {{ forms.field_radius }}px;
+}
+
+.aura-form-preset-input:focus {
+  border-color: {{ forms.focus_color.color }};
+  box-shadow: 0 0 0 3px {{ forms.focus_color.color }}26;
+}
+
+.aura-form-preset-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: {{ btn_primary.padding_y }}px {{ btn_primary.padding_x }}px;
+  border-radius: {{ btn_primary.border_radius }}px;
+  background: {{ btn_primary.background_color.color }};
+  color: {{ btn_primary.text_color.color }} !important;
+  border: 2px solid transparent;
+  font-family: var(--aura-font-body);
+  font-size: var(--aura-text-base);
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.aura-form-preset-submit:hover,
+.aura-form-preset-submit:focus {
+  background: {{ btn_primary.background_hover.color }};
+  transform: translateY(-1px);
+  outline: none;
+}
+
+/* Typography from theme */
+h1 { font-size: {{ theme.typography.heading_scale.h1 }}rem; }
+h2 { font-size: {{ theme.typography.heading_scale.h2 }}rem; }
+h3 { font-size: {{ theme.typography.heading_scale.h3 }}rem; }
+h4 { font-size: {{ theme.typography.heading_scale.h4 }}rem; }
+h5 { font-size: {{ theme.typography.heading_scale.h5 }}rem; }
+h6 { font-size: {{ theme.typography.heading_scale.h6 }}rem; }
+
+/* Shadow utility classes */
+.aura-shadow-1 { box-shadow: var(--aura-shadow-card); }
+.aura-shadow-2 { box-shadow: var(--aura-shadow-hover); }
+.aura-shadow-3 { box-shadow: var(--aura-shadow-floating); }

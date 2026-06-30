@@ -1,0 +1,57 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: false
+  label: Aura navigation menu
+-->
+{%- macro aura_nav_menu_list(items, depth) -%}
+  <ul class="aura-header__submenu aura-header__submenu--depth-{{ depth }}">
+    {%- for item in items -%}
+      {{ aura_nav_menu_item(item, depth) }}
+    {%- endfor -%}
+  </ul>
+{%- endmacro -%}
+
+{%- macro aura_nav_menu_item(item, depth) -%}
+  {%- set has_children = item.children and item.children|length > 0 -%}
+  <li class="aura-header__item aura-header__item--depth-{{ depth }}{% if has_children %} aura-header__item--has-children{% endif %}{% if item.activeNode %} aura-header__item--active{% endif %}" data-nav-depth="{{ depth }}">
+    <div class="aura-header__item-row">
+      <a
+        href="{{ item.url|escape_url }}"
+        class="aura-header__link{% if depth > 1 %} aura-header__link--sub aura-header__link--sub-depth-{{ depth }}{% endif %}{% if item.activeNode %} aura-header__link--active{% endif %}"
+        {% if item.linkTarget == '_blank' %}target="_blank" rel="noopener"{% endif %}
+        {% if has_children %}aria-haspopup="true" aria-expanded="false"{% endif %}
+        {% if item.activeNode %}aria-current="page"{% endif %}
+      >
+        <span class="aura-header__link-text">{{ item.label }}</span>
+        {%- if has_children -%}
+          {%- if depth == 1 -%}
+            <svg class="aura-header__chevron aura-header__chevron--desktop aura-header__chevron--down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          {%- else -%}
+            <svg class="aura-header__chevron aura-header__chevron--desktop aura-header__chevron--right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+          {%- endif -%}
+        {%- endif -%}
+      </a>
+      {%- if has_children -%}
+        <button type="button" class="aura-header__subtoggle" aria-expanded="false" aria-label="Toggle {{ item.label|escape_attr }} submenu">
+          <svg class="aura-header__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      {%- endif -%}
+    </div>
+    {%- if has_children -%}
+      {{ aura_nav_menu_list(item.children, depth + 1) }}
+    {%- endif -%}
+  </li>
+{%- endmacro -%}
+
+{%- macro aura_nav_menu(menu_id) -%}
+  {%- if menu_id -%}
+    {%- set nav = menu(menu_id) -%}
+    {%- if nav and nav.children and nav.children|length > 0 -%}
+      <ul class="aura-header__menu">
+        {%- for item in nav.children -%}
+          {{ aura_nav_menu_item(item, 1) }}
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  {%- endif -%}
+{%- endmacro -%}

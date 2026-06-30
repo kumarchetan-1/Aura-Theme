@@ -1,0 +1,175 @@
+[
+  {
+    "id": "badge",
+    "name": "badge",
+    "label": "Badge Text",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Specifications"
+  },
+  {
+    "id": "badge_style",
+    "name": "badge_style",
+    "label": "Badge Style",
+    "required": false,
+    "locked": false,
+    "display": "select",
+    "choices": [
+      [
+        "aura-badge--outline",
+        "Outline"
+      ],
+      [
+        "aura-badge--gradient",
+        "Gradient"
+      ]
+    ],
+    "multiple": false,
+    "reordering_enabled": true,
+    "preset": null,
+    "type": "choice",
+    "display_width": null,
+    "default": "aura-badge--outline"
+  },
+  {
+    "id": "heading",
+    "name": "heading",
+    "label": "Heading",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "What's Included"
+  },
+  {
+    "id": "subheading",
+    "name": "subheading",
+    "label": "Subheading",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "A comprehensive package with everything you need"
+  },
+  {
+    "id": "specs",
+    "name": "specs",
+    "label": "Specifications",
+    "required": false,
+    "locked": false,
+    "occurrence": {
+      "min": 1,
+      "max": 12,
+      "sorting_label_field": null,
+      "default": 10
+    },
+    "children": [
+      {
+        "id": "specs.value",
+        "name": "value",
+        "label": "Value",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "50+"
+      },
+      {
+        "id": "specs.spec_label",
+        "name": "spec_label",
+        "label": "Label",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Page Templates"
+      }
+    ],
+    "tab": "CONTENT",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null,
+    "default": [
+      {
+        "value": "50+",
+        "spec_label": "Page Templates"
+      },
+      {
+        "value": "50",
+        "spec_label": "Custom Modules"
+      },
+      {
+        "value": "25+",
+        "spec_label": "Sections"
+      },
+      {
+        "value": "Unlimited",
+        "spec_label": "Color Schemes"
+      },
+      {
+        "value": "10+",
+        "spec_label": "Documentation Pages"
+      },
+      {
+        "value": "11",
+        "spec_label": "System Pages"
+      },
+      {
+        "value": "5",
+        "spec_label": "Blog Layouts"
+      },
+      {
+        "value": "3",
+        "spec_label": "Header Variations"
+      },
+      {
+        "value": "3",
+        "spec_label": "Footer Variations"
+      },
+      {
+        "value": "8+",
+        "spec_label": "Form Types"
+      }
+    ]
+  },
+  {
+    "id": "styles",
+    "name": "styles",
+    "label": "Styles",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "id": "styles.background_color",
+        "name": "background_color",
+        "label": "Section Background",
+        "required": false,
+        "locked": false,
+        "type": "color",
+        "display_width": null,
+        "default": {
+          "color": "#FFFBF5",
+          "opacity": 100
+        },
+        "inherited_value": {
+          "property_value_paths": {
+            "color": "theme.global_colors.surfaces.background.color"
+          }
+        }
+      }
+    ],
+    "tab": "STYLE",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null
+  }
+]

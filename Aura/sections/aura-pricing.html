@@ -1,0 +1,14 @@
+<!--
+  templateType: section
+  label: Pricing
+  isAvailableForNewContent: true
+  screenshotPath: ../images/aura-previews/sections/pricing.png
+  description: "Three-tier pricing table with featured plan highlight."
+-->
+{% dnd_section %}
+  {% dnd_column offset=0, width=12 %}
+    {% dnd_row %}
+      {% dnd_module path="../modules/aura-pricing.module" %}{% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+{% end_dnd_section %}

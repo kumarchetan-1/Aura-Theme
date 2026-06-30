@@ -1,0 +1,32 @@
+/* Services page — full-width DnD resets and section spacing */
+
+#hs_cos_wrapper_services-main .dnd-section,
+#hs_cos_wrapper_services-main .dnd-section[class*="padding"],
+#hs_cos_wrapper_services-main > .row-fluid-wrapper,
+#hs_cos_wrapper_services-main .row-fluid-wrapper {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#hs_cos_wrapper_services-main .dnd-section > .row-fluid-wrapper,
+#hs_cos_wrapper_services-main .dnd-section > .row-fluid,
+#hs_cos_wrapper_services-main .dnd-section .row-fluid-wrapper,
+#hs_cos_wrapper_services-main .dnd-section .row-fluid,
+#hs_cos_wrapper_services-main .dnd-section .span12 {
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: none !important;
+}
+
+#hs_cos_wrapper_services-main .aura-hero,
+#hs_cos_wrapper_services-main .aura-services-grid,
+#hs_cos_wrapper_services-main .aura-hiring-process,
+#hs_cos_wrapper_services-main .aura-services-trust,
+#hs_cos_wrapper_services-main .aura-cta {
+  margin: 0 !important;
+}
+
+#hs_cos_wrapper_services-main .aura-cta--full_bleed {
+  margin: 0 !important;
+}
+

@@ -1,0 +1,117 @@
+{% from '../../macros/aura-bg.html' import aura_section_background %}
+<section class="aura-cs-split" aria-label="Challenge and solution">
+  <div class="aura-cs-split__inner">
+    <div class="aura-cs-split__grid">
+      <div class="aura-cs-split__col">
+        {% if module.challenge_heading %}<h2>{{ module.challenge_heading }}</h2>{% endif %}
+        {% if module.challenge_intro %}<p class="aura-cs-split__intro">{{ module.challenge_intro }}</p>{% endif %}
+        {% if module.challenge_items %}
+          <ul class="aura-cs-split__list aura-cs-split__list--challenge">
+            {% for item in module.challenge_items %}
+              <li>
+                <span class="aura-cs-split__bullet aura-cs-split__bullet--danger" aria-hidden="true"></span>
+                <span>{{ item.point_text }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+      <div class="aura-cs-split__col">
+        {% if module.solution_heading %}<h2>{{ module.solution_heading }}</h2>{% endif %}
+        {% if module.solution_intro %}<p class="aura-cs-split__intro">{{ module.solution_intro }}</p>{% endif %}
+        {% if module.solution_items %}
+          <ul class="aura-cs-split__list aura-cs-split__list--solution">
+            {% for item in module.solution_items %}
+              <li>
+                <span class="aura-cs-split__bullet aura-cs-split__bullet--success" aria-hidden="true"></span>
+                <span>{{ item.point_text }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% require_css %}
+<style>
+  {% scope_css %}
+  .aura-cs-split {
+    background: {{ aura_section_background(module.styles, theme.global_colors.surfaces.background.color) }};
+    padding: 96px var(--aura-space-6);
+  }
+  .aura-cs-split__inner {
+    max-width: 56rem;
+    margin: 0 auto;
+  }
+  .aura-cs-split__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--aura-space-12);
+  }
+  .aura-cs-split__col h2 {
+    font-family: var(--aura-font-heading);
+    font-size: var(--aura-text-3xl);
+    color: var(--aura-color-text);
+    margin: 0 0 var(--aura-space-6);
+  }
+  .aura-cs-split__intro {
+    font-size: var(--aura-text-lg);
+    color: var(--aura-color-text-secondary);
+    line-height: 1.7;
+    margin: 0 0 var(--aura-space-6);
+  }
+  .aura-cs-split__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--aura-space-3);
+  }
+  .aura-cs-split__list li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--aura-space-3);
+    color: var(--aura-color-text);
+    line-height: 1.6;
+  }
+  .aura-cs-split__bullet {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .aura-cs-split__bullet::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+  .aura-cs-split__bullet--danger {
+    background: color-mix(in srgb, var(--aura-color-danger) 10%, transparent);
+  }
+  .aura-cs-split__bullet--danger::after {
+    background: var(--aura-color-danger);
+  }
+  .aura-cs-split__bullet--success {
+    background: color-mix(in srgb, var(--aura-color-success) 10%, transparent);
+  }
+  .aura-cs-split__bullet--success::after {
+    background: var(--aura-color-success);
+  }
+  @media (max-width: 767px) {
+    .aura-cs-split__grid { grid-template-columns: 1fr; gap: var(--aura-space-10); }
+  }
+  @media (max-width: 575px) {
+    .aura-cs-split { padding: 64px var(--aura-space-4); }
+  }
+  {% end_scope_css %}
+</style>
+{% end_require_css %}

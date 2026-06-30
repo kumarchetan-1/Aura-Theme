@@ -1,0 +1,323 @@
+[
+  {
+    "id": "toc",
+    "name": "toc",
+    "label": "Table of Contents",
+    "required": false,
+    "locked": false,
+    "type": "group",
+    "tab": "CONTENT",
+    "children": [
+      {
+        "id": "toc.enable",
+        "name": "enable",
+        "label": "Show Table of Contents",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "display": "toggle",
+        "default": true
+      },
+      {
+        "id": "toc.heading",
+        "name": "heading",
+        "label": "Heading",
+        "required": false,
+        "locked": false,
+        "type": "text",
+        "default": "Table of Contents"
+      },
+      {
+        "id": "toc.show_share",
+        "name": "show_share",
+        "label": "Show Share Icons",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "display": "toggle",
+        "default": true
+      }
+    ]
+  },
+  {
+    "id": "promo",
+    "name": "promo",
+    "label": "Promo Card",
+    "required": false,
+    "locked": false,
+    "type": "group",
+    "tab": "CONTENT",
+    "children": [
+      {
+        "id": "promo.enable",
+        "name": "enable",
+        "label": "Show Promo Card",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "display": "toggle",
+        "default": true
+      },
+      {
+        "id": "promo.heading",
+        "name": "heading",
+        "label": "Heading",
+        "required": false,
+        "locked": false,
+        "type": "text",
+        "default": "Built to scale. Built to profit."
+      },
+      {
+        "id": "promo.description",
+        "name": "description",
+        "label": "Description",
+        "required": false,
+        "locked": false,
+        "type": "text",
+        "default": "We help B2B teams turn traffic into pipeline with conversion-focused HubSpot experiences."
+      },
+      {
+        "id": "promo.button_text",
+        "name": "button_text",
+        "label": "Button Text",
+        "required": false,
+        "locked": false,
+        "type": "text",
+        "default": "Book a Call"
+      },
+      {
+        "id": "promo.button_link",
+        "name": "button_link",
+        "label": "Button Link",
+        "required": false,
+        "locked": false,
+        "type": "link",
+        "default": {
+          "url": {
+            "href": "/aura-contact"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "promo_highlights",
+    "name": "promo_highlights",
+    "label": "Promo Highlights",
+    "required": false,
+    "locked": false,
+    "occurrence": {
+      "min": 0,
+      "max": 5,
+      "default": 3
+    },
+    "type": "group",
+    "tab": "CONTENT",
+    "children": [
+      {
+        "id": "promo_highlights.text",
+        "name": "text",
+        "label": "Highlight",
+        "required": false,
+        "locked": false,
+        "type": "text",
+        "default": "98% Client Retention + Growth"
+      }
+    ],
+    "default": [
+      {
+        "text": "98% Client Retention + Growth"
+      },
+      {
+        "text": "82% Average Client Profit Growth"
+      },
+      {
+        "text": "HubSpot CMS launch in weeks"
+      }
+    ]
+  },
+  {
+    "id": "case_studies",
+    "name": "case_studies",
+    "label": "Case Studies",
+    "required": false,
+    "locked": false,
+    "type": "group",
+    "tab": "CONTENT",
+    "children": [
+      {
+        "id": "case_studies.enable",
+        "name": "enable",
+        "label": "Show Case Studies",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "display": "toggle",
+        "default": true
+      },
+      {
+        "id": "case_studies.heading",
+        "name": "heading",
+        "label": "Heading",
+        "required": false,
+        "locked": false,
+        "type": "text",
+        "default": "Case Studies"
+      }
+    ]
+  },
+  {
+    "id": "case_study_links",
+    "name": "case_study_links",
+    "label": "Case Study Links",
+    "required": false,
+    "locked": false,
+    "occurrence": {
+      "min": 1,
+      "max": 8,
+      "default": 3
+    },
+    "type": "group",
+    "tab": "CONTENT",
+    "children": [
+      {
+        "id": "case_study_links.title",
+        "name": "title",
+        "label": "Title",
+        "required": false,
+        "locked": false,
+        "type": "text",
+        "default": "Case study title"
+      },
+      {
+        "id": "case_study_links.link",
+        "name": "link",
+        "label": "Link",
+        "required": false,
+        "locked": false,
+        "type": "link",
+        "default": {
+          "url": {
+            "href": ""
+          }
+        }
+      }
+    ],
+    "default": [
+      {
+        "title": "How Acme grew pipeline 3x",
+        "link": {
+          "url": {
+            "href": "#"
+          }
+        }
+      },
+      {
+        "title": "SaaS launch in 14 days",
+        "link": {
+          "url": {
+            "href": "#"
+          }
+        }
+      },
+      {
+        "title": "Enterprise migration story",
+        "link": {
+          "url": {
+            "href": "#"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "promo_styles",
+    "name": "promo_styles",
+    "label": "Promo Card",
+    "required": false,
+    "locked": false,
+    "type": "group",
+    "tab": "STYLE",
+    "children": [
+      {
+        "id": "promo_styles.background_color",
+        "name": "background_color",
+        "label": "Background Color",
+        "required": false,
+        "locked": false,
+        "type": "color",
+        "default": {
+          "color": "#0f172a",
+          "opacity": 100
+        },
+        "inherited_value": {
+          "property_value_paths": {
+            "color": "theme.global_colors.surfaces.text.color"
+          }
+        }
+      },
+      {
+        "id": "promo_styles.text_color",
+        "name": "text_color",
+        "label": "Text Color",
+        "required": false,
+        "locked": false,
+        "type": "color",
+        "default": {
+          "color": "#FFFFFF",
+          "opacity": 100
+        },
+        "inherited_value": {
+          "property_value_paths": {
+            "color": "theme.global_colors.surfaces.card.color"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "case_studies_styles",
+    "name": "case_studies_styles",
+    "label": "Case Studies Card",
+    "required": false,
+    "locked": false,
+    "type": "group",
+    "tab": "STYLE",
+    "children": [
+      {
+        "id": "case_studies_styles.border_color",
+        "name": "border_color",
+        "label": "Border Color",
+        "required": false,
+        "locked": false,
+        "type": "color",
+        "default": {
+          "color": "#E7E5E4",
+          "opacity": 100
+        },
+        "inherited_value": {
+          "property_value_paths": {
+            "color": "theme.global_colors.surfaces.border.color"
+          }
+        }
+      },
+      {
+        "id": "case_studies_styles.header_background",
+        "name": "header_background",
+        "label": "Title Background Color",
+        "required": false,
+        "locked": false,
+        "type": "color",
+        "default": {
+          "color": "#FFF8F0",
+          "opacity": 100
+        },
+        "inherited_value": {
+          "property_value_paths": {
+            "color": "theme.global_colors.surfaces.surface.color"
+          }
+        }
+      }
+    ]
+  }
+]

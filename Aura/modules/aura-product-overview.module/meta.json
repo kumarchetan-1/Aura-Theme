@@ -1,0 +1,14 @@
+{
+  "global": false,
+  "content_types": [
+    "LANDING_PAGE",
+    "SITE_PAGE"
+  ],
+  "host_template_types": [
+    "PAGE"
+  ],
+  "module_id": 214523308123,
+  "label": "Product — Overview",
+  "icon": "../../images/module-icons/package.svg",
+  "is_available_for_new_content": true
+}

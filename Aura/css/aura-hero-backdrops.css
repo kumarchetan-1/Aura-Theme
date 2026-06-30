@@ -1,0 +1,336 @@
+/* Shared futuristic hero backdrops — aura-hero, blog listing, case study, docs */
+
+.aura-hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.aura-hero-backdrop__photo {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 35%;
+  transform: scale(1.04);
+  animation: aura-hero-photo-kenburns 24s ease-in-out infinite alternate;
+}
+
+.aura-hero-backdrop__paint-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.aura-hero-backdrop__scrim--paint {
+  background:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, #ffffff 94%, transparent) 0%,
+      color-mix(in srgb, #ffffff 78%, transparent) 34%,
+      color-mix(in srgb, #ffffff 42%, transparent) 58%,
+      transparent 100%
+    );
+}
+
+@keyframes aura-hero-photo-kenburns {
+  from { transform: scale(1.04) translate3d(0, 0, 0); }
+  to { transform: scale(1.1) translate3d(-1%, -1%, 0); }
+}
+
+.aura-hero-backdrop__scrim {
+  position: absolute;
+  inset: 0;
+}
+
+.aura-hero-backdrop__scrim--light {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--aura-color-bg) 88%, transparent) 0%, color-mix(in srgb, var(--aura-color-bg) 72%, transparent) 100%);
+}
+
+.aura-hero-backdrop__scrim--dark {
+  background:
+    linear-gradient(105deg, color-mix(in srgb, var(--aura-color-bg) 92%, transparent) 0%, color-mix(in srgb, var(--aura-color-bg) 80%, transparent) 45%, color-mix(in srgb, var(--aura-color-bg) 68%, transparent) 100%),
+    linear-gradient(180deg, color-mix(in srgb, var(--aura-color-bg) 25%, transparent) 0%, transparent 55%);
+}
+
+.aura-hero-backdrop__scrim--gradient {
+  background:
+    linear-gradient(105deg, color-mix(in srgb, var(--aura-color-bg) 94%, transparent) 0%, color-mix(in srgb, var(--aura-color-bg) 78%, transparent) 42%, color-mix(in srgb, var(--aura-color-bg) 62%, transparent) 100%),
+    linear-gradient(180deg, color-mix(in srgb, var(--aura-color-bg) 20%, transparent) 0%, transparent 55%);
+}
+
+.aura-hero-backdrop__wash {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.aura-hero-backdrop__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  opacity: 0;
+  animation: aura-hero-orb-float 20s ease-in-out infinite;
+}
+
+.aura-hero-backdrop__orb--primary {
+  width: min(52vw, 520px);
+  height: min(52vw, 520px);
+  top: -18%;
+  left: -8%;
+  background: color-mix(in srgb, var(--aura-color-primary) 42%, transparent);
+  animation-delay: 0s;
+}
+
+.aura-hero-backdrop__orb--secondary {
+  width: min(44vw, 440px);
+  height: min(44vw, 440px);
+  bottom: -22%;
+  right: -6%;
+  background: color-mix(in srgb, var(--aura-color-secondary) 38%, transparent);
+  animation-delay: -7s;
+}
+
+.aura-hero-backdrop__orb--accent {
+  width: min(36vw, 360px);
+  height: min(36vw, 360px);
+  top: 28%;
+  right: 18%;
+  background: color-mix(in srgb, var(--aura-color-accent) 28%, transparent);
+  animation-delay: -13s;
+}
+
+@keyframes aura-hero-orb-float {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(2%, 4%, 0) scale(1.06); }
+  66% { transform: translate3d(-3%, 2%, 0) scale(0.96); }
+}
+
+.aura-hero-backdrop__beam {
+  position: absolute;
+  inset: -40% -20%;
+  opacity: 0;
+  background: conic-gradient(
+    from 210deg at 50% 50%,
+    transparent 0deg,
+    color-mix(in srgb, var(--aura-color-primary) 12%, transparent) 55deg,
+    color-mix(in srgb, var(--aura-color-secondary) 10%, transparent) 120deg,
+    transparent 200deg
+  );
+  animation: aura-hero-beam-spin 32s linear infinite;
+}
+
+@keyframes aura-hero-beam-spin {
+  to { transform: rotate(360deg); }
+}
+
+.aura-hero-backdrop__grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--aura-color-primary) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--aura-color-primary) 7%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 15%, transparent 72%);
+}
+
+/* ——— Treatment: mesh-light ——— */
+.aura-hero--treatment-mesh-light .aura-hero-backdrop__wash,
+.aura-blog-listing--treatment-mesh-light .aura-hero-backdrop__wash,
+.aura-cs-intro--treatment-mesh-light .aura-hero-backdrop__wash,
+.aura-docs-hub--treatment-mesh-light .aura-hero-backdrop__wash {
+  opacity: 1;
+  background:
+    radial-gradient(ellipse 70% 55% at 18% 12%, color-mix(in srgb, var(--aura-color-primary) 11%, transparent) 0%, transparent 68%),
+    radial-gradient(ellipse 60% 50% at 88% 78%, color-mix(in srgb, var(--aura-color-secondary) 10%, transparent) 0%, transparent 70%);
+}
+
+.aura-hero--treatment-mesh-light .aura-hero-backdrop__orb--primary,
+.aura-blog-listing--treatment-mesh-light .aura-hero-backdrop__orb--primary,
+.aura-cs-intro--treatment-mesh-light .aura-hero-backdrop__orb--primary,
+.aura-docs-hub--treatment-mesh-light .aura-hero-backdrop__orb--primary { opacity: 0.55; }
+
+.aura-hero--treatment-mesh-light .aura-hero-backdrop__orb--secondary,
+.aura-blog-listing--treatment-mesh-light .aura-hero-backdrop__orb--secondary,
+.aura-cs-intro--treatment-mesh-light .aura-hero-backdrop__orb--secondary,
+.aura-docs-hub--treatment-mesh-light .aura-hero-backdrop__orb--secondary { opacity: 0.45; }
+
+.aura-hero--treatment-mesh-light .aura-hero-backdrop__grid,
+.aura-blog-listing--treatment-mesh-light .aura-hero-backdrop__grid,
+.aura-docs-hub--treatment-mesh-light .aura-hero-backdrop__grid { opacity: 0.35; }
+
+/* ——— Treatment: mesh-gradient ——— */
+.aura-hero--treatment-mesh-gradient .aura-hero-backdrop__wash,
+.aura-blog-listing--treatment-mesh-gradient .aura-hero-backdrop__wash,
+.aura-cs-intro--treatment-mesh-gradient .aura-hero-backdrop__wash {
+  opacity: 1;
+  background:
+    linear-gradient(128deg, color-mix(in srgb, var(--aura-color-secondary) 14%, transparent) 0%, transparent 38%),
+    linear-gradient(308deg, color-mix(in srgb, var(--aura-color-primary) 16%, transparent) 0%, transparent 42%),
+    radial-gradient(ellipse 80% 60% at 50% -10%, color-mix(in srgb, var(--aura-color-accent) 8%, transparent) 0%, transparent 65%);
+}
+
+.aura-hero--treatment-mesh-gradient .aura-hero-backdrop__orb--primary,
+.aura-hero--treatment-mesh-gradient .aura-hero-backdrop__orb--secondary,
+.aura-hero--treatment-mesh-gradient .aura-hero-backdrop__orb--accent,
+.aura-blog-listing--treatment-mesh-gradient .aura-hero-backdrop__orb--primary,
+.aura-blog-listing--treatment-mesh-gradient .aura-hero-backdrop__orb--secondary,
+.aura-blog-listing--treatment-mesh-gradient .aura-hero-backdrop__orb--accent { opacity: 0.5; }
+
+.aura-hero--treatment-mesh-gradient .aura-hero-backdrop__grid,
+.aura-blog-listing--treatment-mesh-gradient .aura-hero-backdrop__grid { opacity: 0.28; }
+
+/* ——— Treatment: gradient-primary ——— */
+.aura-hero--treatment-gradient-primary .aura-hero-backdrop__wash {
+  opacity: 1;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--aura-color-primary) 18%, var(--aura-color-bg)) 0%, var(--aura-color-bg) 48%, color-mix(in srgb, var(--aura-color-accent) 12%, var(--aura-color-bg)) 100%);
+}
+
+.aura-hero--treatment-gradient-primary .aura-hero-backdrop__orb--primary { opacity: 0.62; top: -25%; left: 5%; }
+.aura-hero--treatment-gradient-primary .aura-hero-backdrop__orb--accent { opacity: 0.38; }
+
+/* ——— Treatment: gradient-secondary ——— */
+.aura-hero--treatment-gradient-secondary .aura-hero-backdrop__wash {
+  opacity: 1;
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--aura-color-secondary) 20%, var(--aura-color-bg)) 0%, var(--aura-color-bg) 50%, color-mix(in srgb, var(--aura-color-success) 10%, var(--aura-color-bg)) 100%);
+}
+
+.aura-hero--treatment-gradient-secondary .aura-hero-backdrop__orb--secondary { opacity: 0.58; }
+.aura-hero--treatment-gradient-secondary .aura-hero-backdrop__orb--primary { opacity: 0.32; }
+
+/* ——— Treatment: gradient-aurora ——— */
+.aura-hero--treatment-gradient-aurora .aura-hero-backdrop__wash,
+.aura-blog-listing--treatment-gradient-aurora .aura-hero-backdrop__wash,
+.aura-docs-hub--treatment-gradient-aurora .aura-hero-backdrop__wash,
+.aura-cs-intro--treatment-gradient-aurora .aura-hero-backdrop__wash {
+  opacity: 1;
+  background:
+    radial-gradient(ellipse 90% 70% at 20% 0%, color-mix(in srgb, var(--aura-color-secondary) 22%, transparent) 0%, transparent 55%),
+    radial-gradient(ellipse 80% 60% at 85% 20%, color-mix(in srgb, var(--aura-color-primary) 20%, transparent) 0%, transparent 50%),
+    radial-gradient(ellipse 70% 55% at 50% 100%, color-mix(in srgb, var(--aura-color-accent) 14%, transparent) 0%, transparent 60%);
+}
+
+.aura-hero--treatment-gradient-aurora .aura-hero-backdrop__orb--primary,
+.aura-hero--treatment-gradient-aurora .aura-hero-backdrop__orb--secondary,
+.aura-hero--treatment-gradient-aurora .aura-hero-backdrop__orb--accent,
+.aura-blog-listing--treatment-gradient-aurora .aura-hero-backdrop__orb--primary,
+.aura-blog-listing--treatment-gradient-aurora .aura-hero-backdrop__orb--secondary,
+.aura-blog-listing--treatment-gradient-aurora .aura-hero-backdrop__orb--accent,
+.aura-docs-hub--treatment-gradient-aurora .aura-hero-backdrop__orb--primary,
+.aura-docs-hub--treatment-gradient-aurora .aura-hero-backdrop__orb--secondary,
+.aura-docs-hub--treatment-gradient-aurora .aura-hero-backdrop__orb--accent { opacity: 0.52; }
+
+.aura-hero--treatment-gradient-aurora .aura-hero-backdrop__beam,
+.aura-blog-listing--treatment-gradient-aurora .aura-hero-backdrop__beam,
+.aura-docs-hub--treatment-gradient-aurora .aura-hero-backdrop__beam { opacity: 0.65; }
+
+.aura-hero--treatment-gradient-aurora .aura-hero-backdrop__grid,
+.aura-blog-listing--treatment-gradient-aurora .aura-hero-backdrop__grid,
+.aura-docs-hub--treatment-gradient-aurora .aura-hero-backdrop__grid { opacity: 0.22; }
+
+/* ——— Treatment: gradient-neon ——— */
+.aura-hero--treatment-gradient-neon {
+  background: var(--aura-color-bg);
+}
+
+.aura-hero--treatment-gradient-neon .aura-hero-backdrop__wash {
+  opacity: 1;
+  background: var(--aura-gradient-neon);
+  mix-blend-mode: soft-light;
+  opacity: 0.22;
+}
+
+.aura-hero--treatment-gradient-neon .aura-hero-backdrop__orb--primary { opacity: 0.48; filter: blur(88px); }
+.aura-hero--treatment-gradient-neon .aura-hero-backdrop__orb--secondary { opacity: 0.42; filter: blur(88px); }
+.aura-hero--treatment-gradient-neon .aura-hero-backdrop__orb--accent { opacity: 0.36; filter: blur(72px); }
+.aura-hero--treatment-gradient-neon .aura-hero-backdrop__beam { opacity: 0.85; }
+.aura-hero--treatment-gradient-neon .aura-hero-backdrop__grid { opacity: 0.4; }
+
+/* ——— Treatment: gradient-dark (soft light wash — legacy slug) ——— */
+.aura-hero--treatment-gradient-dark,
+.aura-cs-intro--treatment-gradient-dark {
+  background: var(--aura-color-bg) !important;
+}
+
+.aura-hero--treatment-gradient-dark .aura-hero-backdrop__wash,
+.aura-cs-intro--treatment-gradient-dark .aura-hero-backdrop__wash {
+  opacity: 1;
+  background:
+    radial-gradient(ellipse 80% 65% at 12% 8%, color-mix(in srgb, var(--aura-color-primary) 10%, var(--aura-color-bg)) 0%, transparent 62%),
+    radial-gradient(ellipse 70% 55% at 92% 88%, color-mix(in srgb, var(--aura-color-secondary) 9%, var(--aura-color-bg)) 0%, transparent 58%),
+    linear-gradient(180deg, var(--aura-color-bg) 0%, color-mix(in srgb, var(--aura-color-surface) 65%, var(--aura-color-bg)) 100%);
+}
+
+.aura-hero--treatment-gradient-dark .aura-hero-backdrop__orb--primary { opacity: 0.32; }
+.aura-hero--treatment-gradient-dark .aura-hero-backdrop__orb--secondary { opacity: 0.26; }
+.aura-hero--treatment-gradient-dark .aura-hero-backdrop__orb--accent { opacity: 0.18; }
+.aura-hero--treatment-gradient-dark .aura-hero-backdrop__beam { opacity: 0.2; }
+.aura-hero--treatment-gradient-dark .aura-hero-backdrop__grid {
+  opacity: 0.22;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--aura-color-primary) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--aura-color-primary) 5%, transparent) 1px, transparent 1px);
+}
+
+/* ——— Treatment: paint-splashes ——— */
+.aura-hero--treatment-paint-splashes {
+  background: #ffffff !important;
+}
+
+.aura-hero--treatment-paint-splashes .aura-hero-backdrop__orb,
+.aura-hero--treatment-paint-splashes .aura-hero-backdrop__beam,
+.aura-hero--treatment-paint-splashes .aura-hero-backdrop__grid,
+.aura-hero--treatment-paint-splashes .aura-hero-backdrop__wash {
+  opacity: 0 !important;
+}
+
+/* ——— Treatment: image ——— */
+.aura-hero--treatment-image .aura-hero-backdrop__orb--primary,
+.aura-cs-intro--treatment-image .aura-hero-backdrop__orb--primary { opacity: 0.28; }
+
+.aura-hero--treatment-image .aura-hero-backdrop__orb--secondary,
+.aura-cs-intro--treatment-image .aura-hero-backdrop__orb--secondary { opacity: 0.22; }
+
+/* ——— Dark hero text ——— */
+.aura-hero--on-dark .aura-hero__heading,
+.aura-hero--on-dark .aura-hero__subheading,
+.aura-cs-intro--on-dark .aura-cs-intro__heading,
+.aura-cs-intro--on-dark .aura-cs-intro__subheading {
+  color: var(--aura-color-card);
+}
+
+.aura-hero--on-dark .aura-hero__subheading,
+.aura-cs-intro--on-dark .aura-cs-intro__subheading {
+  color: color-mix(in srgb, var(--aura-color-card) 78%, transparent);
+}
+
+.aura-hero--on-dark .aura-hero__trust {
+  color: color-mix(in srgb, var(--aura-color-card) 85%, transparent);
+}
+
+.aura-hero--on-dark .aura-btn--outline {
+  border-color: color-mix(in srgb, var(--aura-color-card) 45%, transparent);
+  color: var(--aura-color-card);
+}
+
+.aura-hero--on-dark .aura-btn--outline:hover {
+  background: color-mix(in srgb, var(--aura-color-card) 12%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aura-hero-backdrop__photo,
+  .aura-hero-backdrop__orb,
+  .aura-hero-backdrop__beam {
+    animation: none;
+  }
+}

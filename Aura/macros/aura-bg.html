@@ -1,0 +1,40 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: false
+  label: Aura background helpers
+-->
+{%- macro aura_section_background(styles, default_hex='#FFFBF5', default_opacity=100) -%}
+{%- set color = styles.background_color.color if styles and styles.background_color and styles.background_color.color else default_hex -%}
+{%- set opacity = styles.background_color.opacity if styles and styles.background_color and styles.background_color.opacity is not none else default_opacity -%}
+rgba({{ color|convert_rgb }}, {{ opacity / 100 }})
+{%- endmacro -%}
+
+{%- macro aura_gradient_var(preset) -%}
+{%- if preset == 'secondary' -%}var(--aura-gradient-secondary)
+{%- elif preset == 'accent' -%}var(--aura-gradient-accent)
+{%- elif preset == 'golden' -%}var(--aura-gradient-golden)
+{%- elif preset == 'neon' -%}var(--aura-gradient-neon)
+{%- elif preset == 'rainbow' -%}var(--aura-gradient-rainbow)
+{%- else -%}var(--aura-gradient-primary)
+{%- endif -%}
+{%- endmacro -%}
+
+{%- macro aura_badge_gradient_class(preset) -%}
+{%- if preset == 'secondary' -%}aura-badge--gradient-secondary
+{%- elif preset == 'accent' -%}aura-badge--gradient-accent
+{%- elif preset == 'golden' -%}aura-badge--gradient-golden
+{%- elif preset == 'neon' -%}aura-badge--gradient-neon
+{%- elif preset == 'rainbow' -%}aura-badge--gradient-rainbow
+{%- else -%}aura-badge--gradient
+{%- endif -%}
+{%- endmacro -%}
+
+{%- macro aura_gradient_text_class(preset) -%}
+{%- if preset == 'secondary' -%}aura-gradient-text-secondary
+{%- elif preset == 'accent' -%}aura-gradient-text-accent
+{%- elif preset == 'golden' -%}aura-gradient-text-golden
+{%- elif preset == 'neon' -%}aura-gradient-text-neon
+{%- elif preset == 'rainbow' -%}aura-gradient-text-rainbow
+{%- else -%}aura-gradient-text
+{%- endif -%}
+{%- endmacro -%}

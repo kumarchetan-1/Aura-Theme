@@ -1,0 +1,217 @@
+[
+  {
+    "id": "badge",
+    "name": "badge",
+    "label": "Badge",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Success Stories"
+  },
+  {
+    "id": "badge_style",
+    "name": "badge_style",
+    "label": "Badge Style",
+    "required": false,
+    "locked": false,
+    "display": "select",
+    "choices": [
+      [
+        "aura-badge--outline",
+        "Outline"
+      ],
+      [
+        "aura-badge--gradient",
+        "Gradient Primary"
+      ],
+      [
+        "aura-badge--gradient-secondary",
+        "Gradient Secondary"
+      ],
+      [
+        "aura-badge--gradient-accent",
+        "Gradient Accent"
+      ],
+      [
+        "aura-badge--gradient-golden",
+        "Gradient Golden"
+      ],
+      [
+        "aura-badge--gradient-neon",
+        "Gradient Neon"
+      ],
+      [
+        "aura-badge--gradient-rainbow",
+        "Gradient Rainbow"
+      ]
+    ],
+    "multiple": false,
+    "reordering_enabled": true,
+    "preset": null,
+    "type": "choice",
+    "display_width": null,
+    "default": "aura-badge--outline"
+  },
+  {
+    "id": "heading",
+    "name": "heading",
+    "label": "Heading",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Real Results from Real Businesses"
+  },
+  {
+    "id": "subheading",
+    "name": "subheading",
+    "label": "Subheading",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "See how companies across different industries achieved their goals"
+  },
+  {
+    "id": "stories",
+    "name": "stories",
+    "label": "Stories",
+    "required": false,
+    "locked": false,
+    "occurrence": {
+      "min": 1,
+      "max": 6,
+      "sorting_label_field": null,
+      "default": 3
+    },
+    "children": [
+      {
+        "id": "stories.industry",
+        "name": "industry",
+        "label": "Industry Badge",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Marketing Agency"
+      },
+      {
+        "id": "stories.challenge",
+        "name": "challenge",
+        "label": "Challenge",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Needed to deliver 20+ client websites per month"
+      },
+      {
+        "id": "stories.solution",
+        "name": "solution",
+        "label": "Solution",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Used our theme to standardize their workflow"
+      },
+      {
+        "id": "stories.result",
+        "name": "result",
+        "label": "Result",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Reduced build time from 4 weeks to 3 days"
+      }
+    ],
+    "tab": "CONTENT",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null,
+    "default": [
+      {
+        "industry": "Marketing Agency",
+        "challenge": "Needed to deliver 20+ client websites per month",
+        "solution": "Used our theme to standardize their workflow",
+        "result": "Reduced build time from 4 weeks to 3 days"
+      },
+      {
+        "industry": "SaaS Startup",
+        "challenge": "Limited budget and tight launch deadline",
+        "solution": "Leveraged pre-built templates and modules",
+        "result": "Launched in 1 week and saved $15,000"
+      },
+      {
+        "industry": "E-commerce Brand",
+        "challenge": "Low conversion rates on product pages",
+        "solution": "Implemented optimized product showcase layouts",
+        "result": "Increased conversions by 185%"
+      }
+    ]
+  },
+  {
+    "id": "styles",
+    "name": "styles",
+    "label": "Styles",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "id": "styles.background_color",
+        "name": "background_color",
+        "label": "Background",
+        "required": false,
+        "locked": false,
+        "type": "color",
+        "display_width": null,
+        "default": {
+          "color": "#FFFFFF",
+          "opacity": 100
+        },
+        "inherited_value": {
+          "property_value_paths": {
+            "color": "theme.global_colors.surfaces.section_dark.color"
+          }
+        }
+      },
+      {
+        "id": "styles.industry_badge_gradient",
+        "name": "industry_badge_gradient",
+        "label": "Industry Badge Gradient",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "choices": [
+          ["primary", "Primary"],
+          ["secondary", "Secondary"],
+          ["accent", "Accent"],
+          ["golden", "Golden"],
+          ["neon", "Neon"],
+          ["rainbow", "Rainbow"]
+        ],
+        "multiple": false,
+        "reordering_enabled": true,
+        "preset": null,
+        "type": "choice",
+        "display_width": null,
+        "default": "primary"
+      }
+    ],
+    "tab": "STYLE",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null
+  }
+]

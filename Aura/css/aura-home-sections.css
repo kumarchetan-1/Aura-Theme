@@ -1,0 +1,70 @@
+/* Home page — DnD layout resets (module spacing comes from module Style tab + theme layout) */
+
+#hs_cos_wrapper_home-main .dnd-section,
+#hs_cos_wrapper_home-main-v2 .dnd-section,
+#hs_cos_wrapper_home-main .dnd-section[class*="padding"],
+#hs_cos_wrapper_home-main-v2 .dnd-section[class*="padding"],
+#hs_cos_wrapper_home-main > .row-fluid-wrapper,
+#hs_cos_wrapper_home-main-v2 > .row-fluid-wrapper,
+#hs_cos_wrapper_home-main .row-fluid-wrapper,
+#hs_cos_wrapper_home-main-v2 .row-fluid-wrapper {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#hs_cos_wrapper_home-main .dnd-section > .row-fluid-wrapper,
+#hs_cos_wrapper_home-main-v2 .dnd-section > .row-fluid-wrapper,
+#hs_cos_wrapper_home-main .dnd-section > .row-fluid,
+#hs_cos_wrapper_home-main-v2 .dnd-section > .row-fluid,
+#hs_cos_wrapper_home-main .dnd-section .row-fluid-wrapper,
+#hs_cos_wrapper_home-main-v2 .dnd-section .row-fluid-wrapper,
+#hs_cos_wrapper_home-main .dnd-section .row-fluid,
+#hs_cos_wrapper_home-main-v2 .dnd-section .row-fluid,
+#hs_cos_wrapper_home-main .dnd-section .span12,
+#hs_cos_wrapper_home-main-v2 .dnd-section .span12,
+#hs_cos_wrapper_home-main .dnd-row > .row-fluid,
+#hs_cos_wrapper_home-main-v2 .dnd-row > .row-fluid {
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: none !important;
+}
+
+#hs_cos_wrapper_home-main .aura-hero__inner,
+#hs_cos_wrapper_home-main-v2 .aura-hero__inner {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+#hs_cos_wrapper_home-main .aura-hero,
+#hs_cos_wrapper_home-main-v2 .aura-hero,
+#hs_cos_wrapper_home-main .aura-stats,
+#hs_cos_wrapper_home-main-v2 .aura-stats,
+#hs_cos_wrapper_home-main .aura-features,
+#hs_cos_wrapper_home-main-v2 .aura-features,
+#hs_cos_wrapper_home-main .aura-split,
+#hs_cos_wrapper_home-main-v2 .aura-split,
+#hs_cos_wrapper_home-main .aura-testimonials,
+#hs_cos_wrapper_home-main-v2 .aura-testimonials,
+#hs_cos_wrapper_home-main .aura-pricing,
+#hs_cos_wrapper_home-main-v2 .aura-pricing,
+#hs_cos_wrapper_home-main .aura-faq,
+#hs_cos_wrapper_home-main-v2 .aura-faq,
+#hs_cos_wrapper_home-main .aura-cta,
+#hs_cos_wrapper_home-main-v2 .aura-cta {
+  margin: 0 !important;
+}
+
+/* Home hero — soften mesh backdrop orbs (does not override module background) */
+#hs_cos_wrapper_home-main-v2 .aura-hero--treatment-mesh-gradient .aura-hero-backdrop__orb--primary,
+#hs_cos_wrapper_home-main-v2 .aura-hero--treatment-mesh-gradient .aura-hero-backdrop__orb--secondary,
+#hs_cos_wrapper_home-main-v2 .aura-hero--treatment-mesh-gradient .aura-hero-backdrop__orb--accent,
+#hs_cos_wrapper_home-main .aura-hero--treatment-mesh-gradient .aura-hero-backdrop__orb--primary,
+#hs_cos_wrapper_home-main .aura-hero--treatment-mesh-gradient .aura-hero-backdrop__orb--secondary,
+#hs_cos_wrapper_home-main .aura-hero--treatment-mesh-gradient .aura-hero-backdrop__orb--accent {
+  opacity: 0.55;
+}
+
+#hs_cos_wrapper_home-main-v2 .aura-hero--treatment-mesh-gradient .aura-hero-backdrop__grid,
+#hs_cos_wrapper_home-main .aura-hero--treatment-mesh-gradient .aura-hero-backdrop__grid {
+  opacity: 0.2;
+}
