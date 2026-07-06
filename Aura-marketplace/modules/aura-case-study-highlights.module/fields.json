@@ -1,0 +1,105 @@
+[ {
+  "id" : "heading",
+  "name" : "heading",
+  "label" : "Section Heading",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Detailed Results"
+}, {
+  "id" : "highlights",
+  "name" : "highlights",
+  "label" : "Result Highlights",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 6,
+    "sorting_label_field" : null,
+    "default" : 3
+  },
+  "children" : [ {
+    "id" : "highlights.highlight_title",
+    "name" : "highlight_title",
+    "label" : "Title",
+    "required" : true,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Increased Conversions"
+  }, {
+    "id" : "highlights.highlight_description",
+    "name" : "highlight_description",
+    "label" : "Description",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "The new design and improved user experience led to a 40% increase in form submissions and demo requests within the first 3 months."
+  }, {
+    "id" : "highlights.accent",
+    "name" : "accent",
+    "label" : "Icon Accent",
+    "required" : false,
+    "locked" : false,
+    "display" : "select",
+    "choices" : [ [ "aura-gradient-primary", "Primary Gradient" ], [ "aura-gradient-secondary", "Secondary Gradient" ], [ "aura-gradient-accent", "Accent Gradient" ], [ "aura-gradient-golden", "Highlight Gradient" ] ],
+    "multiple" : false,
+    "reordering_enabled" : true,
+    "preset" : null,
+    "type" : "choice",
+    "display_width" : null,
+    "default" : "aura-gradient-primary"
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "highlight_title" : "Increased Conversions",
+    "highlight_description" : "The new design and improved user experience led to a 40% increase in form submissions and demo requests within the first 3 months.",
+    "accent" : "aura-gradient-primary"
+  }, {
+    "highlight_title" : "Better SEO Performance",
+    "highlight_description" : "Improved page speed and mobile optimization resulted in higher search rankings and a 65% increase in organic traffic.",
+    "accent" : "aura-gradient-secondary"
+  }, {
+    "highlight_title" : "Enhanced User Experience",
+    "highlight_description" : "User satisfaction scores increased to 92%, with visitors spending 50% more time on the site and viewing more pages per session.",
+    "accent" : "aura-gradient-accent"
+  } ]
+}, {
+  "id" : "styles",
+  "name" : "styles",
+  "label" : "Styles",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "styles.background_color",
+    "name" : "background_color",
+    "label" : "Background",
+    "required" : false,
+    "locked" : false,
+    "inherited_value" : {
+      "property_value_paths" : {
+        "color" : "theme.global_colors.surfaces.background.color"
+      }
+    },
+    "type" : "color",
+    "display_width" : null,
+    "default" : {
+      "color" : "#FFFBF5",
+      "opacity" : 100
+    }
+  } ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null
+} ]

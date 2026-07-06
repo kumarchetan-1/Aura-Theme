@@ -1,0 +1,537 @@
+<!--
+  templateType: none
+  label: Aura documentation article macros
+  isAvailableForNewContent: false
+-->
+{%- macro aura_doc_img_src(path) -%}
+{{ get_asset_url(path|replace('../../../images/', '../images/')|replace('../../images/', '../images/')) }}
+{%- endmacro -%}
+
+{%- macro aura_doc_figure(path, alt, caption) -%}
+<figure class="aura-docs-hub__figure">
+  <div class="aura-docs-hub__figure-frame">
+    <img src="{{ aura_doc_img_src(path) }}" alt="{{ alt|escape_attr }}" loading="lazy" decoding="async" class="aura-docs-hub__figure-img" />
+  </div>
+  {%- if caption -%}<figcaption class="aura-docs-hub__figure-cap">{{ caption }}</figcaption>{%- endif -%}
+</figure>
+{%- endmacro -%}
+
+{%- macro aura_doc_gallery(items) -%}
+<div class="aura-docs-hub__gallery">
+  {%- for item in items -%}
+  <figure class="aura-docs-hub__gallery-item">
+    <div class="aura-docs-hub__figure-frame aura-docs-hub__figure-frame--sm">
+      <img src="{{ aura_doc_img_src(item.path) }}" alt="{{ item.alt|escape_attr }}" loading="lazy" decoding="async" class="aura-docs-hub__figure-img" />
+    </div>
+    {%- if item.caption -%}<figcaption class="aura-docs-hub__figure-cap">{{ item.caption }}</figcaption>{%- endif -%}
+  </figure>
+  {%- endfor -%}
+</div>
+{%- endmacro -%}
+
+{%- macro aura_doc_code(snippet, label) -%}
+<div class="aura-docs-hub__code" data-aura-doc-code>
+  {%- if label -%}<div class="aura-docs-hub__code-label">{{ label }}</div>{%- endif -%}
+  <pre><code>{{ snippet }}</code></pre>
+  <button type="button" class="aura-docs-hub__code-copy" data-aura-doc-copy>Copy</button>
+</div>
+{%- endmacro -%}
+
+{%- macro aura_icon(icon_type, class_name='') -%}
+  {%- if not icon_type or icon_type == 'none' -%}
+  {%- else -%}
+  <svg{% if class_name %} class="{{ class_name }}"{% endif %} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    {%- if icon_type == 'building' -%}
+    <rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/>
+    {%- elif icon_type == 'shopping' -%}
+    <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+    {%- elif icon_type == 'briefcase' -%}
+    <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>
+    {%- elif icon_type == 'rocket' -%}
+    <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
+    {%- elif icon_type == 'graduation' -%}
+    <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+    {%- elif icon_type == 'stethoscope' -%}
+    <path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/>
+    {%- elif icon_type == 'palette' -%}
+    <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125 0-.926.746-1.688 1.688-1.688H16c3.038 0 5.5-2.462 5.5-5.5 0-4.135-3.365-7.5-7.5-7.5z"/>
+    {%- elif icon_type == 'code' -%}
+    <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+    {%- elif icon_type == 'smartphone' -%}
+    <rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>
+    {%- elif icon_type == 'mobile' -%}
+    <rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>
+    {%- elif icon_type == 'layers' -%}
+    <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 12-8.58 3.91a2 2 0 0 1-1.66 0L3 12"/><path d="m22 17-8.58 3.91a2 2 0 0 1-1.66 0L3 17"/>
+    {%- elif icon_type == 'zap' -%}
+    <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>
+    {%- elif icon_type == 'shield' -%}
+    <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+    {%- elif icon_type == 'heart' -%}
+    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+    {%- elif icon_type == 'target' -%}
+    <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
+    {%- elif icon_type == 'users' -%}
+    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+    {%- elif icon_type == 'map' -%}
+    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+    {%- elif icon_type == 'clock' -%}
+    <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+    {%- elif icon_type == 'dollar' -%}
+    <line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+    {%- elif icon_type == 'book' -%}
+    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+    {%- elif icon_type == 'coffee' -%}
+    <path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/>
+    {%- elif icon_type == 'trophy' -%}
+    <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+    {%- elif icon_type == 'award' -%}
+    <circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+    {%- elif icon_type == 'settings' -%}
+    <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>
+    {%- elif icon_type == 'search' -%}
+    <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+    {%- elif icon_type == 'chart' -%}
+    <line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/>
+    {%- elif icon_type == 'lock' -%}
+    <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+    {%- elif icon_type == 'cloud' -%}
+    <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+    {%- elif icon_type == 'star' -%}
+    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+    {%- elif icon_type == 'check' -%}
+    <path d="M20 6 9 17l-5-5"/>
+    {%- elif icon_type == 'mail' -%}
+    <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+    {%- elif icon_type == 'chat' -%}
+    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    {%- elif icon_type == 'phone' -%}
+    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+    {%- elif icon_type == 'layout' -%}
+    <rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/>
+    {%- elif icon_type == 'box' -%}
+    <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>
+    {%- elif icon_type == 'file' -%}
+    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/>
+    {%- elif icon_type == 'type' -%}
+    <polyline points="4 7 4 4 20 4 20 7"/><line x1="9" x2="15" y1="20" y2="20"/><line x1="12" x2="12" y1="4" y2="20"/>
+    {%- elif icon_type == 'globe' -%}
+    <circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>
+    {%- elif icon_type == 'sparkles' -%}
+    <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/>
+    {%- elif icon_type == 'message' -%}
+    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    {%- elif icon_type == 'help' -%}
+    <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>
+    {%- elif icon_type == 'faq' -%}
+    <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>
+    {%- elif icon_type == 'success' -%}
+    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>
+    {%- elif icon_type == 'warning' -%}
+    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/>
+    {%- elif icon_type == 'header' -%}
+    <rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/>
+    {%- elif icon_type == 'footer' -%}
+    <rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 15h18"/>
+    {%- elif icon_type == 'blog' -%}
+    <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/>
+    {%- elif icon_type == 'modules' -%}
+    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" x2="12" y1="22" y2="12"/>
+    {%- elif icon_type == 'sections' -%}
+    <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 12-8.58 3.91a2 2 0 0 1-1.66 0L3 12"/><path d="m22 17-8.58 3.91a2 2 0 0 1-1.66 0L3 17"/>
+    {%- elif icon_type == 'templates' -%}
+    <rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>
+    {%- elif icon_type == 'forms' -%}
+    <rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/>
+    {%- elif icon_type == 'support' -%}
+    <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/>
+    {%- else -%}
+    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+    {%- endif -%}
+  </svg>
+  {%- endif -%}
+{%- endmacro -%}
+
+{%- macro aura_doc_icon(icon_type) -%}
+  {{- aura_icon(icon_type) -}}
+{%- endmacro -%}
+
+{%- macro aura_doc_troubleshooting(doc_id, items) -%}
+<article class="aura-docs-hub__article" id="{{ doc_id }}-troubleshooting">
+  <h2>Troubleshooting</h2>
+  <p>Common issues and quick fixes. Expand each item for details.</p>
+
+  {%- if items and items|length > 0 -%}
+    {%- for item in items -%}
+      <details class="aura-docs-hub__accordion">
+        <summary>
+          {%- if item.icon_type -%}
+            <span class="aura-docs-hub__accordion-icon aura-gradient-primary" aria-hidden="true">{{ aura_doc_icon(item.icon_type) }}</span>
+          {%- endif -%}
+          <span>{{ item.title }}</span>
+        </summary>
+        {%- if item.content -%}
+          <div class="aura-docs-hub__accordion-body">{{ item.content }}</div>
+        {%- endif -%}
+      </details>
+    {%- endfor -%}
+  {%- else -%}
+    <details class="aura-docs-hub__accordion">
+      <summary>
+        <span class="aura-docs-hub__accordion-icon aura-gradient-primary" aria-hidden="true">{{ aura_doc_icon('settings') }}</span>
+        <span>Theme settings changes not visible</span>
+      </summary>
+      <div class="aura-docs-hub__accordion-body">
+        <ul>
+          <li>Hard-refresh the preview (<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>).</li>
+          <li>Republish the page after saving theme settings.</li>
+          <li>Check if a module <strong>Style</strong> tab overrides the global background or colors.</li>
+          <li>Clear HubSpot CDN cache by republishing the theme from Design Manager.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="aura-docs-hub__accordion">
+      <summary>
+        <span class="aura-docs-hub__accordion-icon aura-gradient-secondary" aria-hidden="true">{{ aura_doc_icon('blog') }}</span>
+        <span>Blog tag filters are empty</span>
+      </summary>
+      <div class="aura-docs-hub__accordion-body">
+        <ul>
+          <li>Confirm posts have <strong>tags</strong> assigned in the blog editor.</li>
+          <li>Verify <strong>Blog Listing</strong> is set as the blog listing template.</li>
+          <li>Publish at least one tagged post — draft-only tags may not appear in filters.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="aura-docs-hub__accordion">
+      <summary>
+        <span class="aura-docs-hub__accordion-icon aura-gradient-accent" aria-hidden="true">{{ aura_doc_icon('forms') }}</span>
+        <span>Forms look unstyled</span>
+      </summary>
+      <div class="aura-docs-hub__accordion-body">
+        <ul>
+          <li>Ensure the form is a HubSpot form (not a raw HTML embed).</li>
+          <li>New form editor forms use <code>hsfc-*</code> classes — Aura includes styles for both editors.</li>
+          <li>Check that the page uses an Aura template (system form CSS loads with the theme).</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="aura-docs-hub__accordion">
+      <summary>
+        <span class="aura-docs-hub__accordion-icon aura-gradient-primary" aria-hidden="true">{{ aura_doc_icon('mobile') }}</span>
+        <span>Mobile layout issues</span>
+      </summary>
+      <div class="aura-docs-hub__accordion-body">
+        <p>The Aura mobile breakpoint is <strong>767px</strong>. Preview at 375px and 477px in HubSpot responsive mode. The header collapses to a hamburger menu; multi-column grids stack to single column.</p>
+      </div>
+    </details>
+
+    <details class="aura-docs-hub__accordion">
+      <summary>
+        <span class="aura-docs-hub__accordion-icon aura-gradient-secondary" aria-hidden="true">{{ aura_doc_icon('modules') }}</span>
+        <span>Module changes affected other pages</span>
+      </summary>
+      <div class="aura-docs-hub__accordion-body">
+        <p>Modules are shared assets. Editing module <em>source</em> in Design Manager updates every instance. For page-specific content, edit the module <em>instance</em> in the page editor fields — not the module HTML/CSS files.</p>
+      </div>
+    </details>
+  {%- endif -%}
+</article>
+{%- endmacro -%}
+
+{%- macro aura_documentation_articles(doc_id, troubleshooting_items) -%}
+
+
+<article class="aura-docs-hub__article" id="{{ doc_id }}-installation">
+  <h2>Installation</h2>
+  <p>Get Aura Theme live on your HubSpot portal in a few minutes. These steps assume you have already installed the theme from the Template Marketplace or uploaded it via the CLI.</p>
+
+  <ol class="aura-docs-hub__steps">
+    <li class="aura-docs-hub__step">
+      <span class="aura-docs-hub__step-num">1</span>
+      <div class="aura-docs-hub__step-body"><strong>Open Themes &amp; Modules</strong> — Go to <em>Settings → Tools → Website → Themes &amp; Modules</em> and confirm <strong>Aura Theme</strong> appears in your library.</div>
+    </li>
+    <li class="aura-docs-hub__step">
+      <span class="aura-docs-hub__step-num">2</span>
+      <div class="aura-docs-hub__step-body"><strong>Set as active theme</strong> — Select Aura and click <em>Set as active theme</em> for the domain or specific pages you want to use it on.</div>
+    </li>
+    <li class="aura-docs-hub__step">
+      <span class="aura-docs-hub__step-num">3</span>
+      <div class="aura-docs-hub__step-body"><strong>Assign page templates</strong> — When creating pages, pick Aura templates (Home, About, Pricing, Landing, etc.) from <em>Settings → Advanced → Template</em>.</div>
+    </li>
+    <li class="aura-docs-hub__step">
+      <span class="aura-docs-hub__step-num">4</span>
+      <div class="aura-docs-hub__step-body"><strong>Configure blog templates</strong> — Go to <em>Settings → Website → Blog → Templates</em> and assign <strong>Blog Listing</strong> and <strong>Blog Post</strong>.</div>
+    </li>
+    <li class="aura-docs-hub__step">
+      <span class="aura-docs-hub__step-num">5</span>
+      <div class="aura-docs-hub__step-body"><strong>Open the Style Guide</strong> — Create a page with the Style Guide template to preview colors, buttons, and typography tied to your global settings.</div>
+    </li>
+  </ol>
+
+  {{ aura_doc_figure('../images/docs-hd/theme-detail-01-home.png', 'Aura Theme home page preview', 'The Home template — hero, stats, features, testimonials, pricing preview, FAQ, and CTA sections out of the box.') }}
+
+  <div class="aura-docs-hub__callout aura-docs-hub__callout--tip">
+    <h4>Pro tip</h4>
+    <p>Jump to the <a href="#{{ doc_id }}-theme-settings">Theme settings</a> section below for a step-by-step walkthrough of colors, typography, layout, and marketplace compliance.</p>
+  </div>
+</article>
+
+<article class="aura-docs-hub__article" id="{{ doc_id }}-theme-settings">
+  <h2>Theme settings</h2>
+  <p>Aura centralizes branding in <strong>Design → Theme settings</strong> (or <em>Edit → Theme: Aura Theme</em> from any page). Changes cascade site-wide unless a module overrides them in its <strong>Style</strong> tab.</p>
+
+  <div class="aura-docs-hub__pill-row">
+    <span class="aura-docs-hub__pill">Colors</span>
+    <span class="aura-docs-hub__pill">Typography</span>
+    <span class="aura-docs-hub__pill">Layout</span>
+    <span class="aura-docs-hub__pill">Buttons &amp; cards</span>
+    <span class="aura-docs-hub__pill">Forms</span>
+    <span class="aura-docs-hub__pill">Tables</span>
+    <span class="aura-docs-hub__pill">Header</span>
+  </div>
+
+  {{ aura_doc_figure('../images/docs-hd/feature-05-global-settings.png', 'Aura button tokens on the Style Guide', 'Button variants, sizes, presets, and dark-surface CTA styles — all driven by Theme Settings → Buttons.') }}
+
+  <div class="aura-docs-hub__tabs" data-aura-doc-tabs>
+    <div class="aura-docs-hub__tab-list" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-tab="colors">Colors</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="type">Typography</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="layout">Layout</button>
+    </div>
+    <div class="aura-docs-hub__tab-panel is-active" role="tabpanel" data-panel="colors">
+      <div class="aura-table-wrap aura-docs-hub__table-wrap">
+        <table>
+          <thead><tr><th>Token</th><th>Default</th><th>Used for</th></tr></thead>
+          <tbody>
+            <tr><td>Primary</td><td><code>#F97316</code></td><td>Buttons, links, accents, gradients</td></tr>
+            <tr><td>Secondary</td><td><code>#14B8A6</code></td><td>Secondary buttons, badges, highlights</td></tr>
+            <tr><td>Background</td><td><code>#FFFBF5</code></td><td>Page canvas, warm off-white surface</td></tr>
+            <tr><td>Section alternate</td><td><code>#FFFFFF</code></td><td>Alternating section bands on cream pages</td></tr>
+            <tr><td>Surface / Card</td><td><code>#FFF8F0</code> / <code>#FFFFFF</code></td><td>Elevated panels and cards</td></tr>
+            <tr><td>Text tiers</td><td>Stone palette</td><td>Headings, body, muted captions</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>All colors map to CSS custom properties (<code>--aura-color-*</code>) so modules inherit updates instantly after publish.</p>
+    </div>
+    <div class="aura-docs-hub__tab-panel" role="tabpanel" data-panel="type">
+      <ul>
+        <li><strong>Heading font:</strong> Sora (Google Fonts) — geometric, modern display type</li>
+        <li><strong>Body font:</strong> Inter — optimized for UI and long-form reading</li>
+        <li>Configurable base size, heading weight, and H1–H6 scale</li>
+        <li>Line height and letter-spacing tokens for section headers vs. body copy</li>
+      </ul>
+    </div>
+    <div class="aura-docs-hub__tab-panel" role="tabpanel" data-panel="layout">
+      <ul>
+        <li><strong>Content width</strong> — default 1280px max container</li>
+        <li><strong>Section padding</strong> — default 72px vertical rhythm</li>
+        <li><strong>Border radius</strong> — shared across buttons, cards, and inputs</li>
+        <li><strong>Shadows</strong> — card, hover, and floating elevation presets</li>
+      </ul>
+    </div>
+  </div>
+
+  {{ aura_doc_figure('../images/docs-hd/feature-03-design-system.png', 'Aura design system tokens', 'Live Style Guide template reflects every token — update theme settings and watch components update in real time.') }}
+</article>
+
+<article class="aura-docs-hub__article" id="{{ doc_id }}-header-footer">
+  <h2>Header &amp; footer</h2>
+  <p>Aura uses two <strong>global modules</strong> on every page and blog template. Edit once — changes propagate everywhere.</p>
+
+  <h3>Site Header</h3>
+  <ul>
+    <li>Logo upload (SVG or PNG, ~48px max height recommended)</li>
+    <li>HubSpot <strong>Navigation Menu</strong> field — supports nested child and sub-child items with dropdowns</li>
+    <li>Utility link plus up to two CTA buttons (primary / outline)</li>
+    <li>Sticky header toggle and mobile hamburger with slide-down panel</li>
+  </ul>
+  <p>Edit via <strong>Design Manager → Global modules → Site Header</strong>, or click the header on any page in the editor.</p>
+
+  <h3>Site Footer</h3>
+  <ul>
+    <li>Logo, short description, and social icon links</li>
+    <li>Repeater link columns — Product, Company, Resources, Legal</li>
+    <li>Newsletter form area and customizable copyright line</li>
+  </ul>
+
+  {{ aura_doc_gallery([
+    { 'path': '../images/docs-hd/theme-detail-03-contact.png', 'alt': 'Aura contact page with header and footer', 'caption': 'Global header &amp; footer on the Contact template' },
+    { 'path': '../images/docs-hd/theme-detail-02-about.png', 'alt': 'Aura about page layout', 'caption': 'Consistent navigation across all marketing pages' }
+  ]) }}
+</article>
+
+<article class="aura-docs-hub__article" id="{{ doc_id }}-page-templates">
+  <h2>Page templates</h2>
+  <p>Aura ships with <strong>23+ templates</strong> — marketing pages, conversion landings, blog, system pages, and documentation. Assign per page under <em>Settings → Advanced → Template</em>.</p>
+
+  <div class="aura-table-wrap aura-docs-hub__table-wrap">
+    <table>
+      <thead><tr><th>Category</th><th>Templates</th><th>Best for</th></tr></thead>
+      <tbody>
+        <tr><td>Marketing</td><td>Home, About, Features, Product, Services, Pricing, Team, Careers, Contact, FAQ, Case Study</td><td>Full-funnel company site</td></tr>
+        <tr><td>Landing</td><td>Landing, Demo Request, Webinar, Product Launch, Ebook Download, App Waitlist</td><td>Campaigns &amp; lead gen</td></tr>
+        <tr><td>Content</td><td>Blog Listing, Blog Post</td><td>SEO &amp; thought leadership</td></tr>
+        <tr><td>Reference</td><td>Style Guide, Documentation</td><td>Design system &amp; onboarding</td></tr>
+        <tr><td>System</td><td>404, 500, Search, Password, Membership login/register</td><td>HubSpot-required system pages</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  {{ aura_doc_gallery([
+    { 'path': '../images/docs-hd/aura-home.png', 'alt': 'Aura home page', 'caption': 'Home — full marketing stack' },
+    { 'path': '../images/docs-hd/aura-pricing.png', 'alt': 'Aura pricing page', 'caption': 'Pricing — plans, comparison, enterprise CTA' },
+    { 'path': '../images/docs-hd/aura-style-guide.png', 'alt': 'Aura style guide', 'caption': 'Style Guide — live component reference' },
+    { 'path': '../images/docs-hd/feature-01-page-templates.png', 'alt': 'Aura page template library', 'caption': 'Template picker in HubSpot' }
+  ]) }}
+</article>
+
+<article class="aura-docs-hub__article" id="{{ doc_id }}-modules">
+  <h2>Modules</h2>
+  <p>Aura includes <strong>50 custom modules</strong> (48 content + 2 global header/footer). Each module has content fields and a <strong>Style</strong> tab for layout variants, spacing, and background overrides.</p>
+
+  <div class="aura-docs-hub__pill-row">
+    <span class="aura-docs-hub__pill">Hero</span>
+    <span class="aura-docs-hub__pill">Stats</span>
+    <span class="aura-docs-hub__pill">Pricing</span>
+    <span class="aura-docs-hub__pill">FAQ</span>
+    <span class="aura-docs-hub__pill">Testimonials</span>
+    <span class="aura-docs-hub__pill">Lead capture</span>
+    <span class="aura-docs-hub__pill">Conversion split</span>
+    <span class="aura-docs-hub__pill">Style guide</span>
+  </div>
+
+  <h3>Module categories</h3>
+  <div class="aura-table-wrap aura-docs-hub__table-wrap">
+    <table>
+      <thead><tr><th>Category</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td>Layout &amp; heroes</td><td>Hero, Section Header, Stats Row, Feature Grid, Image with Text, Conversion Split</td></tr>
+        <tr><td>Marketing</td><td>Testimonials, Pricing Table, FAQ Accordion, CTA Banner, Lead Capture, Use Cases</td></tr>
+        <tr><td>Page-specific</td><td>Team Grid, Careers Openings, Case Study Intro, Blog Listing, Documentation</td></tr>
+        <tr><td>Style guide</td><td>Colors, Typography, Buttons, Badges, Cards, Forms, Tables, Alerts</td></tr>
+        <tr><td>Global</td><td>Site Header, Site Footer</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  {{ aura_doc_figure('../images/docs-hd/feature-02-dnd-modules.png', 'Aura custom module library', '50 aura-* modules — hero, stats, pricing, FAQ, testimonials, lead capture, and style guide components. Each module has content fields and a Style tab for layout variants.') }}
+
+  <div class="aura-docs-hub__callout aura-docs-hub__callout--warn">
+    <h4>Shared modules</h4>
+    <p>Editing a module file (e.g. <code>aura-conversion-split</code>) updates every page and section that uses it. For page-specific copy, edit the module instance in the page editor — not the module source in Design Manager unless you intend a global design change.</p>
+  </div>
+</article>
+
+<article class="aura-docs-hub__article" id="{{ doc_id }}-sections">
+  <h2>Drag-and-drop sections</h2>
+  <p>Click <strong>+ Add section</strong> in the page editor to insert <strong>18 pre-built Aura sections</strong>. Sections bundle modules with consistent spacing and backgrounds — ideal for marketers composing pages visually.</p>
+
+  <ul>
+    <li>Hero with Form, Landing Hero Neon, Conversion Split, Lead Capture</li>
+    <li>Features Grid, Stats Row, Image with Text, Use Cases, CTA Banner</li>
+    <li>Pricing, Testimonials, FAQ Page, Contact Form &amp; Info</li>
+    <li>Team Grid, Case Study — Intro, Case Study — Challenge &amp; Solution</li>
+    <li>Careers — Job Openings, Careers — Hiring Process, Landing Stats</li>
+  </ul>
+
+  {{ aura_doc_figure('../images/docs-hd/feature-dnd-sections.png', 'Aura drag-and-drop sections library', 'Sections appear in the HubSpot section picker — each is a curated stack of Aura modules with theme-aligned spacing.') }}
+</article>
+
+<article class="aura-docs-hub__article" id="{{ doc_id }}-blog">
+  <h2>Blog</h2>
+
+  <h3>Assign templates</h3>
+  <ol class="aura-docs-hub__steps">
+    <li class="aura-docs-hub__step">
+      <span class="aura-docs-hub__step-num">1</span>
+      <div class="aura-docs-hub__step-body">Go to <strong>Settings → Website → Blog</strong>.</div>
+    </li>
+    <li class="aura-docs-hub__step">
+      <span class="aura-docs-hub__step-num">2</span>
+      <div class="aura-docs-hub__step-body">Set listing template to <em>Blog Listing</em> and post template to <em>Blog Post</em>.</div>
+    </li>
+    <li class="aura-docs-hub__step">
+      <span class="aura-docs-hub__step-num">3</span>
+      <div class="aura-docs-hub__step-body">Publish a test post with tags and a meta description to preview cards and filters.</div>
+    </li>
+  </ol>
+
+  {{ aura_doc_gallery([
+    { 'path': '../images/docs-hd/aura-blog-listing.png', 'alt': 'Aura blog listing with tag filters', 'caption': 'Blog Listing — live tag filter pills and featured post' },
+    { 'path': '../images/docs-hd/theme-detail-05-blog.png', 'alt': 'Aura blog post template', 'caption': 'Blog Post — breadcrumbs, sidebar TOC, author card, share links, comments, and related posts' }
+  ]) }}
+
+  <h3>Tag filters</h3>
+  <p>Filters use HubSpot's <code>blog_tags()</code> — assign tags to posts and they appear as filter pills automatically. No manual configuration required.</p>
+
+  <div class="aura-docs-hub__callout aura-docs-hub__callout--tip">
+    <h4>Card excerpts</h4>
+    <p>Listing card excerpts pull from each post's <strong>meta description</strong>. Add meta descriptions in post settings for polished preview cards.</p>
+  </div>
+</article>
+
+<article class="aura-docs-hub__article" id="{{ doc_id }}-forms">
+  <h2>Forms</h2>
+  <p>Aura styles both legacy HubSpot forms (<code>.hs-form</code>) and the new form editor (<code>hsfc-*</code> classes). Form appearance inherits button radius, input borders, and focus rings from theme settings.</p>
+
+  <ul>
+    <li><strong>Contact page</strong> — Contact Form &amp; Info module with side-by-side layout</li>
+    <li><strong>Landing pages</strong> — Lead Capture and Conversion Split modules</li>
+    <li><strong>Hero with Form section</strong> — native HubSpot form in a hero layout</li>
+    <li><strong>Footer</strong> — optional newsletter form in Site Footer global module</li>
+  </ul>
+
+  {{ aura_doc_figure('../images/docs-hd/feature-04-blog-content.png', 'Styled contact form on an Aura page', 'Contact module form area — HubSpot forms inherit button radius, input borders, and focus rings from theme settings.') }}
+</article>
+
+<article class="aura-docs-hub__article" id="{{ doc_id }}-tables">
+  <h2>Tables</h2>
+  <p>Aura applies consistent table styling across blog posts, rich text modules, documentation pages, and the Style Guide. Customize appearance under <strong>Theme Settings → Tables</strong>.</p>
+
+  <ul>
+    <li><strong>Header style</strong> — solid fill, gradient, or minimal underline</li>
+    <li><strong>Colors</strong> — header background, header text, cell background, borders, and stripe rows</li>
+    <li><strong>Layout</strong> — border width, corner radius, and cell padding</li>
+    <li><strong>Interaction</strong> — optional striped rows and row hover highlight</li>
+  </ul>
+
+  <p>Wrap custom HTML tables in <code>&lt;div class="aura-table-wrap"&gt;</code> for horizontal scroll on small screens. Tables inserted via the rich text editor are styled automatically.</p>
+</article>
+
+<article class="aura-docs-hub__article" id="{{ doc_id }}-style-guide">
+  <h2>Style guide</h2>
+  <p>Create a page with the <strong>Style Guide</strong> template to preview live samples of every design token — colors, typography, spacing, buttons, badges, cards, form elements, tables, and alerts. All components are wired to global theme settings.</p>
+
+  {{ aura_doc_figure('../images/docs-hd/theme-detail-06-style-guide.png', 'Aura Style Guide template', 'Use this page as your brand QA checklist — change a theme setting, refresh, and confirm every component updated.') }}
+
+  <p>Recommended workflow: keep a draft Style Guide page open in one tab and Theme Settings in another. Use <strong>View on</strong> in the settings panel to preview changes on different templates before publishing.</p>
+</article>
+
+{{ aura_doc_troubleshooting(doc_id, troubleshooting_items) }}
+
+<article class="aura-docs-hub__article" id="{{ doc_id }}-support">
+  <h2>Support</h2>
+  <p>Free support is included with your Aura Theme purchase. Reach out for setup help, customization guidance, or licensing questions.</p>
+
+  <div class="aura-table-wrap aura-docs-hub__table-wrap">
+    <table>
+      <thead><tr><th>Channel</th><th>Details</th></tr></thead>
+      <tbody>
+        <tr><td>Email</td><td><a href="mailto:kumarchetan.npr@gmail.com">kumarchetan.npr@gmail.com</a></td></tr>
+        <tr><td>Phone</td><td><a href="tel:+917409598846">+917409598846</a></td></tr>
+        <tr><td>Live chat</td><td><a href="https://wa.me/7409598846" target="_blank" rel="noopener">Chat on WhatsApp</a></td></tr>
+        <tr><td>Address</td><td>Greater Noida, UP, India</td></tr>
+        <tr><td>Author</td><td>Chetan Kumar</td></tr>
+        <tr><td>License</td><td>MIT</td></tr>
+        <tr><td>Live demo</td><td><a href="https://kumarchetan-23677927.hs-sites.com/aura-home" target="_blank" rel="noopener">kumarchetan-23677927.hs-sites.com/aura-home</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</article>
+
+{%- endmacro -%}

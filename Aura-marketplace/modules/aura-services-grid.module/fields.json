@@ -1,0 +1,261 @@
+[ {
+  "id" : "heading",
+  "name" : "heading",
+  "label" : "Section Heading (optional)",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : ""
+}, {
+  "id" : "subheading",
+  "name" : "subheading",
+  "label" : "Section Subheading (optional)",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : ""
+}, {
+  "id" : "services",
+  "name" : "services",
+  "label" : "Services",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 9,
+    "sorting_label_field" : null,
+    "default" : 6
+  },
+  "children" : [ {
+    "id" : "services.icon_type",
+    "name" : "icon_type",
+    "label" : "Icon",
+    "required" : false,
+    "locked" : false,
+    "display" : "select",
+    "choices" : [ [ "code", "Code" ], [ "palette", "Palette" ], [ "smartphone", "Mobile" ], [ "zap", "Zap" ], [ "search", "Search" ], [ "users", "Users" ], [ "settings", "Settings" ], [ "shield", "Shield" ], [ "chart", "Chart" ] ],
+    "multiple" : false,
+    "reordering_enabled" : true,
+    "preset" : null,
+    "type" : "choice",
+    "display_width" : null,
+    "default" : "code"
+  }, {
+    "id" : "services.title",
+    "name" : "title",
+    "label" : "Title",
+    "required" : true,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Custom Development"
+  }, {
+    "id" : "services.description",
+    "name" : "description",
+    "label" : "Description",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Tailored solutions built to match your exact requirements and business needs."
+  }, {
+    "id" : "services.features",
+    "name" : "features",
+    "label" : "Features",
+    "required" : false,
+    "locked" : false,
+    "occurrence" : {
+      "min" : 1,
+      "max" : 6,
+      "sorting_label_field" : null,
+      "default" : 4
+    },
+    "children" : [ {
+      "id" : "services.features.text",
+      "name" : "text",
+      "label" : "Feature",
+      "required" : false,
+      "locked" : false,
+      "allow_new_line" : false,
+      "type" : "text",
+      "display_width" : null,
+      "default" : "Custom Modules"
+    } ],
+    "tab" : "CONTENT",
+    "expanded" : false,
+    "group_occurrence_meta" : null,
+    "type" : "group",
+    "display_width" : null
+  }, {
+    "id" : "services.accent",
+    "name" : "accent",
+    "label" : "Icon Accent",
+    "required" : false,
+    "locked" : false,
+    "display" : "select",
+    "choices" : [ [ "aura-gradient-primary", "Primary Gradient" ], [ "aura-gradient-secondary", "Secondary Gradient" ], [ "aura-gradient-accent", "Accent Gradient" ], [ "aura-gradient-golden", "Highlight Gradient" ] ],
+    "multiple" : false,
+    "reordering_enabled" : true,
+    "preset" : null,
+    "type" : "choice",
+    "display_width" : null,
+    "default" : "aura-gradient-primary"
+  }, {
+    "id" : "services.cta_text",
+    "name" : "cta_text",
+    "label" : "CTA Text",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Learn More"
+  }, {
+    "id" : "services.cta_link",
+    "name" : "cta_link",
+    "label" : "CTA Link",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT" ],
+    "show_advanced_rel_options" : false,
+    "type" : "link",
+    "display_width" : null,
+    "default" : {
+      "url" : {
+        "type" : "EXTERNAL",
+        "href" : "/aura-contact"
+      }
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "icon_type" : "code",
+    "title" : "Custom Development",
+    "description" : "Tailored solutions built to match your exact requirements and business needs.",
+    "accent" : "aura-gradient-primary",
+    "cta_text" : "Learn More",
+    "features" : [ {
+      "text" : "Custom Modules"
+    }, {
+      "text" : "API Integration"
+    }, {
+      "text" : "Advanced Functionality"
+    }, {
+      "text" : "Code Optimization"
+    } ]
+  }, {
+    "icon_type" : "palette",
+    "title" : "Theme Customization",
+    "description" : "Transform the theme to perfectly match your brand identity and vision.",
+    "accent" : "aura-gradient-primary",
+    "cta_text" : "Learn More",
+    "features" : [ {
+      "text" : "Brand Styling"
+    }, {
+      "text" : "Color Schemes"
+    }, {
+      "text" : "Typography"
+    }, {
+      "text" : "Layout Design"
+    } ]
+  }, {
+    "icon_type" : "smartphone",
+    "title" : "Responsive Design",
+    "description" : "Ensure your website looks perfect on every device and screen size.",
+    "accent" : "aura-gradient-primary",
+    "cta_text" : "Learn More",
+    "features" : [ {
+      "text" : "Mobile Optimization"
+    }, {
+      "text" : "Tablet Support"
+    }, {
+      "text" : "Desktop Polish"
+    }, {
+      "text" : "Cross-Browser Testing"
+    } ]
+  }, {
+    "icon_type" : "zap",
+    "title" : "Performance Optimization",
+    "description" : "Speed up your website for better user experience and SEO rankings.",
+    "accent" : "aura-gradient-primary",
+    "cta_text" : "Learn More",
+    "features" : [ {
+      "text" : "Load Time Optimization"
+    }, {
+      "text" : "Image Compression"
+    }, {
+      "text" : "Code Minification"
+    }, {
+      "text" : "CDN Setup"
+    } ]
+  }, {
+    "icon_type" : "search",
+    "title" : "SEO Services",
+    "description" : "Improve your search engine rankings and drive more organic traffic.",
+    "accent" : "aura-gradient-primary",
+    "cta_text" : "Learn More",
+    "features" : [ {
+      "text" : "On-Page SEO"
+    }, {
+      "text" : "Meta Optimization"
+    }, {
+      "text" : "Schema Markup"
+    }, {
+      "text" : "SEO Audit"
+    } ]
+  }, {
+    "icon_type" : "users",
+    "title" : "Training & Support",
+    "description" : "Learn how to manage and maintain your website with confidence.",
+    "accent" : "aura-gradient-primary",
+    "cta_text" : "Learn More",
+    "features" : [ {
+      "text" : "Live Training"
+    }, {
+      "text" : "Video Tutorials"
+    }, {
+      "text" : "Documentation"
+    }, {
+      "text" : "24/7 Support"
+    } ]
+  } ]
+}, {
+  "id" : "styles",
+  "name" : "styles",
+  "label" : "Styles",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "styles.background_color",
+    "name" : "background_color",
+    "label" : "Section Background",
+    "required" : false,
+    "locked" : false,
+    "inherited_value" : {
+      "property_value_paths" : {
+        "color" : "theme.global_colors.surfaces.background.color"
+      }
+    },
+    "type" : "color",
+    "display_width" : null,
+    "default" : {
+      "color" : "#FFFBF5",
+      "opacity" : 100
+    }
+  } ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null
+} ]

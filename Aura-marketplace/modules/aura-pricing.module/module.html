@@ -1,0 +1,167 @@
+{% from '../../helpers/aura-bg.html' import aura_section_background, aura_gradient_var %}
+{% set featured_gradient = module.styles.featured_gradient_preset|default('primary') %}
+<section class="aura-pricing"{% if module.heading %} aria-labelledby="aura-pricing-title-{{ name }}"{% else %} aria-label="Pricing plans"{% endif %}>
+  <div class="aura-pricing__inner">
+    {% if module.badge or module.heading or module.subheading %}
+      <header class="aura-pricing__header">
+        {% if module.badge %}
+          <span class="aura-badge {{ module.badge_style|default('aura-badge--outline') }}">{{ module.badge }}</span>
+        {% endif %}
+        {% if module.heading %}<h2 id="aura-pricing-title-{{ name }}">{{ module.heading }}</h2>{% endif %}
+        {% if module.subheading %}<p>{{ module.subheading }}</p>{% endif %}
+      </header>
+    {% endif %}
+    <div class="aura-pricing__grid">
+      {% for plan in module.plans %}
+        <article class="aura-pricing__card aura-card-preset{% if plan.featured %} aura-pricing__card--featured{% endif %}">
+          {% if plan.featured %}<span class="aura-pricing__badge">{{ module.featured_badge|default('Most Popular') }}</span>{% endif %}
+          <h3>{{ plan.plan_name }}</h3>
+          <p class="aura-pricing__price">{{ plan.price }}<span class="aura-pricing__period">/{{ plan.period }}</span></p>
+          {% if plan.description %}<p class="aura-pricing__desc">{{ plan.description }}</p>{% endif %}
+          <ul class="aura-pricing__features">
+            {% for f in plan.features %}
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>{{ f.text }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+          {% set href = plan.cta_link.url.href %}
+          {% if plan.cta_link.url.type is equalto "CONTENT" and plan.cta_link.url.content_id %}
+            {% set href = content_by_id(plan.cta_link.url.content_id).absolute_url %}
+          {% endif %}
+          <a href="{{ href|escape_url }}" class="aura-btn {% if plan.featured %}aura-btn--gradient-primary{% else %}aura-btn--outline{% endif %} aura-pricing__cta">
+            {{ plan.cta_text }}
+          </a>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% require_css %}
+<style>
+  {% scope_css %}
+  .aura-pricing {
+    padding: var(--aura-section-padding) var(--aura-space-6);
+    background: {{ aura_section_background(module.styles, theme.global_colors.surfaces.section_dark.color) }};
+  }
+  .aura-pricing__inner { max-width: var(--aura-container-lg); margin: 0 auto; }
+  .aura-pricing__header {
+    text-align: center;
+    max-width: 48rem;
+    margin: 0 auto var(--aura-space-12);
+  }
+  .aura-pricing__header .aura-badge { margin-bottom: var(--aura-space-6); }
+  .aura-pricing__header h2 {
+    font-family: var(--aura-font-heading);
+    font-size: var(--aura-text-4xl);
+    color: var(--aura-color-text);
+    margin: 0 0 var(--aura-space-6);
+  }
+  .aura-pricing__header p {
+    color: var(--aura-color-text-secondary);
+    font-size: var(--aura-text-xl);
+    line-height: 1.7;
+    margin: 0;
+  }
+  .aura-pricing__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: var(--aura-space-6);
+    align-items: stretch;
+  }
+  .aura-pricing__grid:has(> .aura-pricing__card:only-child) {
+    max-width: 440px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .aura-pricing__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding-top: var(--aura-space-8);
+  }
+  .aura-pricing__card--featured {
+    border: 2px solid transparent;
+    background: linear-gradient(var(--aura-color-card), var(--aura-color-card)) padding-box,
+      {{ aura_gradient_var(featured_gradient) }} border-box;
+    box-shadow: var(--aura-shadow-floating);
+    transform: scale(1.03);
+  }
+  .aura-pricing__badge {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: {{ aura_gradient_var(featured_gradient) }};
+    color: var(--aura-color-card);
+    font-size: var(--aura-text-xs);
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: var(--aura-radius-pill);
+    white-space: nowrap;
+  }
+  .aura-pricing__card h3 {
+    font-family: var(--aura-font-heading);
+    font-size: var(--aura-text-xl);
+    margin: 0 0 var(--aura-space-4);
+    color: var(--aura-color-text);
+    text-align: center;
+  }
+  .aura-pricing__price {
+    font-family: var(--aura-font-heading);
+    font-size: var(--aura-text-5xl);
+    font-weight: 700;
+    color: var(--aura-color-primary);
+    margin: 0 0 var(--aura-space-2);
+    text-align: center;
+    line-height: 1.1;
+  }
+  .aura-pricing__period {
+    font-size: var(--aura-text-lg);
+    font-weight: 400;
+    color: var(--aura-color-text-secondary);
+    margin-left: var(--aura-space-1);
+  }
+  .aura-pricing__desc {
+    color: var(--aura-color-text-secondary);
+    margin: 0 0 var(--aura-space-6);
+    font-size: var(--aura-text-sm);
+    text-align: center;
+    line-height: 1.5;
+  }
+  .aura-pricing__features {
+    list-style: none;
+    margin: 0 0 var(--aura-space-8);
+    padding: 0;
+    flex-grow: 1;
+  }
+  .aura-pricing__features li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--aura-space-3);
+    padding: var(--aura-space-2) 0;
+    color: var(--aura-color-text);
+    font-size: var(--aura-text-sm);
+    line-height: 1.5;
+  }
+  .aura-pricing__features li svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--aura-color-success);
+  }
+  .aura-pricing__cta { width: 100%; margin-top: auto; }
+  .aura-pricing__card:not(.aura-pricing__card--featured) .aura-pricing__cta.aura-btn--outline {
+    color: var(--aura-color-text) !important;
+  }
+  @media (max-width: 991px) {
+    .aura-pricing__grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+    .aura-pricing__card--featured { transform: none; }
+  }
+  {% end_scope_css %}
+</style>
+{% end_require_css %}

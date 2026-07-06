@@ -1,0 +1,287 @@
+[ {
+  "id" : "select_blog",
+  "name" : "select_blog",
+  "label" : "Blog",
+  "help_text" : "Select which blog to display. On a blog listing template, the current blog is used automatically. On other pages, defaults to your primary blog.",
+  "required" : false,
+  "locked" : false,
+  "type" : "blog",
+  "display_width" : null
+}, {
+  "id" : "badge",
+  "name" : "badge",
+  "label" : "Badge Text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "📝 Blog"
+}, {
+  "id" : "badge_style",
+  "name" : "badge_style",
+  "label" : "Badge Style",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : null,
+    "controlling_field_path" : "badge",
+    "controlling_value_regex" : ".+",
+    "property" : null,
+    "operator" : "MATCHES_REGEX",
+    "access" : null
+  },
+  "display" : "select",
+  "choices" : [ [ "aura-badge--outline", "Outline" ], [ "aura-badge--gradient", "Gradient Primary" ], [ "aura-badge--gradient-secondary", "Gradient Secondary" ], [ "aura-badge--gradient-accent", "Gradient Accent" ], [ "aura-badge--gradient-golden", "Gradient Golden" ], [ "aura-badge--gradient-neon", "Gradient Neon" ], [ "aura-badge--gradient-rainbow", "Gradient Rainbow" ] ],
+  "multiple" : false,
+  "reordering_enabled" : true,
+  "preset" : null,
+  "type" : "choice",
+  "display_width" : null,
+  "default" : "aura-badge--gradient"
+}, {
+  "id" : "heading",
+  "name" : "heading",
+  "label" : "Heading",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Latest Articles & Insights"
+}, {
+  "id" : "highlight_text",
+  "name" : "highlight_text",
+  "label" : "Highlighted Text (gradient)",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Insights"
+}, {
+  "id" : "subheading",
+  "name" : "subheading",
+  "label" : "Subheading",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Tips, tutorials, and best practices for building amazing websites with HubSpot"
+}, {
+  "id" : "show_tag_filters",
+  "name" : "show_tag_filters",
+  "label" : "Show Tag Filters",
+  "help_text" : "Displays filter pills from tags assigned to posts in the selected blog.",
+  "required" : false,
+  "locked" : false,
+  "display" : "checkbox",
+  "type" : "boolean",
+  "display_width" : null,
+  "default" : true
+}, {
+  "id" : "tag_limit",
+  "name" : "tag_limit",
+  "label" : "Maximum Tags",
+  "help_text" : "Maximum number of blog tags to show as filters (HubSpot limit is 250).",
+  "required" : false,
+  "locked" : false,
+  "display" : "text",
+  "min" : 1,
+  "max" : 250,
+  "step" : 1,
+  "type" : "number",
+  "display_width" : null,
+  "default" : 250
+}, {
+  "id" : "show_featured",
+  "name" : "show_featured",
+  "label" : "Show Featured Post",
+  "required" : false,
+  "locked" : false,
+  "display" : "checkbox",
+  "type" : "boolean",
+  "display_width" : null,
+  "default" : true
+}, {
+  "id" : "featured_post_link",
+  "name" : "featured_post_link",
+  "label" : "Featured Blog Post",
+  "help_text" : "Choose a blog post from HubSpot content. The module uses the selected post's featured image, title, summary, and link. Leave empty to feature the first post on the listing page.",
+  "required" : false,
+  "locked" : false,
+  "supported_types" : [ "CONTENT" ],
+  "show_advanced_rel_options" : false,
+  "type" : "link",
+  "display_width" : null,
+  "default" : {
+    "url" : {
+      "content_id" : null,
+      "type" : "CONTENT",
+      "href" : ""
+    },
+    "open_in_new_tab" : false,
+    "no_follow" : false
+  }
+}, {
+  "id" : "posts_per_page",
+  "name" : "posts_per_page",
+  "label" : "Posts Per Page",
+  "help_text" : "Maximum number of posts this module displays. Set to 0 to use all posts returned by the HubSpot blog listing. HubSpot's blog settings still control the true listing pagination size.",
+  "required" : false,
+  "locked" : false,
+  "display" : "text",
+  "min" : 0,
+  "max" : 50,
+  "step" : 1,
+  "type" : "number",
+  "display_width" : null,
+  "default" : 0
+}, {
+  "id" : "show_post_count",
+  "name" : "show_post_count",
+  "label" : "Show Post Count",
+  "help_text" : "Shows a short line above the grid with the number of posts displayed on the page.",
+  "required" : false,
+  "locked" : false,
+  "display" : "checkbox",
+  "type" : "boolean",
+  "display_width" : null,
+  "default" : false
+}, {
+  "id" : "post_limit",
+  "name" : "post_limit",
+  "label" : "Post Limit (non-listing pages)",
+  "help_text" : "Number of posts when this module is used on a regular page instead of a blog listing template.",
+  "required" : false,
+  "locked" : false,
+  "display" : "text",
+  "min" : 1,
+  "max" : 50,
+  "step" : 1,
+  "type" : "number",
+  "display_width" : null,
+  "default" : 7
+}, {
+  "id" : "read_words_per_minute",
+  "name" : "read_words_per_minute",
+  "label" : "Words Per Minute (read time)",
+  "required" : false,
+  "locked" : false,
+  "display" : "text",
+  "min" : 100,
+  "max" : 400,
+  "step" : 1,
+  "type" : "number",
+  "display_width" : null,
+  "default" : 200
+}, {
+  "id" : "styles",
+  "name" : "styles",
+  "label" : "Styles",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "styles.background_treatment",
+    "name" : "background_treatment",
+    "label" : "Hero Background Style",
+    "required" : false,
+    "locked" : false,
+    "display" : "select",
+    "choices" : [ [ "mesh-light", "Mesh Orbs — Light" ], [ "mesh-gradient", "Mesh Gradient" ], [ "gradient-aurora", "Aurora Gradient" ], [ "gradient-primary", "Primary Gradient" ], [ "image", "Background Image" ] ],
+    "multiple" : false,
+    "reordering_enabled" : true,
+    "preset" : null,
+    "type" : "choice",
+    "display_width" : null,
+    "default" : "mesh-light"
+  }, {
+    "id" : "styles.background_image",
+    "name" : "background_image",
+    "label" : "Background Image",
+    "required" : false,
+    "locked" : false,
+    "visibility" : {
+      "controlling_field" : null,
+      "controlling_field_path" : "styles.background_treatment",
+      "controlling_value_regex" : "image",
+      "property" : null,
+      "operator" : "EQUAL",
+      "access" : null
+    },
+    "responsive" : true,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "src" : "",
+      "alt" : null,
+      "size_type" : null,
+      "width" : null,
+      "height" : null,
+      "max_width" : null,
+      "max_height" : null,
+      "loading" : "disabled"
+    }
+  }, {
+    "id" : "styles.image_overlay",
+    "name" : "image_overlay",
+    "label" : "Image Overlay",
+    "required" : false,
+    "locked" : false,
+    "visibility" : {
+      "controlling_field" : null,
+      "controlling_field_path" : "styles.background_treatment",
+      "controlling_value_regex" : "image",
+      "property" : null,
+      "operator" : "EQUAL",
+      "access" : null
+    },
+    "display" : "select",
+    "choices" : [ [ "gradient", "Gradient Scrim" ], [ "light", "Light Scrim" ], [ "dark", "Soft Light Scrim" ] ],
+    "multiple" : false,
+    "reordering_enabled" : true,
+    "preset" : null,
+    "type" : "choice",
+    "display_width" : null,
+    "default" : "gradient"
+  }, {
+    "id" : "styles.background_color",
+    "name" : "background_color",
+    "label" : "Section Background",
+    "required" : false,
+    "locked" : false,
+    "inherited_value" : {
+      "property_value_paths" : {
+        "color" : "theme.global_colors.surfaces.background.color"
+      }
+    },
+    "type" : "color",
+    "display_width" : null,
+    "default" : {
+      "color" : "#FFFBF5",
+      "opacity" : 100
+    }
+  }, {
+    "id" : "styles.featured_badge_gradient",
+    "name" : "featured_badge_gradient",
+    "label" : "Featured Badge Gradient",
+    "required" : false,
+    "locked" : false,
+    "display" : "select",
+    "choices" : [ [ "primary", "Primary" ], [ "secondary", "Secondary" ], [ "accent", "Accent" ], [ "golden", "Golden" ], [ "neon", "Neon" ], [ "rainbow", "Rainbow" ] ],
+    "multiple" : false,
+    "reordering_enabled" : true,
+    "preset" : null,
+    "type" : "choice",
+    "display_width" : null,
+    "default" : "primary"
+  } ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null
+} ]

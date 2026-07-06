@@ -1,0 +1,324 @@
+[ {
+  "id" : "badge",
+  "name" : "badge",
+  "label" : "Badge Text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Premium HubSpot Theme"
+}, {
+  "id" : "badge_style",
+  "name" : "badge_style",
+  "label" : "Badge Style",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : null,
+    "controlling_field_path" : "badge",
+    "controlling_value_regex" : ".+",
+    "property" : null,
+    "operator" : "MATCHES_REGEX",
+    "access" : null
+  },
+  "display" : "select",
+  "choices" : [ [ "aura-badge--outline", "Outline" ], [ "aura-badge--gradient", "Gradient Primary" ], [ "aura-badge--gradient-secondary", "Gradient Secondary" ], [ "aura-badge--gradient-accent", "Gradient Accent" ], [ "aura-badge--gradient-golden", "Gradient Golden" ], [ "aura-badge--gradient-neon", "Gradient Neon" ], [ "aura-badge--gradient-rainbow", "Gradient Rainbow" ] ],
+  "multiple" : false,
+  "reordering_enabled" : true,
+  "preset" : null,
+  "type" : "choice",
+  "display_width" : null,
+  "default" : "aura-badge--gradient"
+}, {
+  "id" : "heading",
+  "name" : "heading",
+  "label" : "Heading",
+  "required" : true,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Build Stunning Websites with Premium Design"
+}, {
+  "id" : "highlight_text",
+  "name" : "highlight_text",
+  "label" : "Highlighted Text (gradient)",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Premium Design"
+}, {
+  "id" : "subheading",
+  "name" : "subheading",
+  "label" : "Subheading",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "A modern, highly customizable HubSpot CMS theme featuring bold gradients, unique colors, and a comprehensive component library."
+}, {
+  "id" : "image",
+  "name" : "image",
+  "label" : "Hero Image",
+  "required" : false,
+  "locked" : false,
+  "responsive" : true,
+  "resizable" : true,
+  "show_loading" : true,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "https://images.unsplash.com/photo-1759752393882-1b6587a7c887?w=1080&q=80",
+    "alt" : "Modern workspace",
+    "loading" : "lazy",
+    "width" : 1080,
+    "height" : 720
+  }
+}, {
+  "id" : "buttons",
+  "name" : "buttons",
+  "label" : "Buttons",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 0,
+    "max" : 2,
+    "sorting_label_field" : null,
+    "default" : 2
+  },
+  "children" : [ {
+    "id" : "buttons.text",
+    "name" : "text",
+    "label" : "Text",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Get Started"
+  }, {
+    "id" : "buttons.link",
+    "name" : "link",
+    "label" : "Link",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT" ],
+    "show_advanced_rel_options" : false,
+    "type" : "link",
+    "display_width" : null,
+    "default" : {
+      "url" : {
+        "type" : "EXTERNAL",
+        "href" : "/aura-pricing"
+      }
+    }
+  }, {
+    "id" : "buttons.style",
+    "name" : "style",
+    "label" : "Style",
+    "required" : false,
+    "locked" : false,
+    "display" : "select",
+    "choices" : [ [ "aura-btn--primary", "Primary" ], [ "aura-btn--secondary", "Secondary" ], [ "aura-btn--accent", "Accent" ], [ "aura-btn--outline", "Outline" ], [ "aura-btn--ghost", "Ghost" ], [ "aura-btn--gradient-primary", "Gradient Primary" ] ],
+    "multiple" : false,
+    "reordering_enabled" : true,
+    "preset" : null,
+    "type" : "choice",
+    "display_width" : null,
+    "default" : "aura-btn--gradient-primary"
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "text" : "Get Started",
+    "style" : "aura-btn--gradient-primary",
+    "link" : {
+      "url" : {
+        "href" : "/aura-pricing"
+      }
+    }
+  }, {
+    "text" : "View Demos",
+    "style" : "aura-btn--outline",
+    "link" : {
+      "url" : {
+        "href" : "/aura-features"
+      }
+    }
+  } ]
+}, {
+  "id" : "trust_items",
+  "name" : "trust_items",
+  "label" : "Trust Items",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 0,
+    "max" : 6,
+    "sorting_label_field" : null,
+    "default" : 0
+  },
+  "children" : [ {
+    "id" : "trust_items.text",
+    "name" : "text",
+    "label" : "Text",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "30-Day Money Back"
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null
+}, {
+  "id" : "styles",
+  "name" : "styles",
+  "label" : "Styles",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "styles.background_treatment",
+    "name" : "background_treatment",
+    "label" : "Background Style",
+    "required" : false,
+    "locked" : false,
+    "display" : "select",
+    "choices" : [ [ "default", "Auto (Mesh Light)" ], [ "mesh-light", "Mesh Orbs — Light" ], [ "mesh-gradient", "Mesh Gradient" ], [ "gradient-primary", "Primary Gradient" ], [ "gradient-secondary", "Teal Gradient" ], [ "gradient-aurora", "Aurora Gradient" ], [ "gradient-neon", "Neon Futuristic" ], [ "gradient-dark", "Soft Light Wash" ], [ "paint-splashes", "Paint Splashes (White Canvas)" ], [ "image", "Background Image" ] ],
+    "multiple" : false,
+    "reordering_enabled" : true,
+    "preset" : null,
+    "type" : "choice",
+    "display_width" : null,
+    "default" : "default"
+  }, {
+    "id" : "styles.background_image",
+    "name" : "background_image",
+    "label" : "Background Image",
+    "required" : false,
+    "locked" : false,
+    "visibility" : {
+      "controlling_field" : null,
+      "controlling_field_path" : "styles.background_treatment",
+      "controlling_value_regex" : "image",
+      "property" : null,
+      "operator" : "EQUAL",
+      "access" : null
+    },
+    "responsive" : true,
+    "resizable" : false,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "src" : "",
+      "alt" : null,
+      "size_type" : null,
+      "width" : null,
+      "height" : null,
+      "max_width" : null,
+      "max_height" : null,
+      "loading" : "disabled"
+    }
+  }, {
+    "id" : "styles.image_overlay",
+    "name" : "image_overlay",
+    "label" : "Image Overlay",
+    "required" : false,
+    "locked" : false,
+    "visibility" : {
+      "controlling_field" : null,
+      "controlling_field_path" : "styles.background_treatment",
+      "controlling_value_regex" : "image",
+      "property" : null,
+      "operator" : "EQUAL",
+      "access" : null
+    },
+    "display" : "select",
+    "choices" : [ [ "gradient", "Gradient Scrim" ], [ "light", "Light Scrim" ], [ "dark", "Soft Light Scrim" ] ],
+    "multiple" : false,
+    "reordering_enabled" : true,
+    "preset" : null,
+    "type" : "choice",
+    "display_width" : null,
+    "default" : "gradient"
+  }, {
+    "id" : "styles.layout",
+    "name" : "layout",
+    "label" : "Layout",
+    "required" : false,
+    "locked" : false,
+    "display" : "select",
+    "choices" : [ [ "split", "Split Image" ], [ "centered", "Centered" ] ],
+    "multiple" : false,
+    "reordering_enabled" : true,
+    "preset" : null,
+    "type" : "choice",
+    "display_width" : null,
+    "default" : "split"
+  }, {
+    "id" : "styles.background_color",
+    "name" : "background_color",
+    "label" : "Background Color",
+    "required" : false,
+    "locked" : false,
+    "inherited_value" : {
+      "property_value_paths" : {
+        "color" : "theme.global_colors.surfaces.background.color"
+      }
+    },
+    "type" : "color",
+    "display_width" : null,
+    "default" : {
+      "color" : "#FFFBF5",
+      "opacity" : 100
+    }
+  }, {
+    "id" : "styles.padding_top",
+    "name" : "padding_top",
+    "label" : "Padding Top (px)",
+    "required" : false,
+    "locked" : false,
+    "display" : "text",
+    "step" : 1,
+    "type" : "number",
+    "display_width" : null,
+    "default" : 72
+  }, {
+    "id" : "styles.padding_bottom",
+    "name" : "padding_bottom",
+    "label" : "Padding Bottom (px)",
+    "required" : false,
+    "locked" : false,
+    "display" : "text",
+    "step" : 1,
+    "type" : "number",
+    "display_width" : null,
+    "default" : 72
+  }, {
+    "id" : "styles.neon_overlay",
+    "name" : "neon_overlay",
+    "label" : "Neon Gradient Overlay",
+    "required" : false,
+    "locked" : false,
+    "display" : "checkbox",
+    "type" : "boolean",
+    "display_width" : null,
+    "default" : false
+  } ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null
+} ]

@@ -1,0 +1,38 @@
+{% from '../../helpers/aura-bg.html' import aura_section_background, aura_gradient_text_class %}
+<section
+  class="aura-module aura-section-header aura-section-header--{{ module.layout }}{% if module.settings.css__class %} {{ module.settings.css__class }}{% endif %}"
+  {% if module.settings.css__id %}id="{{ module.settings.css__id|escape_attr }}"{% endif %}
+  aria-labelledby="{% if module.heading %}aura-section-heading-{{ name }}{% endif %}"
+>
+  {% if module.badge %}<span class="aura-badge {{ module.badge_style|default('aura-badge--gradient') }}">{{ module.badge }}</span>{% endif %}
+  {% if module.heading %}
+    {% if module.layout == 'centered' %}
+      <h1 id="aura-section-heading-{{ name }}" class="{{ aura_gradient_text_class(module.heading_gradient|default('primary')) }}">{{ module.heading }}</h1>
+    {% else %}
+      <h2 id="aura-section-heading-{{ name }}">{{ module.heading }}</h2>
+    {% endif %}
+  {% endif %}
+  {% if module.subheading %}<p>{{ module.subheading }}</p>{% endif %}
+</section>
+
+{% require_css %}
+<style>
+  {% scope_css %}
+  .aura-section-header {
+    background: {{ aura_section_background(module.module_styles, theme.global_colors.surfaces.background.color) }};
+    padding: {{ module.paddings.padding_top }}px var(--aura-space-6) {{ module.paddings.padding_bottom }}px;
+    max-width: var(--aura-container-lg);
+    margin: 0 auto;
+  }
+  .aura-section-header--centered { text-align: center; }
+  .aura-section-header--centered p {
+    font-size: var(--aura-text-xl);
+    color: var(--aura-color-text-secondary);
+    max-width: 48rem;
+    margin: 0 auto;
+  }
+  .aura-section-header--left h2 { font-size: var(--aura-text-4xl); margin: 0; }
+  .aura-section-header--centered h1 { margin: 0 0 0.5em; }
+  {% end_scope_css %}
+</style>
+{% end_require_css %}

@@ -1,0 +1,389 @@
+{% from '../../helpers/aura-bg.html' import aura_section_background, aura_gradient_var %}
+{% set panel_glow_gradient = module.styles.panel_glow_gradient|default('neon') %}
+<section class="aura-conv-split" aria-labelledby="aura-conv-split-heading-{{ name }}">
+  <div class="aura-conv-split__inner">
+    <div class="aura-conv-split__content">
+      <div class="aura-conv-split__icon {{ module.icon_gradient|default('aura-gradient-primary') }}" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+      </div>
+      <h2 id="aura-conv-split-heading-{{ name }}">{{ module.heading }}</h2>
+      {% if module.description %}<p class="aura-conv-split__desc">{{ module.description }}</p>{% endif %}
+      {% if module.benefits %}
+        <ul class="aura-conv-split__list">
+          {% for item in module.benefits %}
+            <li>
+              <span class="aura-conv-split__list-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>
+              </span>
+              <div>
+                <strong>{{ item.title }}</strong>
+                <p>{{ item.description }}</p>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+    <div class="aura-conv-split__visual">
+      <div class="aura-conv-split__glow aura-conv-split__glow--primary" aria-hidden="true"></div>
+      <div class="aura-conv-split__glow aura-conv-split__glow--secondary" aria-hidden="true"></div>
+      <div class="aura-conv-split__frame">
+        <div class="aura-conv-split__mesh" aria-hidden="true"></div>
+        <div class="aura-conv-split__grid" aria-hidden="true"></div>
+        <div class="aura-conv-split__orbit" aria-hidden="true">
+          <span class="aura-conv-split__orbit-ring"></span>
+          <span class="aura-conv-split__orbit-ring aura-conv-split__orbit-ring--inner"></span>
+          <span class="aura-conv-split__orbit-dot"></span>
+        </div>
+        <div class="aura-conv-split__float aura-conv-split__float--tl" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        </div>
+        <div class="aura-conv-split__float aura-conv-split__float--br" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7-6.3-4.6L5.7 21 8 14 2 9.4h7.6z"/></svg>
+        </div>
+        <div class="aura-conv-split__stat">
+          <span class="aura-conv-split__stat-chip">
+            <span class="aura-conv-split__stat-chip-dot" aria-hidden="true"></span>
+            Live metric
+          </span>
+          <div class="aura-conv-split__stat-value">{{ module.stat_value }}</div>
+          <p class="aura-conv-split__stat-label">{{ module.stat_label }}</p>
+          <div class="aura-conv-split__stat-track" aria-hidden="true">
+            <span class="aura-conv-split__stat-fill"></span>
+          </div>
+          <div class="aura-conv-split__stat-spark" aria-hidden="true">
+            <svg viewBox="0 0 120 40" preserveAspectRatio="none">
+              <path d="M0 32 L20 28 L35 30 L50 18 L65 22 L80 10 L95 14 L120 4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% require_css %}
+<style>
+  {% scope_css %}
+  .aura-conv-split {
+    padding: var(--aura-section-padding) var(--aura-space-6);
+    background: {{ aura_section_background(module.styles, theme.global_colors.surfaces.background.color) }};
+  }
+  .aura-conv-split__inner {
+    max-width: var(--aura-container-lg);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--aura-space-12);
+    align-items: center;
+  }
+  .aura-conv-split__icon {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--aura-radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--aura-space-6);
+    color: var(--aura-color-card);
+  }
+  .aura-conv-split__icon svg { width: 28px; height: 28px; }
+  .aura-conv-split__content h2 {
+    font-family: var(--aura-font-heading);
+    font-size: var(--aura-text-4xl);
+    color: var(--aura-color-text);
+    margin: 0 0 var(--aura-space-6);
+  }
+  .aura-conv-split__desc {
+    font-size: var(--aura-text-xl);
+    color: var(--aura-color-text-secondary);
+    line-height: 1.7;
+    margin: 0 0 var(--aura-space-8);
+  }
+  .aura-conv-split__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--aura-space-4);
+  }
+  .aura-conv-split__list li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--aura-space-3);
+  }
+  .aura-conv-split__list-icon {
+    flex-shrink: 0;
+    color: var(--aura-color-primary);
+    margin-top: 2px;
+  }
+  .aura-conv-split__list-icon svg { width: 20px; height: 20px; display: block; }
+  .aura-conv-split__list strong {
+    display: block;
+    color: var(--aura-color-text);
+    font-size: var(--aura-text-base);
+    margin-bottom: 2px;
+  }
+  .aura-conv-split__list p {
+    margin: 0;
+    color: var(--aura-color-text-secondary);
+    font-size: var(--aura-text-base);
+    line-height: 1.6;
+  }
+  .aura-conv-split__visual {
+    position: relative;
+    min-height: 22rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--aura-space-6);
+  }
+  .aura-conv-split__glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(56px);
+    z-index: 0;
+    pointer-events: none;
+  }
+  .aura-conv-split__glow--primary {
+    top: 10%;
+    right: 5%;
+    width: 72%;
+    height: 72%;
+    background: {{ aura_gradient_var(panel_glow_gradient) }};
+    opacity: 0.35;
+    animation: aura-conv-pulse 6s ease-in-out infinite;
+  }
+  .aura-conv-split__glow--secondary {
+    bottom: 0;
+    left: 0;
+    width: 55%;
+    height: 55%;
+    background: var(--aura-gradient-secondary);
+    opacity: 0.28;
+    animation: aura-conv-pulse 6s ease-in-out infinite 1.5s;
+  }
+  @keyframes aura-conv-pulse {
+    0%, 100% { transform: scale(1); opacity: 0.28; }
+    50% { transform: scale(1.06); opacity: 0.42; }
+  }
+  .aura-conv-split__frame {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 22rem;
+    aspect-ratio: 1;
+    border-radius: calc(var(--aura-radius-xl) + 4px);
+    padding: 3px;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--aura-color-primary) 85%, transparent) 0%, color-mix(in srgb, var(--aura-color-secondary) 65%, transparent) 50%, color-mix(in srgb, var(--aura-color-primary) 45%, transparent) 100%);
+    box-shadow:
+      0 28px 56px -16px color-mix(in srgb, var(--aura-color-primary) 45%, transparent),
+      0 12px 24px -8px color-mix(in srgb, var(--aura-color-text) 12%, transparent),
+      inset 0 1px 0 color-mix(in srgb, var(--aura-color-card) 35%, transparent);
+  }
+  .aura-conv-split__mesh,
+  .aura-conv-split__grid {
+    position: absolute;
+    inset: 3px;
+    border-radius: var(--aura-radius-xl);
+    pointer-events: none;
+  }
+  .aura-conv-split__mesh {
+    background:
+      radial-gradient(circle at 20% 15%, color-mix(in srgb, var(--aura-color-card) 22%, transparent) 0%, transparent 42%),
+      radial-gradient(circle at 85% 80%, color-mix(in srgb, var(--aura-color-secondary) 35%, transparent) 0%, transparent 48%),
+      linear-gradient(145deg, var(--aura-color-brand-accent-7) 0%, var(--aura-color-primary) 38%, var(--aura-color-primary-hover) 62%, var(--aura-color-secondary-hover) 100%);
+  }
+  .aura-conv-split__grid {
+    background-image: radial-gradient(color-mix(in srgb, var(--aura-color-card) 14%, transparent) 1px, transparent 1px);
+    background-size: 18px 18px;
+    mask-image: linear-gradient(180deg, color-mix(in srgb, var(--aura-color-text) 55%, transparent) 0%, transparent 88%);
+    opacity: 0.9;
+  }
+  .aura-conv-split__orbit {
+    position: absolute;
+    inset: -12%;
+    pointer-events: none;
+  }
+  .aura-conv-split__orbit-ring {
+    position: absolute;
+    inset: 0;
+    border: 1px solid color-mix(in srgb, var(--aura-color-card) 18%, transparent);
+    border-radius: 50%;
+    animation: aura-conv-spin 18s linear infinite;
+  }
+  .aura-conv-split__orbit-ring--inner {
+    inset: 14%;
+    border-color: color-mix(in srgb, var(--aura-color-card) 10%, transparent);
+    animation-direction: reverse;
+    animation-duration: 24s;
+  }
+  .aura-conv-split__orbit-dot {
+    position: absolute;
+    top: 4%;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    margin-left: -5px;
+    border-radius: 50%;
+    background: var(--aura-color-card);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--aura-color-card) 90%, transparent);
+  }
+  @keyframes aura-conv-spin {
+    to { transform: rotate(360deg); }
+  }
+  .aura-conv-split__float {
+    position: absolute;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--aura-radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: color-mix(in srgb, var(--aura-color-card) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--aura-color-card) 28%, transparent);
+    backdrop-filter: blur(10px);
+    color: var(--aura-color-card);
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--aura-color-text) 18%, transparent);
+    animation: aura-conv-float 5s ease-in-out infinite;
+  }
+  .aura-conv-split__float svg { width: 1.125rem; height: 1.125rem; }
+  .aura-conv-split__float--tl { top: 6%; left: -4%; animation-delay: 0s; }
+  .aura-conv-split__float--br { bottom: 8%; right: -6%; animation-delay: 1.2s; }
+  @keyframes aura-conv-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .aura-conv-split__stat {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    border-radius: var(--aura-radius-xl);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: var(--aura-space-10) var(--aura-space-8) var(--aura-space-8);
+    color: var(--aura-color-card);
+    overflow: hidden;
+  }
+  .aura-conv-split__stat::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--aura-color-card) 65%, transparent), transparent);
+  }
+  .aura-conv-split__stat-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.375rem 0.875rem;
+    margin-bottom: var(--aura-space-6);
+    border-radius: var(--aura-radius-pill);
+    font-size: var(--aura-text-xs);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--aura-color-card) 95%, transparent);
+    background: color-mix(in srgb, var(--aura-color-card) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--aura-color-card) 22%, transparent);
+    backdrop-filter: blur(8px);
+  }
+  .aura-conv-split__stat-chip-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--aura-color-success);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--aura-color-success) 90%, transparent);
+    animation: aura-conv-blink 2s ease-in-out infinite;
+  }
+  @keyframes aura-conv-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+  .aura-conv-split__stat-value {
+    font-family: var(--aura-font-heading);
+    font-size: clamp(3.25rem, 8vw, 4.5rem);
+    font-weight: 700;
+    line-height: 0.95;
+    margin-bottom: var(--aura-space-3);
+    letter-spacing: -0.03em;
+    text-shadow: 0 8px 28px color-mix(in srgb, var(--aura-color-text) 28%, transparent);
+  }
+  .aura-conv-split__stat-label {
+    margin: 0 0 var(--aura-space-6);
+    font-size: var(--aura-text-lg);
+    line-height: 1.45;
+    font-weight: 500;
+    color: color-mix(in srgb, var(--aura-color-card) 92%, transparent);
+    max-width: 12rem;
+  }
+  .aura-conv-split__stat-track {
+    width: min(100%, 11rem);
+    height: 6px;
+    border-radius: var(--aura-radius-pill);
+    background: color-mix(in srgb, var(--aura-color-card) 16%, transparent);
+    overflow: hidden;
+    margin-bottom: var(--aura-space-5);
+  }
+  .aura-conv-split__stat-fill {
+    display: block;
+    width: 82%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--aura-color-card) 55%, transparent) 0%, var(--aura-color-card) 100%);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--aura-color-card) 45%, transparent);
+  }
+  .aura-conv-split__stat-spark {
+    width: min(100%, 10rem);
+    height: 2.25rem;
+    color: color-mix(in srgb, var(--aura-color-card) 75%, transparent);
+    opacity: 0.9;
+  }
+  .aura-conv-split__stat-spark svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  @media (max-width: 991px) {
+    .aura-conv-split__inner {
+      grid-template-columns: 1fr;
+      gap: var(--aura-space-8);
+    }
+    .aura-conv-split__visual {
+      min-height: auto;
+      padding: var(--aura-space-2) 0;
+    }
+    .aura-conv-split__frame {
+      max-width: 20rem;
+      margin: 0 auto;
+    }
+    .aura-conv-split__float--tl { left: 2%; }
+    .aura-conv-split__float--br { right: 2%; }
+  }
+  @media (max-width: 575px) {
+    .aura-conv-split {
+      padding: var(--aura-section-padding) var(--aura-space-4);
+    }
+    .aura-conv-split__frame { max-width: 100%; }
+    .aura-conv-split__stat { padding: var(--aura-space-8) var(--aura-space-6); }
+    .aura-conv-split__float { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .aura-conv-split__glow--primary,
+    .aura-conv-split__glow--secondary,
+    .aura-conv-split__orbit-ring,
+    .aura-conv-split__float,
+    .aura-conv-split__stat-chip-dot {
+      animation: none;
+    }
+  }
+  {% end_scope_css %}
+</style>
+{% end_require_css %}

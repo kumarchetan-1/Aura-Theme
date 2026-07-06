@@ -1,0 +1,317 @@
+[ {
+  "id" : "styles",
+  "name" : "styles",
+  "label" : "Styles",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "styles.background_color",
+    "name" : "background_color",
+    "label" : "Section Background",
+    "required" : false,
+    "locked" : false,
+    "inherited_value" : {
+      "property_value_paths" : {
+        "color" : "theme.global_colors.surfaces.section_dark.color"
+      }
+    },
+    "type" : "color",
+    "display_width" : null,
+    "default" : {
+      "color" : "#FFFFFF",
+      "opacity" : 100
+    }
+  }, {
+    "id" : "styles.featured_gradient_preset",
+    "name" : "featured_gradient_preset",
+    "label" : "Featured Plan Gradient",
+    "required" : false,
+    "locked" : false,
+    "display" : "select",
+    "choices" : [ [ "primary", "Primary" ], [ "secondary", "Secondary" ], [ "accent", "Accent" ], [ "golden", "Golden" ], [ "neon", "Neon" ], [ "rainbow", "Rainbow" ] ],
+    "multiple" : false,
+    "reordering_enabled" : true,
+    "preset" : null,
+    "type" : "choice",
+    "display_width" : null,
+    "default" : "primary"
+  } ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null
+}, {
+  "id" : "badge",
+  "name" : "badge",
+  "label" : "Section Badge",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : ""
+}, {
+  "id" : "badge_style",
+  "name" : "badge_style",
+  "label" : "Section Badge Style",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : null,
+    "controlling_field_path" : "badge",
+    "controlling_value_regex" : ".+",
+    "property" : null,
+    "operator" : "MATCHES_REGEX",
+    "access" : null
+  },
+  "display" : "select",
+  "choices" : [ [ "aura-badge--outline", "Outline" ], [ "aura-badge--gradient", "Gradient" ] ],
+  "multiple" : false,
+  "reordering_enabled" : true,
+  "preset" : null,
+  "type" : "choice",
+  "display_width" : null,
+  "default" : "aura-badge--outline"
+}, {
+  "id" : "featured_badge",
+  "name" : "featured_badge",
+  "label" : "Featured Badge Text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Most Popular"
+}, {
+  "id" : "heading",
+  "name" : "heading",
+  "label" : "Heading",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Simple, Transparent Pricing"
+}, {
+  "id" : "subheading",
+  "name" : "subheading",
+  "label" : "Subheading",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Choose the plan that fits your needs. All plans include the complete theme package."
+}, {
+  "id" : "plans",
+  "name" : "plans",
+  "label" : "Pricing Plans",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 4,
+    "sorting_label_field" : null,
+    "default" : 3
+  },
+  "children" : [ {
+    "id" : "plans.plan_name",
+    "name" : "plan_name",
+    "label" : "Plan Name",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Starter"
+  }, {
+    "id" : "plans.price",
+    "name" : "price",
+    "label" : "Price",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "$199"
+  }, {
+    "id" : "plans.period",
+    "name" : "period",
+    "label" : "Billing Period",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "one-time"
+  }, {
+    "id" : "plans.description",
+    "name" : "description",
+    "label" : "Description",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Perfect for small businesses and startups"
+  }, {
+    "id" : "plans.featured",
+    "name" : "featured",
+    "label" : "Featured Plan",
+    "required" : false,
+    "locked" : false,
+    "display" : "checkbox",
+    "type" : "boolean",
+    "display_width" : null,
+    "default" : false
+  }, {
+    "id" : "plans.features",
+    "name" : "features",
+    "label" : "Features",
+    "required" : false,
+    "locked" : false,
+    "occurrence" : {
+      "min" : 1,
+      "max" : 15,
+      "sorting_label_field" : null,
+      "default" : 8
+    },
+    "children" : [ {
+      "id" : "plans.features.text",
+      "name" : "text",
+      "label" : "Feature",
+      "required" : false,
+      "locked" : false,
+      "allow_new_line" : false,
+      "type" : "text",
+      "display_width" : null,
+      "default" : "Complete theme package"
+    } ],
+    "tab" : "CONTENT",
+    "expanded" : false,
+    "group_occurrence_meta" : null,
+    "type" : "group",
+    "display_width" : null
+  }, {
+    "id" : "plans.cta_text",
+    "name" : "cta_text",
+    "label" : "CTA Text",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Get Started"
+  }, {
+    "id" : "plans.cta_link",
+    "name" : "cta_link",
+    "label" : "CTA Link",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT" ],
+    "show_advanced_rel_options" : false,
+    "type" : "link",
+    "display_width" : null,
+    "default" : {
+      "url" : {
+        "type" : "EXTERNAL",
+        "href" : "/aura-pricing"
+      }
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "plan_name" : "Starter",
+    "price" : "$199",
+    "period" : "one-time",
+    "description" : "Perfect for small businesses and startups",
+    "featured" : false,
+    "cta_text" : "Get Started",
+    "features" : [ {
+      "text" : "Complete theme package"
+    }, {
+      "text" : "10+ page templates"
+    }, {
+      "text" : "30+ components"
+    }, {
+      "text" : "Basic customization"
+    }, {
+      "text" : "Documentation access"
+    }, {
+      "text" : "30-day support"
+    }, {
+      "text" : "Single site license"
+    }, {
+      "text" : "Email support"
+    } ]
+  }, {
+    "plan_name" : "Professional",
+    "price" : "$399",
+    "period" : "one-time",
+    "description" : "Ideal for growing businesses and agencies",
+    "featured" : true,
+    "cta_text" : "Get Started",
+    "features" : [ {
+      "text" : "Everything in Starter"
+    }, {
+      "text" : "20+ page templates"
+    }, {
+      "text" : "50 modules"
+    }, {
+      "text" : "Advanced customization"
+    }, {
+      "text" : "Priority support"
+    }, {
+      "text" : "1-year updates"
+    }, {
+      "text" : "Developer license"
+    }, {
+      "text" : "Up to 5 client sites"
+    }, {
+      "text" : "Slack support"
+    }, {
+      "text" : "Video tutorials"
+    } ]
+  }, {
+    "plan_name" : "Enterprise",
+    "price" : "$799",
+    "period" : "one-time",
+    "description" : "For large organizations with custom needs",
+    "featured" : false,
+    "cta_text" : "Contact Sales",
+    "cta_link" : {
+      "url" : {
+        "type" : "EXTERNAL",
+        "href" : "/aura-contact"
+      }
+    },
+    "features" : [ {
+      "text" : "Everything in Professional"
+    }, {
+      "text" : "Unlimited page templates"
+    }, {
+      "text" : "Custom components"
+    }, {
+      "text" : "White-label options"
+    }, {
+      "text" : "Dedicated support manager"
+    }, {
+      "text" : "Lifetime updates"
+    }, {
+      "text" : "Multi-site license"
+    }, {
+      "text" : "Unlimited client sites"
+    }, {
+      "text" : "Custom development (10hrs)"
+    }, {
+      "text" : "Priority feature requests"
+    }, {
+      "text" : "Training sessions"
+    } ]
+  } ]
+} ]

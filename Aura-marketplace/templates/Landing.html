@@ -1,0 +1,95 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  label: Landing Page
+  screenshotPath: ../images/aura-previews/templates/landing.png
+-->
+{% extends './layouts/base.html' %}
+{% import '../helpers/aura-page-footer-cta.html' as aura_page_footer %}
+{% block body %}
+{{ require_css(get_asset_url('../css/aura-landing-sections.css')) }}
+<main id="main-content" class="body-container-wrapper">
+  {% dnd_area 'landing-main', label='Landing' %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-hero.module',
+        badge='Limited Time Offer - 40% Off',
+        heading='Transform Your Website with Our Premium HubSpot Theme',
+        highlight_text='',
+        subheading='Build stunning, conversion-focused websites in minutes. No coding required.',
+        buttons=[
+          { 'text': 'Get Started Now', 'style': 'aura-btn--gradient-primary', 'link': { 'url': { 'href': '/aura-pricing' } } },
+          { 'text': 'View Features', 'style': 'aura-btn--outline', 'link': { 'url': { 'href': '/aura-features' } } }
+        ],
+        trust_items=[
+          { 'text': '30-Day Money Back' },
+          { 'text': 'Lifetime Updates' },
+          { 'text': 'Premium Support' }
+        ],
+        styles={
+          'layout': 'centered',
+          'background_treatment': 'gradient-primary',
+          'background_color': { 'color': theme.global_colors.surfaces.background.color, 'opacity': 100 },
+          'padding_top': 128,
+          'padding_bottom': 80
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-stats.module',
+        items=[
+          { 'value': '2500', 'suffix': '+', 'stat_label': 'Active Users' },
+          { 'value': '4.9', 'suffix': '/5', 'stat_label': 'Average Rating' },
+          { 'value': '50', 'suffix': '+', 'stat_label': 'Components' },
+          { 'value': '24/7', 'suffix': '', 'stat_label': 'Support' }
+        ],
+        styles={
+          'variant': 'gradient_text',
+          'background_color': { 'color': theme.global_colors.surfaces.section_dark.color, 'opacity': 100 },
+          'accent_color': { 'color': theme.primary_color.color, 'opacity': 100 }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-feature-grid.module',
+        badge='Why Choose Us',
+        badge_style='aura-badge--outline',
+        heading='Everything You Need to Succeed',
+        subheading='Packed with powerful features designed to help you build better websites faster',
+        features=[
+          { 'icon_type': 'zap', 'title': 'Lightning Fast', 'description': 'Optimized for performance with blazing fast load times', 'accent': 'aura-gradient-primary' },
+          { 'icon_type': 'chart', 'title': 'Conversion Optimized', 'description': 'Built to convert visitors into customers', 'accent': 'aura-gradient-primary' },
+          { 'icon_type': 'users', 'title': 'Easy to Use', 'description': 'Intuitive interface that anyone can master', 'accent': 'aura-gradient-primary' },
+          { 'icon_type': 'award', 'title': 'Premium Quality', 'description': 'Professional design that stands out', 'accent': 'aura-gradient-primary' },
+          { 'icon_type': 'star', 'title': 'Highly Rated', 'description': 'Loved by thousands of satisfied customers', 'accent': 'aura-gradient-primary' },
+          { 'icon_type': 'check', 'title': 'Regular Updates', 'description': 'Continuous improvements and new features', 'accent': 'aura-gradient-primary' }
+        ],
+        styles={
+          'columns': '3',
+          'card_alignment': 'left',
+          'background_color': { 'color': theme.global_colors.surfaces.background.color, 'opacity': 100 }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-lead-capture.module',
+        privacy_text='<p>By signing up, you agree to our Terms of Service and Privacy Policy</p>',
+        styles={ 'background_color': { 'color': theme.global_colors.surfaces.section_dark.color, 'opacity': 100 } }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {{ aura_page_footer.aura_page_footer_cta_dnd(
+      'Launch Your Next Campaign',
+      'Aura landing templates help you convert visitors with polished, on-brand sections.',
+      'View Pricing',
+      '/aura-pricing',
+      'Contact Sales',
+      '/aura-contact'
+    ) }}
+
+  {% end_dnd_area %}
+</main>
+{% endblock body %}

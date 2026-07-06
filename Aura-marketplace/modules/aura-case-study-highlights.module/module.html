@@ -1,0 +1,84 @@
+{% from '../../helpers/aura-bg.html' import aura_section_background %}
+<section class="aura-cs-highlights" aria-labelledby="aura-cs-highlights-heading-{{ name }}">
+  <div class="aura-cs-highlights__inner">
+    {% if module.heading %}
+      <h2 id="aura-cs-highlights-heading-{{ name }}" class="aura-cs-highlights__title">{{ module.heading }}</h2>
+    {% endif %}
+    {% if module.highlights %}
+      <div class="aura-cs-highlights__list">
+        {% for item in module.highlights %}
+          <article class="aura-cs-highlights__card aura-card-preset">
+            <div class="aura-cs-highlights__icon {{ item.accent }}" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            </div>
+            <div>
+              <h3>{{ item.highlight_title }}</h3>
+              {% if item.highlight_description %}<p>{{ item.highlight_description }}</p>{% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% require_css %}
+<style>
+  {% scope_css %}
+  .aura-cs-highlights {
+    background: {{ aura_section_background(module.styles, theme.global_colors.surfaces.background.color) }};
+    padding: 96px var(--aura-space-6);
+  }
+  .aura-cs-highlights__inner {
+    max-width: 56rem;
+    margin: 0 auto;
+  }
+  .aura-cs-highlights__title {
+    font-family: var(--aura-font-heading);
+    font-size: var(--aura-text-3xl);
+    color: var(--aura-color-text);
+    text-align: center;
+    margin: 0 0 var(--aura-space-12);
+  }
+  .aura-cs-highlights__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--aura-space-6);
+  }
+  .aura-cs-highlights__card {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--aura-space-4);
+    margin: 0;
+  }
+  .aura-cs-highlights__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--aura-radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--aura-color-card);
+    flex-shrink: 0;
+  }
+  .aura-cs-highlights__icon svg {
+    width: 24px;
+    height: 24px;
+  }
+  .aura-cs-highlights__card h3 {
+    font-family: var(--aura-font-heading);
+    font-size: var(--aura-text-xl);
+    color: var(--aura-color-text);
+    margin: 0 0 var(--aura-space-3);
+  }
+  .aura-cs-highlights__card p {
+    color: var(--aura-color-text-secondary);
+    line-height: 1.7;
+    margin: 0;
+  }
+  @media (max-width: 575px) {
+    .aura-cs-highlights { padding: 64px var(--aura-space-4); }
+  }
+  {% end_scope_css %}
+</style>
+{% end_require_css %}

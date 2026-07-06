@@ -1,0 +1,150 @@
+{% from '../../helpers/aura-bg.html' import aura_section_background %}
+{% set faq_columns = module.styles.columns|default('1') %}
+<section class="aura-faq aura-faq--cols-{{ faq_columns }}" aria-labelledby="aura-faq-heading-{{ name }}">
+  <div class="aura-faq__inner">
+    <header class="aura-faq__header">
+      {% if module.badge %}<span class="aura-badge {{ module.badge_style|default('aura-badge--outline') }} aura-faq__badge">{{ module.badge }}</span>{% endif %}
+      <h2 id="aura-faq-heading-{{ name }}">{{ module.heading }}</h2>
+      {% if module.subheading %}<p>{{ module.subheading }}</p>{% endif %}
+    </header>
+    <div class="aura-faq__list">
+      {% for item in module.faqs %}
+        <details class="aura-faq-item"{% if loop.first and faq_columns == '1' %} open{% endif %}>
+          <summary class="aura-faq-item__trigger">
+            <span class="aura-faq-item__question">{{ item.question }}</span>
+            <span class="aura-faq-item__toggle" aria-hidden="true">
+              <svg class="aura-faq-item__icon aura-faq-item__icon--plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <svg class="aura-faq-item__icon aura-faq-item__icon--minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </span>
+          </summary>
+          <div class="aura-faq-item__answer">{{ item.answer }}</div>
+        </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% require_css %}
+<style>
+  {% scope_css %}
+  .aura-faq {
+    padding: var(--aura-section-padding) var(--aura-space-6);
+    background: {{ aura_section_background(module.styles, theme.global_colors.surfaces.background.color) }};
+  }
+  .aura-faq__inner {
+    max-width: var(--aura-container-lg);
+    margin: 0 auto;
+  }
+  .aura-faq--cols-2 .aura-faq__inner {
+    max-width: 56rem;
+  }
+  .aura-faq__header {
+    text-align: center;
+    margin-bottom: var(--aura-space-12);
+  }
+  .aura-faq__badge {
+    display: inline-block;
+    margin-bottom: var(--aura-space-6);
+  }
+  .aura-faq__header h2 {
+    font-family: var(--aura-font-heading);
+    font-size: var(--aura-text-4xl);
+    color: var(--aura-color-text);
+    margin: 0 0 var(--aura-space-4);
+  }
+  .aura-faq__header p {
+    color: var(--aura-color-text-secondary);
+    font-size: var(--aura-text-xl);
+    line-height: 1.7;
+    margin: 0 auto;
+    max-width: 48rem;
+  }
+  .aura-faq--cols-2 .aura-faq__header p {
+    font-size: var(--aura-text-lg);
+  }
+  .aura-faq__list {
+    display: grid;
+    gap: var(--aura-space-4);
+  }
+  .aura-faq--cols-1 .aura-faq__list {
+    grid-template-columns: 1fr;
+  }
+  .aura-faq--cols-2 .aura-faq__list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--aura-space-6);
+  }
+  .aura-faq-item {
+    background: var(--aura-color-card);
+    border: 1px solid var(--aura-color-border);
+    border-radius: var(--aura-radius-lg);
+    overflow: hidden;
+    height: fit-content;
+  }
+  .aura-faq-item__trigger {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--aura-space-4);
+    width: 100%;
+    padding: var(--aura-space-6);
+    text-align: left;
+    transition: background-color 0.2s ease;
+  }
+  .aura-faq-item__trigger::-webkit-details-marker { display: none; }
+  .aura-faq-item__trigger:hover { background: var(--aura-color-surface); }
+  .aura-faq-item__question {
+    font-family: var(--aura-font-body);
+    font-size: var(--aura-text-lg);
+    font-weight: 600;
+    color: var(--aura-color-text);
+    line-height: 1.4;
+  }
+  .aura-faq--cols-2 .aura-faq-item__question {
+    font-size: var(--aura-text-base);
+    padding-right: var(--aura-space-2);
+  }
+  .aura-faq-item__toggle {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--aura-color-primary) 10%, transparent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--aura-color-primary);
+  }
+  .aura-faq--cols-2 .aura-faq-item__toggle {
+    width: 28px;
+    height: 28px;
+  }
+  .aura-faq-item__icon {
+    width: 20px;
+    height: 20px;
+  }
+  .aura-faq--cols-2 .aura-faq-item__icon {
+    width: 16px;
+    height: 16px;
+  }
+  .aura-faq-item__icon--minus { display: none; }
+  .aura-faq-item[open] .aura-faq-item__icon--plus { display: none; }
+  .aura-faq-item[open] .aura-faq-item__icon--minus { display: block; }
+  .aura-faq-item__answer {
+    color: var(--aura-color-text-secondary);
+    line-height: 1.7;
+    padding: 0 var(--aura-space-6) var(--aura-space-6);
+    font-size: var(--aura-text-base);
+  }
+  .aura-faq-item__answer p:last-child { margin-bottom: 0; }
+
+  @media (max-width: 767px) {
+    .aura-faq--cols-2 .aura-faq__list { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 575px) {
+    .aura-faq { padding: var(--aura-section-padding) var(--aura-space-4); }
+  }
+  {% end_scope_css %}
+</style>
+{% end_require_css %}

@@ -1,0 +1,156 @@
+{% from '../../helpers/aura-bg.html' import aura_section_background %}
+{% from '../../helpers/aura-icon.html' import aura_icon %}
+<section class="aura-services-grid"{% if module.heading %} aria-labelledby="aura-services-grid-heading-{{ name }}"{% else %} aria-label="Services"{% endif %}>
+  <div class="aura-services-grid__inner">
+    {% if module.heading or module.subheading %}
+      <header class="aura-services-grid__header">
+        {% if module.heading %}<h2 id="aura-services-grid-heading-{{ name }}">{{ module.heading }}</h2>{% endif %}
+        {% if module.subheading %}<p>{{ module.subheading }}</p>{% endif %}
+      </header>
+    {% endif %}
+    {% if module.services %}
+      <div class="aura-services-grid__grid">
+        {% for service in module.services %}
+          <article class="aura-services-grid__card aura-card-preset aura-card-preset--hover">
+            <div class="aura-services-grid__icon {{ service.accent|default('aura-gradient-primary') }}" aria-hidden="true">
+              {{ aura_icon(service.icon_type) }}
+            </div>
+            <h3>{{ service.title }}</h3>
+            {% if service.description %}<p class="aura-services-grid__desc">{{ service.description }}</p>{% endif %}
+            {% if service.features %}
+              <ul class="aura-services-grid__features">
+                {% for f in service.features %}
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <span>{{ f.text }}</span>
+                  </li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+            {% if service.cta_text %}
+              {% set href = service.cta_link.url.href %}
+              {% if service.cta_link.url.type is equalto "CONTENT" and service.cta_link.url.content_id %}
+                {% set href = content_by_id(service.cta_link.url.content_id).absolute_url %}
+              {% endif %}
+              <a href="{{ href|escape_url }}" class="aura-btn aura-btn--outline aura-services-grid__cta">
+                {{ service.cta_text }}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% require_css %}
+<style>
+  {% scope_css %}
+  .aura-services-grid {
+    padding: var(--aura-section-padding) var(--aura-space-6);
+    background: {{ aura_section_background(module.styles, theme.global_colors.surfaces.background.color) }};
+  }
+  .aura-services-grid__inner {
+    max-width: var(--aura-container-lg);
+    margin: 0 auto;
+  }
+  .aura-services-grid__header {
+    text-align: center;
+    max-width: 48rem;
+    margin: 0 auto var(--aura-space-12);
+  }
+  .aura-services-grid__header h2 {
+    font-family: var(--aura-font-heading);
+    font-size: var(--aura-text-4xl);
+    color: var(--aura-color-text);
+    margin: 0 0 var(--aura-space-6);
+  }
+  .aura-services-grid__header p {
+    margin: 0;
+    font-size: var(--aura-text-xl);
+    color: var(--aura-color-text-secondary);
+    line-height: 1.7;
+  }
+  .aura-services-grid__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--aura-space-8);
+  }
+  .aura-services-grid__card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .aura-services-grid__card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--aura-shadow-floating);
+  }
+  .aura-services-grid__icon {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--aura-radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--aura-color-card);
+    margin-bottom: var(--aura-space-6);
+  }
+  .aura-services-grid__icon svg { width: 28px; height: 28px; }
+  .aura-services-grid__card h3 {
+    font-family: var(--aura-font-heading);
+    font-size: var(--aura-text-xl);
+    color: var(--aura-color-text);
+    margin: 0 0 var(--aura-space-4);
+  }
+  .aura-services-grid__desc {
+    color: var(--aura-color-text-secondary);
+    line-height: 1.7;
+    margin: 0 0 var(--aura-space-6);
+  }
+  .aura-services-grid__features {
+    list-style: none;
+    margin: 0 0 var(--aura-space-6);
+    padding: 0;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--aura-space-3);
+  }
+  .aura-services-grid__features li {
+    display: flex;
+    align-items: center;
+    gap: var(--aura-space-2);
+    color: var(--aura-color-text-secondary);
+    font-size: var(--aura-text-sm);
+    line-height: 1.5;
+  }
+  .aura-services-grid__features li svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    color: var(--aura-color-success);
+  }
+  .aura-services-grid__cta {
+    width: 100%;
+    margin-top: auto;
+  }
+  .aura-services-grid__cta svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  @media (max-width: 991px) {
+    .aura-services-grid__grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 575px) {
+    .aura-services-grid {
+      padding: var(--aura-section-padding) var(--aura-space-4);
+    }
+    .aura-services-grid__grid { grid-template-columns: 1fr; }
+  }
+  {% end_scope_css %}
+</style>
+{% end_require_css %}

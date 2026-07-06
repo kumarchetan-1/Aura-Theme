@@ -1,0 +1,31 @@
+<!--
+  templateType: none
+  label: Aura link macros
+  isAvailableForNewContent: false
+-->
+{%- macro aura_link_href(link_field) -%}
+  {%- if link_field and link_field.url -%}
+    {%- if link_field.url.type is equalto "EMAIL_ADDRESS" -%}
+      mailto:{{ link_field.url.href }}
+    {%- elif link_field.url.href -%}
+      {{ link_field.url.href }}
+    {%- endif -%}
+  {%- endif -%}
+{%- endmacro -%}
+
+{%- macro aura_footer_item_href(item) -%}
+  {%- if item.target_url and item.target_url.url -%}
+    {{ aura_link_href(item.target_url) }}
+  {%- elif item.page_link and item.page_link.url -%}
+    {{ aura_link_href(item.page_link) }}
+  {%- elif item.link and item.link.url -%}
+    {{ aura_link_href(item.link) }}
+  {%- endif -%}
+{%- endmacro -%}
+
+{%- macro aura_footer_item_opens_new_tab(item) -%}
+  {%- if item.target_url and item.target_url.url and item.target_url.open_in_new_tab -%}true
+  {%- elif item.page_link and item.page_link.url and item.page_link.open_in_new_tab -%}true
+  {%- elif item.link and item.link.url and item.link.open_in_new_tab -%}true
+  {%- endif -%}
+{%- endmacro -%}

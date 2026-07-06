@@ -1,0 +1,30 @@
+<!--
+  templateType: membership_register_page
+  isAvailableForNewContent: true
+  label: Membership Register
+  screenshotPath: ../../images/aura-previews/templates/system-search.png
+-->
+{% extends '../layouts/base.html' %}
+{% set pageTitle = 'Create your account' %}
+{% block body %}
+{{ require_css(get_asset_url('../../css/aura-system-pages.css')) }}
+<main id="main-content" class="body-container-wrapper aura-system-page aura-system-page--flush">
+  {% module 'aura_system_split_register'
+    path='../../modules/aura-system-split.module',
+    variant='register',
+    badge='Welcome',
+    heading='Set up your member account',
+    subheading='Create a password to access the private content you have been granted.',
+    sidebar_note='<p>You received access because your email was added to an approved list. Choose a strong password you have not used elsewhere.</p>',
+    benefits=[
+      { 'description': 'Secure access to member-only pages and downloads' },
+      { 'description': 'One account for all private content on this site' },
+      { 'description': 'Reset your password anytime from the login page' }
+    ],
+    form_heading='Create account',
+    footer_text='Already have an account?',
+    footer_link_text='Sign in',
+    footer_link={ 'url': { 'href': '/_hcms/mem/login' } }
+  %}
+</main>
+{% endblock body %}

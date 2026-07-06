@@ -1,0 +1,921 @@
+{% from '../../helpers/aura-bg.html' import aura_section_background %}
+{% from '../../helpers/aura-icon.html' import aura_doc_icon %}
+{% from '../../helpers/aura-documentation-articles.html' import aura_documentation_articles %}
+{% from '../../helpers/aura-hero-backdrop.html' import aura_hero_backdrop %}
+{{ require_css(get_asset_url('../../css/aura-hero-backdrops.css')) }}
+{% set bg_treatment = module.styles.background_treatment|default('mesh-light') %}
+{% set bg_image = module.styles.background_image %}
+{% set image_overlay = module.styles.image_overlay|default('gradient') %}
+
+{% set doc_id = 'aura-doc-' ~ name %}
+{% set badge = module.badge|default('Aura Theme v1.0', true) %}
+{% set heading = module.heading|default('Aura Theme', true) %}
+{% set highlight = module.highlight_text|default('Documentation', true) %}
+{% set lead = module.lead|default('Welcome to the Aura Theme Learning Center. These docs cover installation, customization, modules, templates, and everything you need to launch a polished HubSpot CMS website.', true) %}
+{% set gs_heading = module.getting_started_heading|default('Getting started', true) %}
+{% set topics_heading = module.topics_heading|default('Popular topics', true) %}
+{% set quick_heading = module.quick_links_heading|default('More resources', true) %}
+{% set footer_note = module.footer_note|default('Use the sidebar to jump to a topic, or browse the cards below. Every section includes step-by-step instructions for marketers — no code required.', true) %}
+{% set has_sidebar = module.sidebar_links and module.sidebar_links|length > 0 %}
+{% set has_gs = module.getting_started and module.getting_started|length > 0 %}
+{% set has_topics = module.topic_cards and module.topic_cards|length > 0 %}
+{% set has_quick = module.quick_links and module.quick_links|length > 0 %}
+{% set has_sections = module.sections and module.sections|length > 0 %}
+
+<section class="aura-docs-hub aura-docs-hub--treatment-{{ bg_treatment }}" data-aura-documentation id="{{ doc_id }}">
+  {{ aura_hero_backdrop(bg_treatment, bg_image, image_overlay) }}
+  <div class="aura-docs-hub__progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Reading progress" aria-hidden="true"><span></span></div>
+  <div class="aura-docs-hub__shell">
+    {% if module.show_sidebar != false %}
+      <aside class="aura-docs-hub__sidebar" aria-label="Documentation navigation">
+        <div class="aura-docs-hub__search">
+          <label class="aura-docs-hub__search-label" for="{{ doc_id }}-search">Search documentation</label>
+          <input id="{{ doc_id }}-search" type="search" class="aura-docs-hub__search-input" placeholder="Search topics, modules, templates…" data-aura-doc-search autocomplete="off" />
+        </div>
+        <nav class="aura-docs-hub__nav">
+          {% if has_sidebar %}
+            <ul>
+              {% for link in module.sidebar_links %}
+                <li><a href="#{{ doc_id }}-{{ link.anchor_id }}">{{ link.label }}</a></li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <ul>
+              <li><a href="#{{ doc_id }}-introduction">Welcome</a></li>
+              <li><a href="#{{ doc_id }}-installation">Installation</a></li>
+              <li><a href="#{{ doc_id }}-theme-settings">Theme settings</a></li>
+              <li><a href="#{{ doc_id }}-header-footer">Header &amp; footer</a></li>
+              <li><a href="#{{ doc_id }}-page-templates">Page templates</a></li>
+              <li><a href="#{{ doc_id }}-modules">Modules</a></li>
+              <li><a href="#{{ doc_id }}-sections">Drag-and-drop sections</a></li>
+              <li><a href="#{{ doc_id }}-blog">Blog</a></li>
+              <li><a href="#{{ doc_id }}-forms">Forms</a></li>
+              <li><a href="#{{ doc_id }}-tables">Tables</a></li>
+              <li><a href="#{{ doc_id }}-style-guide">Style guide</a></li>
+              <li><a href="#{{ doc_id }}-troubleshooting">Troubleshooting</a></li>
+              <li><a href="#{{ doc_id }}-support">Support</a></li>
+            </ul>
+          {% endif %}
+        </nav>
+      </aside>
+    {% endif %}
+
+    <div class="aura-docs-hub__main">
+      <header class="aura-docs-hub__hero" id="{{ doc_id }}-introduction">
+        {% if badge %}<span class="aura-badge aura-badge--gradient">{{ badge }}</span>{% endif %}
+        <h1 class="aura-docs-hub__title">{{ heading }} <span class="aura-gradient-text">{{ highlight }}</span></h1>
+        <p class="aura-docs-hub__lead">{{ lead }}</p>
+        {% if module.author_note %}
+          <div class="aura-docs-hub__author">{{ module.author_note }}</div>
+        {% else %}
+          <p class="aura-docs-hub__author">Built by <strong>Chetan Kumar</strong> · MIT licensed · 23+ templates · 50 modules · 18 DnD sections</p>
+        {% endif %}
+        <div class="aura-docs-hub__hero-stats" aria-label="Theme at a glance">
+          <div class="aura-docs-hub__hero-stat"><strong>50</strong><span>Modules</span></div>
+          <div class="aura-docs-hub__hero-stat"><strong>23+</strong><span>Templates</span></div>
+          <div class="aura-docs-hub__hero-stat"><strong>18</strong><span>Sections</span></div>
+          <div class="aura-docs-hub__hero-stat"><strong>767px</strong><span>Mobile BP</span></div>
+        </div>
+      </header>
+
+      <section class="aura-docs-hub__start" aria-labelledby="{{ doc_id }}-gs-heading">
+        <h2 id="{{ doc_id }}-gs-heading">{{ gs_heading }}</h2>
+        <div class="aura-docs-hub__start-grid">
+          {% if has_gs %}
+            {% for item in module.getting_started %}
+              <a href="#{{ doc_id }}-{{ item.anchor_id }}" class="aura-docs-hub__start-card">
+                <h3>{{ item.title }}</h3>
+                <p>{{ item.description }}</p>
+              </a>
+            {% endfor %}
+          {% else %}
+            <a href="#{{ doc_id }}-theme-settings" class="aura-docs-hub__start-card">
+              <h3>Theme settings</h3>
+              <p>Change colors, fonts, spacing, buttons, cards, forms, and tables from one global panel.</p>
+            </a>
+            <a href="#{{ doc_id }}-header-footer" class="aura-docs-hub__start-card">
+              <h3>Header &amp; footer</h3>
+              <p>Configure your site logo, navigation menu, CTAs, social links, and footer columns.</p>
+            </a>
+            <a href="#{{ doc_id }}-installation" class="aura-docs-hub__start-card">
+              <h3>Installation</h3>
+              <p>Activate Aura Theme, assign templates, and publish your first page in minutes.</p>
+            </a>
+          {% endif %}
+        </div>
+      </section>
+
+      <section class="aura-docs-hub__topics" aria-labelledby="{{ doc_id }}-topics-heading">
+        <h2 id="{{ doc_id }}-topics-heading">{{ topics_heading }}</h2>
+        <div class="aura-docs-hub__cards">
+          {% if has_topics %}
+            {% for card in module.topic_cards %}
+              {% set card_gradient = ['aura-gradient-primary', 'aura-gradient-secondary', 'aura-gradient-accent'][loop.index0 % 3] %}
+              <a href="#{{ doc_id }}-{{ card.anchor_id }}" class="aura-docs-hub__card aura-card-preset aura-card-preset--hover">
+                <div class="aura-docs-hub__card-icon {{ card_gradient }}">{{ aura_doc_icon(card.icon_type) }}</div>
+                <h3>{{ card.title }}</h3>
+                <p>{{ card.description }}</p>
+              </a>
+            {% endfor %}
+          {% else %}
+            <a href="#{{ doc_id }}-installation" class="aura-docs-hub__card aura-card-preset aura-card-preset--hover">
+              <div class="aura-docs-hub__card-icon aura-gradient-primary">{{ aura_doc_icon('rocket') }}</div>
+              <h3>Getting started</h3>
+              <p>Install Aura, set it as your active theme, and assign page &amp; blog templates.</p>
+            </a>
+            <a href="#{{ doc_id }}-theme-settings" class="aura-docs-hub__card aura-card-preset aura-card-preset--hover">
+              <div class="aura-docs-hub__card-icon aura-gradient-secondary">{{ aura_doc_icon('settings') }}</div>
+              <h3>Theme settings</h3>
+              <p>Global colors, typography (Sora + Inter), layout width, and component tokens.</p>
+            </a>
+            <a href="#{{ doc_id }}-header-footer" class="aura-docs-hub__card aura-card-preset aura-card-preset--hover">
+              <div class="aura-docs-hub__card-icon aura-gradient-primary">{{ aura_doc_icon('header') }}</div>
+              <h3>Header</h3>
+              <p>Sticky navigation, logo, menu links, utility link, and dual CTA buttons.</p>
+            </a>
+            <a href="#{{ doc_id }}-header-footer" class="aura-docs-hub__card aura-card-preset aura-card-preset--hover">
+              <div class="aura-docs-hub__card-icon aura-gradient-accent">{{ aura_doc_icon('footer') }}</div>
+              <h3>Footer</h3>
+              <p>Social icons, link columns, newsletter area, and copyright text.</p>
+            </a>
+            <a href="#{{ doc_id }}-blog" class="aura-docs-hub__card aura-card-preset aura-card-preset--hover">
+              <div class="aura-docs-hub__card-icon aura-gradient-secondary">{{ aura_doc_icon('blog') }}</div>
+              <h3>Blog setup</h3>
+              <p>Listing with live tag filters, featured post, and styled blog post template.</p>
+            </a>
+            <a href="#{{ doc_id }}-modules" class="aura-docs-hub__card aura-card-preset aura-card-preset--hover">
+              <div class="aura-docs-hub__card-icon aura-gradient-primary">{{ aura_doc_icon('modules') }}</div>
+              <h3>Modules</h3>
+              <p>50 custom aura-* modules — hero, stats, pricing, FAQ, team, testimonials, and more.</p>
+            </a>
+            <a href="#{{ doc_id }}-sections" class="aura-docs-hub__card aura-card-preset aura-card-preset--hover">
+              <div class="aura-docs-hub__card-icon aura-gradient-accent">{{ aura_doc_icon('sections') }}</div>
+              <h3>Sections</h3>
+              <p>18 drag-and-drop sections for composing pages visually in the editor.</p>
+            </a>
+            <a href="#{{ doc_id }}-page-templates" class="aura-docs-hub__card aura-card-preset aura-card-preset--hover">
+              <div class="aura-docs-hub__card-icon aura-gradient-secondary">{{ aura_doc_icon('templates') }}</div>
+              <h3>Page templates</h3>
+              <p>Home, About, Pricing, Contact, FAQ, Landing, Case Study, and system pages.</p>
+            </a>
+            <a href="#{{ doc_id }}-forms" class="aura-docs-hub__card aura-card-preset aura-card-preset--hover">
+              <div class="aura-docs-hub__card-icon aura-gradient-primary">{{ aura_doc_icon('forms') }}</div>
+              <h3>Forms</h3>
+              <p>Styled HubSpot forms — legacy and new form editor — on Contact and Landing pages.</p>
+            </a>
+            <a href="#{{ doc_id }}-style-guide" class="aura-docs-hub__card aura-card-preset aura-card-preset--hover">
+              <div class="aura-docs-hub__card-icon aura-gradient-accent">{{ aura_doc_icon('palette') }}</div>
+              <h3>Style guide</h3>
+              <p>Live reference for colors, buttons, badges, cards, typography, and alerts.</p>
+            </a>
+            <a href="#{{ doc_id }}-troubleshooting" class="aura-docs-hub__card aura-card-preset aura-card-preset--hover">
+              <div class="aura-docs-hub__card-icon aura-gradient-secondary">{{ aura_doc_icon('faq') }}</div>
+              <h3>Troubleshooting</h3>
+              <p>Fixes for theme settings, blog tags, form styling, and mobile preview issues.</p>
+            </a>
+            <a href="#{{ doc_id }}-support" class="aura-docs-hub__card aura-card-preset aura-card-preset--hover">
+              <div class="aura-docs-hub__card-icon aura-gradient-primary">{{ aura_doc_icon('support') }}</div>
+              <h3>Support</h3>
+              <p>Contact Chetan Kumar for help with setup, customization, or licensing.</p>
+            </a>
+          {% endif %}
+        </div>
+      </section>
+
+      <section class="aura-docs-hub__quick" aria-labelledby="{{ doc_id }}-quick-heading">
+        <h2 id="{{ doc_id }}-quick-heading">{{ quick_heading }}</h2>
+        <div class="aura-docs-hub__quick-grid">
+          {% if has_quick %}
+            {% for item in module.quick_links %}
+              <a href="#{{ doc_id }}-{{ item.anchor_id }}" class="aura-docs-hub__quick-card">
+                <h3>{{ item.title }}</h3>
+                <p>{{ item.description }}</p>
+              </a>
+            {% endfor %}
+          {% else %}
+            <a href="#{{ doc_id }}-modules" class="aura-docs-hub__quick-card">
+              <h3>Buttons &amp; CTAs</h3>
+              <p>Primary, secondary, outline, and gradient button styles with global radius control.</p>
+            </a>
+            <a href="#{{ doc_id }}-page-templates" class="aura-docs-hub__quick-card">
+              <h3>Responsive layouts</h3>
+              <p>Mobile-first breakpoints at 767px with sticky header and touch-friendly navigation.</p>
+            </a>
+            <a href="#{{ doc_id }}-style-guide" class="aura-docs-hub__quick-card">
+              <h3>Design tokens</h3>
+              <p>CSS variables for colors, spacing, shadows, and typography tied to theme settings.</p>
+            </a>
+          {% endif %}
+        </div>
+        {% if footer_note %}<p class="aura-docs-hub__note">{{ footer_note }}</p>{% endif %}
+      </section>
+
+      <div class="aura-docs-hub__articles">
+        {% if has_sections %}
+          {% for section in module.sections %}
+            <article class="aura-docs-hub__article" id="{{ doc_id }}-{{ section.section_id }}">
+              {% if section.heading %}<h2>{{ section.heading }}</h2>{% endif %}
+              {% if section.content %}{{ section.content }}{% endif %}
+            </article>
+          {% endfor %}
+        {% else %}
+          {{ aura_documentation_articles(doc_id, module.troubleshooting_items) }}
+        {% endif %}
+      </div>
+
+      <footer class="aura-docs-hub__footer">
+        {% if module.footer_content %}
+          {{ module.footer_content }}
+        {% else %}
+          <p>© 2026 Chetan Kumar. Aura Theme documentation. Licensed under MIT.</p>
+          <p>Version 1.0.0 · Last updated June 2026</p>
+        {% endif %}
+      </footer>
+    </div>
+  </div>
+</section>
+
+{% require_css %}
+<style>
+  {% scope_css %}
+  .aura-docs-hub {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: var(--aura-section-padding) var(--aura-space-6) var(--aura-space-16);
+    background: {{ aura_section_background(module.styles, theme.global_colors.surfaces.background.color) }};
+  }
+  .aura-docs-hub__shell {
+    position: relative;
+    z-index: 1;
+  }
+  .aura-docs-hub__progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    margin: 0;
+    height: 8px;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--aura-color-primary) 8%, transparent) 0%,
+      color-mix(in srgb, var(--aura-color-primary) 18%, transparent) 100%
+    );
+    border-bottom: 1px solid color-mix(in srgb, var(--aura-color-primary) 22%, transparent);
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--aura-color-primary) 12%, transparent);
+    z-index: 1001;
+    pointer-events: none;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-100%);
+    transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease;
+  }
+  .aura-docs-hub__progress.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  .aura-docs-hub__progress span {
+    display: block;
+    position: relative;
+    height: 100%;
+    width: 0;
+    min-width: 0;
+    background: linear-gradient(90deg, var(--aura-color-primary) 0%, var(--aura-color-accent) 55%, var(--aura-color-brand-accent-7) 100%);
+    border-radius: 0 4px 4px 0;
+    box-shadow:
+      0 0 14px color-mix(in srgb, var(--aura-color-primary) 55%, transparent),
+      0 0 4px color-mix(in srgb, var(--aura-color-danger) 35%, transparent),
+      inset 0 1px 0 color-mix(in srgb, var(--aura-color-card) 35%, transparent);
+    transition: width 0.2s ease-out;
+  }
+  .aura-docs-hub__progress span::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 28px;
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--aura-color-card) 45%, transparent));
+    pointer-events: none;
+  }
+  .aura-docs-hub__search {
+    margin-bottom: var(--aura-space-6);
+  }
+  .aura-docs-hub__search-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+  .aura-docs-hub__search-input {
+    width: 100%;
+    padding: 0.625rem 0.875rem 0.625rem 2.25rem;
+    border: 1px solid var(--aura-color-border);
+    border-radius: var(--aura-radius-md);
+    background: var(--aura-color-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2378716c' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='M11 11l3 3'/%3E%3C/svg%3E") no-repeat 0.75rem center;
+    font-family: var(--aura-font-body);
+    font-size: 0.875rem;
+    color: var(--aura-color-text);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .aura-docs-hub__search-input:focus {
+    outline: none;
+    border-color: var(--aura-color-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--aura-color-primary) 15%, transparent);
+  }
+  .aura-docs-hub__hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--aura-space-3);
+    margin-top: var(--aura-space-6);
+  }
+  .aura-docs-hub__hero-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    padding: 0.625rem 1rem;
+    border-radius: var(--aura-radius-md);
+    background: var(--aura-color-card);
+    border: 1px solid var(--aura-color-border);
+    box-shadow: var(--aura-shadow-card);
+    min-width: 5.5rem;
+  }
+  .aura-docs-hub__hero-stat strong {
+    font-family: var(--aura-font-heading);
+    font-size: var(--aura-text-xl);
+    font-weight: 700;
+    color: var(--aura-color-primary);
+    line-height: 1.1;
+  }
+  .aura-docs-hub__hero-stat span {
+    font-size: var(--aura-text-xs);
+    color: var(--aura-color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 600;
+  }
+  .aura-docs-hub__shell {
+    max-width: 75rem;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 13.75rem minmax(0, 1fr);
+    gap: var(--aura-space-16);
+    align-items: start;
+  }
+  .aura-docs-hub:not(:has(.aura-docs-hub__sidebar)) .aura-docs-hub__shell {
+    grid-template-columns: 1fr;
+  }
+  .aura-docs-hub__sidebar {
+    position: sticky;
+    top: calc(var(--aura-header-height, 72px) + var(--aura-space-8));
+    align-self: start;
+    max-height: calc(100vh - var(--aura-header-height, 72px) - var(--aura-space-12));
+    overflow-y: auto;
+    padding-top: 3.25rem;
+    padding-left: var(--aura-space-2);
+    padding-right: var(--aura-space-4);
+  }
+  .aura-docs-hub__nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .aura-docs-hub__nav li { margin-bottom: 0.125rem; }
+  .aura-docs-hub__nav a {
+    display: block;
+    padding: 0.5rem 0.875rem;
+    border-radius: var(--aura-radius-md);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--aura-color-text-secondary);
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .aura-docs-hub__nav a:hover {
+    background: color-mix(in srgb, var(--aura-color-primary) 6%, transparent);
+    color: var(--aura-color-text);
+  }
+  .aura-docs-hub__nav a.is-active {
+    background: color-mix(in srgb, var(--aura-color-primary) 10%, transparent);
+    color: var(--aura-color-primary);
+    font-weight: 600;
+  }
+  .aura-docs-hub__nav li.is-hidden { display: none; }
+  .aura-docs-hub__main { min-width: 0; padding-top: var(--aura-space-2); }
+  .aura-docs-hub__hero { margin-bottom: var(--aura-space-12); }
+  .aura-docs-hub__hero .aura-badge { margin-bottom: var(--aura-space-4); }
+  .aura-docs-hub__title {
+    font-family: var(--aura-font-heading);
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--aura-color-text);
+    margin: 0 0 var(--aura-space-4);
+  }
+  .aura-docs-hub__lead {
+    font-size: var(--aura-text-lg);
+    line-height: 1.7;
+    color: var(--aura-color-text-secondary);
+    margin: 0 0 var(--aura-space-4);
+    max-width: 42rem;
+  }
+  .aura-docs-hub__author {
+    font-size: var(--aura-text-sm);
+    color: var(--aura-color-text-muted);
+    margin: 0;
+    line-height: 1.6;
+  }
+  .aura-docs-hub__start,
+  .aura-docs-hub__topics,
+  .aura-docs-hub__quick {
+    margin-bottom: var(--aura-space-16);
+  }
+  .aura-docs-hub__start h2,
+  .aura-docs-hub__topics h2,
+  .aura-docs-hub__quick h2 {
+    font-family: var(--aura-font-heading);
+    font-size: var(--aura-text-2xl);
+    font-weight: 700;
+    color: var(--aura-color-text);
+    margin: 0 0 var(--aura-space-8);
+  }
+  .aura-docs-hub__start-grid,
+  .aura-docs-hub__quick-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--aura-space-8);
+    align-items: start;
+  }
+  .aura-docs-hub__start-card,
+  .aura-docs-hub__quick-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    padding: var(--aura-space-6);
+    border-radius: var(--aura-radius-md);
+    background: var(--aura-color-card);
+    border: 1px solid var(--aura-color-border);
+    box-shadow: var(--aura-shadow-card);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    height: auto;
+  }
+  .aura-docs-hub__start-card:hover,
+  .aura-docs-hub__quick-card:hover {
+    border-color: color-mix(in srgb, var(--aura-color-primary) 35%, transparent);
+    box-shadow: var(--aura-shadow-hover);
+    transform: translateY(-2px);
+  }
+  .aura-docs-hub__start-card h3,
+  .aura-docs-hub__quick-card h3 {
+    font-family: var(--aura-font-heading);
+    font-size: var(--aura-text-lg);
+    font-weight: 700;
+    color: var(--aura-color-text);
+    margin: 0 0 var(--aura-space-2);
+    transition: color 0.2s ease;
+  }
+  .aura-docs-hub__start-card:hover h3,
+  .aura-docs-hub__quick-card:hover h3 { color: var(--aura-color-primary); }
+  .aura-docs-hub__start-card p,
+  .aura-docs-hub__quick-card p {
+    margin: 0;
+    font-size: var(--aura-text-sm);
+    line-height: 1.65;
+    color: var(--aura-color-text-secondary);
+  }
+  .aura-docs-hub__cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--aura-space-6) var(--aura-space-8);
+    row-gap: var(--aura-space-8);
+    align-items: start;
+  }
+  .aura-docs-hub__card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-decoration: none;
+    color: inherit;
+    padding: var(--aura-space-6);
+    min-height: 100%;
+    box-shadow: var(--aura-shadow-card);
+  }
+  .aura-docs-hub__card-icon {
+    width: 3rem;
+    height: 3rem;
+    border-radius: var(--aura-radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--aura-space-4);
+    color: var(--aura-color-card);
+    flex-shrink: 0;
+  }
+  .aura-docs-hub__card-icon svg { width: 1.375rem; height: 1.375rem; }
+  .aura-docs-hub__card h3 {
+    font-family: var(--aura-font-heading);
+    font-size: var(--aura-text-base);
+    font-weight: 700;
+    color: var(--aura-color-text);
+    margin: 0 0 var(--aura-space-2);
+    transition: color 0.2s ease;
+  }
+  .aura-docs-hub__card:hover h3 { color: var(--aura-color-primary); }
+  .aura-docs-hub__card p {
+    margin: 0;
+    font-size: var(--aura-text-sm);
+    line-height: 1.6;
+    color: var(--aura-color-text-secondary);
+  }
+  .aura-docs-hub__note {
+    margin: var(--aura-space-10) 0 0;
+    font-size: var(--aura-text-sm);
+    color: var(--aura-color-text-muted);
+    line-height: 1.65;
+    max-width: 42rem;
+  }
+  .aura-docs-hub__articles {
+    margin-top: var(--aura-space-8);
+    padding-top: var(--aura-space-12);
+    border-top: 1px solid var(--aura-color-border);
+  }
+  .aura-docs-hub__article.is-hidden { display: none; }
+  .aura-docs-hub__article.is-highlight {
+    border-radius: var(--aura-radius-lg);
+    padding: var(--aura-space-6);
+    background: color-mix(in srgb, var(--aura-color-primary) 4%, var(--aura-color-card));
+  }
+  .aura-docs-hub__figure {
+    margin: var(--aura-space-8) 0;
+  }
+  .aura-docs-hub__figure-frame {
+    border-radius: var(--aura-radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--aura-color-border);
+    box-shadow: var(--aura-shadow-floating);
+    background: var(--aura-color-card);
+  }
+  .aura-docs-hub__figure-frame--sm {
+    box-shadow: var(--aura-shadow-card);
+  }
+  .aura-docs-hub__figure-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: auto;
+  }
+  .aura-docs-hub__figure-cap {
+    margin-top: var(--aura-space-3);
+    font-size: var(--aura-text-sm);
+    color: var(--aura-color-text-muted);
+    text-align: center;
+    line-height: 1.5;
+  }
+  .aura-docs-hub__gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--aura-space-6);
+    margin: var(--aura-space-8) 0;
+  }
+  .aura-docs-hub__gallery-item { margin: 0; }
+  .aura-docs-hub__steps {
+    list-style: none;
+    margin: 0 0 var(--aura-space-8);
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--aura-space-4);
+  }
+  .aura-docs-hub__step {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: var(--aura-space-4);
+    align-items: start;
+    padding: var(--aura-space-5);
+    border-radius: var(--aura-radius-md);
+    background: var(--aura-color-card);
+    border: 1px solid var(--aura-color-border);
+  }
+  .aura-docs-hub__step-num {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--aura-radius-pill);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--aura-font-heading);
+    font-weight: 700;
+    font-size: var(--aura-text-sm);
+    color: var(--aura-color-card);
+    background: var(--aura-gradient-primary);
+    flex-shrink: 0;
+  }
+  .aura-docs-hub__step-body { color: var(--aura-color-text-secondary); line-height: 1.65; }
+  .aura-docs-hub__step-body strong { color: var(--aura-color-text); }
+  .aura-docs-hub__tabs {
+    margin: var(--aura-space-8) 0;
+    border: 1px solid var(--aura-color-border);
+    border-radius: var(--aura-radius-lg);
+    overflow: hidden;
+    background: var(--aura-color-card);
+    box-shadow: var(--aura-shadow-card);
+  }
+  .aura-docs-hub__tab-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    border-bottom: 1px solid var(--aura-color-border);
+    background: var(--aura-color-surface);
+  }
+  .aura-docs-hub__tab-list [role="tab"] {
+    appearance: none;
+    border: none;
+    background: transparent;
+    padding: 0.875rem 1.25rem;
+    font-family: var(--aura-font-body);
+    font-size: var(--aura-text-sm);
+    font-weight: 600;
+    color: var(--aura-color-text-secondary);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+  .aura-docs-hub__tab-list [role="tab"][aria-selected="true"] {
+    color: var(--aura-color-primary);
+    border-bottom-color: var(--aura-color-primary);
+    background: var(--aura-color-card);
+  }
+  .aura-docs-hub__tab-panel {
+    display: none;
+    padding: var(--aura-space-6) var(--aura-space-8);
+  }
+  .aura-docs-hub__tab-panel.is-active { display: block; }
+  .aura-docs-hub__accordion {
+    margin-bottom: var(--aura-space-3);
+    border: 1px solid var(--aura-color-border);
+    border-radius: var(--aura-radius-md);
+    background: var(--aura-color-card);
+    overflow: hidden;
+  }
+  .aura-docs-hub__accordion summary {
+    padding: var(--aura-space-4) var(--aura-space-6);
+    font-family: var(--aura-font-heading);
+    font-weight: 600;
+    color: var(--aura-color-text);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: var(--aura-space-3);
+  }
+  .aura-docs-hub__accordion summary > span:not(.aura-docs-hub__accordion-icon) {
+    flex: 1;
+    min-width: 0;
+  }
+  .aura-docs-hub__accordion-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    flex-shrink: 0;
+    border-radius: var(--aura-radius-sm);
+    color: var(--aura-color-card);
+  }
+  .aura-docs-hub__accordion-icon svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  .aura-docs-hub__accordion summary::-webkit-details-marker { display: none; }
+  .aura-docs-hub__accordion summary::after {
+    content: "+";
+    font-size: 1.25rem;
+    color: var(--aura-color-primary);
+    font-weight: 400;
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+  .aura-docs-hub__accordion[open] summary::after { content: "−"; }
+  .aura-docs-hub__accordion-body {
+    padding: 0 var(--aura-space-6) var(--aura-space-5);
+    color: var(--aura-color-text-secondary);
+    line-height: 1.7;
+    border-top: 1px solid var(--aura-color-border);
+  }
+  .aura-docs-hub__code {
+    position: relative;
+    margin: var(--aura-space-6) 0;
+    border-radius: var(--aura-radius-md);
+    background: var(--aura-color-code-bg);
+    border: 1px solid var(--aura-color-code-surface);
+    overflow: hidden;
+  }
+  .aura-docs-hub__code-label {
+    padding: 0.5rem 1rem;
+    font-size: var(--aura-text-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--aura-color-code-muted);
+    background: var(--aura-color-code-surface);
+    border-bottom: 1px solid var(--aura-color-code-border);
+  }
+  .aura-docs-hub__code pre {
+    margin: 0;
+    padding: var(--aura-space-5) var(--aura-space-6);
+    overflow-x: auto;
+  }
+  .aura-docs-hub__code code {
+    font-family: ui-monospace, monospace;
+    font-size: 0.8125rem;
+    color: var(--aura-color-code-text);
+    background: transparent;
+    border: none;
+    padding: 0;
+  }
+  .aura-docs-hub__code-copy {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    padding: 0.375rem 0.75rem;
+    border: 1px solid var(--aura-color-code-border);
+    border-radius: var(--aura-radius-sm);
+    background: var(--aura-color-code-surface);
+    color: var(--aura-color-code-text);
+    font-size: var(--aura-text-xs);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+  .aura-docs-hub__code-copy:hover { background: var(--aura-color-code-border); }
+  .aura-docs-hub__pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--aura-space-2);
+    margin: var(--aura-space-4) 0 var(--aura-space-6);
+  }
+  .aura-docs-hub__pill {
+    display: inline-flex;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--aura-radius-pill);
+    font-size: var(--aura-text-xs);
+    font-weight: 600;
+    color: var(--aura-color-primary);
+    background: color-mix(in srgb, var(--aura-color-primary) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--aura-color-primary) 20%, transparent);
+  }
+  .aura-docs-hub__article {
+    margin-bottom: var(--aura-space-16);
+    padding-bottom: var(--aura-space-4);
+  }
+  .aura-docs-hub__article:last-child {
+    margin-bottom: var(--aura-space-8);
+    padding-bottom: 0;
+  }
+  .aura-docs-hub__article h2 {
+    font-family: var(--aura-font-heading);
+    font-size: var(--aura-text-3xl);
+    font-weight: 700;
+    color: var(--aura-color-text);
+    margin: 0 0 var(--aura-space-6);
+    padding-top: var(--aura-space-8);
+    border-top: 1px solid var(--aura-color-border);
+  }
+  .aura-docs-hub__article:first-child h2 {
+    border-top: none;
+    padding-top: 0;
+  }
+  .aura-docs-hub__article h2 + h3 {
+    margin-top: var(--aura-space-10);
+  }
+  .aura-docs-hub__article h3 {
+    font-family: var(--aura-font-heading);
+    font-size: var(--aura-text-xl);
+    font-weight: 700;
+    color: var(--aura-color-text);
+    margin: var(--aura-space-10) 0 var(--aura-space-4);
+  }
+  .aura-docs-hub__article h3 + p,
+  .aura-docs-hub__article h3 + ol,
+  .aura-docs-hub__article h3 + ul {
+    margin-top: 0;
+  }
+  .aura-docs-hub__article h4 {
+    font-family: var(--aura-font-heading);
+    font-size: var(--aura-text-base);
+    font-weight: 700;
+    color: var(--aura-color-text);
+    margin: var(--aura-space-8) 0 var(--aura-space-3);
+  }
+  .aura-docs-hub__article p,
+  .aura-docs-hub__article li { color: var(--aura-color-text-secondary); line-height: 1.7; }
+  .aura-docs-hub__article p { margin: 0 0 var(--aura-space-4); }
+  .aura-docs-hub__article p:last-child { margin-bottom: 0; }
+  .aura-docs-hub__article ul,
+  .aura-docs-hub__article ol {
+    margin: 0 0 var(--aura-space-6);
+    padding-left: 1.5rem;
+  }
+  .aura-docs-hub__article ol + .aura-docs-hub__callout,
+  .aura-docs-hub__article ul + .aura-docs-hub__callout,
+  .aura-docs-hub__article p + .aura-docs-hub__callout {
+    margin-top: var(--aura-space-6);
+  }
+  .aura-docs-hub__article ol + h3,
+  .aura-docs-hub__article ul + h3,
+  .aura-docs-hub__article p + h3 {
+    margin-top: var(--aura-space-10);
+  }
+  .aura-docs-hub__article li { margin-bottom: 0.35rem; }
+  .aura-docs-hub__article a {
+    color: var(--aura-color-primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .aura-docs-hub__article code {
+    font-family: ui-monospace, monospace;
+    font-size: 0.875em;
+    background: var(--aura-color-surface);
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    border: 1px solid var(--aura-color-border);
+  }
+  .aura-docs-hub__table-wrap {
+    margin-bottom: var(--aura-space-6);
+  }
+  .aura-docs-hub__table-wrap + p {
+    margin-top: var(--aura-space-6);
+  }
+  .aura-docs-hub__callout {
+    background: var(--aura-color-card);
+    border: 1px solid var(--aura-color-border);
+    border-radius: var(--aura-radius-md);
+    padding: var(--aura-space-6) var(--aura-space-8);
+    margin-top: var(--aura-space-6);
+    margin-bottom: var(--aura-space-6);
+    box-shadow: var(--aura-shadow-sm);
+  }
+  .aura-docs-hub__callout--tip {
+    border-left: 4px solid var(--aura-color-secondary);
+    background: color-mix(in srgb, var(--aura-color-secondary) 6%, var(--aura-color-card));
+  }
+  .aura-docs-hub__callout--warn {
+    border-left: 4px solid var(--aura-color-primary);
+    background: color-mix(in srgb, var(--aura-color-primary) 6%, var(--aura-color-card));
+  }
+  .aura-docs-hub__callout h4 { margin-top: 0; color: var(--aura-color-text); }
+  .aura-docs-hub__callout p:last-child { margin-bottom: 0; }
+  .aura-docs-hub__footer {
+    margin-top: var(--aura-space-16);
+    padding-top: var(--aura-space-10);
+    border-top: 1px solid var(--aura-color-border);
+    font-size: var(--aura-text-sm);
+    color: var(--aura-color-text-muted);
+  }
+  .aura-docs-hub__footer p { margin: 0 0 var(--aura-space-3); }
+  .aura-docs-hub__footer p:last-child { margin-bottom: 0; }
+
+  @media (max-width: 991px) {
+    .aura-docs-hub__shell { grid-template-columns: 1fr; gap: var(--aura-space-8); }
+    .aura-docs-hub__sidebar {
+      position: static;
+      max-height: none;
+      border-bottom: 1px solid var(--aura-color-border);
+      padding-top: 0;
+      padding-bottom: var(--aura-space-8);
+    }
+    .aura-docs-hub__nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--aura-space-1);
+    }
+    .aura-docs-hub__nav a { margin: 0; }
+    .aura-docs-hub__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .aura-docs-hub__start-grid,
+    .aura-docs-hub__quick-grid { grid-template-columns: 1fr; gap: var(--aura-space-4); }
+    .aura-docs-hub__gallery { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 575px) {
+    .aura-docs-hub {
+      padding: var(--aura-section-padding) var(--aura-space-4) var(--aura-space-12);
+    }
+    .aura-docs-hub__cards {
+      grid-template-columns: 1fr;
+      gap: var(--aura-space-6);
+    }
+  }
+  {% end_scope_css %}
+</style>
+{% end_require_css %}
+
+{% require_js %}
+<script src="{{ get_asset_url('../../js/aura-documentation.js') }}"></script>
+{% end_require_js %}

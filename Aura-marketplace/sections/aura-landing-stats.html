@@ -1,0 +1,16 @@
+<!--
+  templateType: section
+  label: Landing Stats Bar
+  isAvailableForNewContent: true
+  screenshotPath: ../images/aura-previews/sections/landing-stats.png
+  description: "Gradient stat counters for social proof on landing pages."
+-->
+{% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+  {% dnd_module path="../modules/aura-stats.module",
+    styles={
+      'variant': 'gradient_text',
+      'background_color': { 'color': theme.global_colors.surfaces.background.color, 'opacity': 100 },
+      'accent_color': { 'color': theme.primary_color.color, 'opacity': 100 }
+    }
+  %}{% end_dnd_module %}
+{% end_dnd_section %}

@@ -1,0 +1,10 @@
+{
+  "global" : false,
+  "content_types" : [ "LANDING_PAGE", "SITE_PAGE" ],
+  "inline_help_text" : "<p style=\"margin:0;\"><a href=\"mailto:kumarchetan.npr@gmail.com\" style=\"color:#F97316\">Email Chetan</a> or <a href=\"https://wa.me/7409598846\" style=\"color:#F97316\">chat live</a> for support.</p>",
+  "host_template_types" : [ "PAGE" ],
+  "module_id" : 216466349900,
+  "label" : "Section Header",
+  "icon" : "../../../../Assets%20for%20Marketplace/Aura-marketplace/images/module-icons/heading.svg",
+  "is_available_for_new_content" : true
+}

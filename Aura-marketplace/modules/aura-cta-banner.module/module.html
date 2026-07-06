@@ -1,0 +1,269 @@
+{% from '../../helpers/aura-bg.html' import aura_section_background, aura_gradient_var %}
+{% set cta_layout = module.styles.layout|default('boxed') %}
+{% set cta_variant = module.styles.variant|default('gradient') %}
+{% set cta_section_bg = module.styles.section_background|default('color') %}
+{% set cta_gradient = module.styles.gradient_preset|default('primary') %}
+{% set cta_box_gradient = module.styles.box_gradient_preset|default('neon') %}
+<section class="aura-cta aura-cta--{{ cta_layout }}{% if cta_section_bg == 'gradient' %} aura-cta--section-gradient{% endif %}">
+  {% if cta_layout == 'simple' %}
+    <div class="aura-cta__inner aura-cta__inner--simple">
+      <h2>{{ module.heading }}</h2>
+      {% if module.subheading %}<p>{{ module.subheading }}</p>{% endif %}
+      {% if module.buttons %}
+        <div class="aura-cta__buttons">
+          {% for btn in module.buttons %}
+            {% set href = btn.link.url.href %}
+            {% if btn.link.url.type is equalto "CONTENT" and btn.link.url.content_id %}
+              {% set href = content_by_id(btn.link.url.content_id).absolute_url %}
+            {% endif %}
+            <a href="{{ href|escape_url }}" class="aura-btn {{ btn.style }}">
+              {{ btn.text }}
+              {% if btn.style == 'aura-btn--gradient-primary' %}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              {% endif %}
+            </a>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  {% elif cta_layout == 'full_bleed' %}
+    <div class="aura-cta__inner aura-cta__inner--full">
+      <h2>{{ module.heading }}</h2>
+      {% if module.subheading %}<p>{{ module.subheading }}</p>{% endif %}
+      {% if module.buttons %}
+        <div class="aura-cta__buttons">
+          {% for btn in module.buttons %}
+            {% set href = btn.link.url.href %}
+            {% if btn.link.url.type is equalto "CONTENT" and btn.link.url.content_id %}
+              {% set href = content_by_id(btn.link.url.content_id).absolute_url %}
+            {% endif %}
+            <a href="{{ href|escape_url }}" class="aura-btn {{ btn.style }}">{{ btn.text }}</a>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  {% else %}
+    <div class="aura-cta__wrap">
+      <div class="aura-cta__box aura-cta__box--{{ cta_variant }}">
+        <div class="aura-cta__glow aura-cta__glow--primary" aria-hidden="true"></div>
+        <div class="aura-cta__glow aura-cta__glow--secondary" aria-hidden="true"></div>
+        <div class="aura-cta__corner aura-cta__corner--top" aria-hidden="true"></div>
+        <div class="aura-cta__corner aura-cta__corner--bottom" aria-hidden="true"></div>
+        <div class="aura-cta__inner">
+          <span class="aura-cta__eyebrow">Premium HubSpot CMS Theme</span>
+          <h2>{{ module.heading }}</h2>
+          {% if module.subheading %}<p>{{ module.subheading }}</p>{% endif %}
+          {% if module.buttons %}
+            <div class="aura-cta__buttons">
+              {% for btn in module.buttons %}
+                {% set href = btn.link.url.href %}
+                {% if btn.link.url.type is equalto "CONTENT" and btn.link.url.content_id %}
+                  {% set href = content_by_id(btn.link.url.content_id).absolute_url %}
+                {% endif %}
+                <a href="{{ href|escape_url }}" class="aura-btn {{ btn.style }}">{{ btn.text }}</a>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  {% endif %}
+</section>
+
+{% require_css %}
+<style>
+  {% scope_css %}
+  .aura-cta {
+    padding: var(--aura-space-12) var(--aura-space-6);
+    background: {{ aura_section_background(module.styles, theme.global_colors.surfaces.section_dark.color) }};
+  }
+  .aura-cta--section-gradient {
+    background: {{ aura_gradient_var(cta_gradient) }};
+  }
+  .aura-cta--simple {
+    text-align: center;
+  }
+  .aura-cta--full_bleed {
+    text-align: center;
+    color: var(--aura-color-card);
+  }
+  .aura-cta__inner--simple {
+    max-width: 48rem;
+  }
+  .aura-cta--simple h2 {
+    color: var(--aura-color-text);
+    font-size: var(--aura-text-4xl);
+    margin: 0 0 var(--aura-space-6);
+  }
+  .aura-cta--simple p {
+    color: var(--aura-color-text-secondary);
+    font-size: var(--aura-text-xl);
+    margin: 0 auto var(--aura-space-8);
+    max-width: 48rem;
+    line-height: 1.7;
+  }
+  .aura-cta__wrap {
+    max-width: var(--aura-container);
+    margin: 0 auto;
+  }
+  .aura-cta__box {
+    position: relative;
+    border-radius: var(--aura-radius-xl);
+    padding: clamp(36px, 5.5vw, 64px) var(--aura-space-8);
+    text-align: center;
+    color: var(--aura-color-card);
+    overflow: hidden;
+    isolation: isolate;
+    box-shadow:
+      0 28px 70px color-mix(in srgb, var(--aura-color-primary) 24%, transparent),
+      inset 0 1px 0 color-mix(in srgb, var(--aura-color-card) 35%, transparent);
+  }
+  .aura-cta__box::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--aura-color-card) 10%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--aura-color-card) 10%, transparent) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: radial-gradient(ellipse 70% 80% at 50% 45%, color-mix(in srgb, var(--aura-color-text) 70%, transparent), transparent 74%);
+    opacity: 0.45;
+    z-index: -2;
+  }
+  .aura-cta__box::after {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    border-radius: calc(var(--aura-radius-xl) - 1px);
+    border: 1px solid color-mix(in srgb, var(--aura-color-card) 24%, transparent);
+    pointer-events: none;
+  }
+  .aura-cta__box--gradient {
+    background-color: var(--aura-color-primary);
+    background-image:
+      radial-gradient(circle at 12% 16%, color-mix(in srgb, var(--aura-color-highlight) 28%, transparent) 0%, transparent 28%),
+      radial-gradient(circle at 86% 78%, color-mix(in srgb, var(--aura-color-secondary) 26%, transparent) 0%, transparent 30%),
+      {{ aura_gradient_var(cta_box_gradient) }};
+  }
+  .aura-cta__box--solid { background: var(--aura-color-primary); }
+  .aura-cta__inner {
+    position: relative;
+    z-index: 3;
+    max-width: 42rem;
+    margin: 0 auto;
+  }
+  .aura-cta__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--aura-space-4);
+    padding: 8px 14px;
+    border-radius: var(--aura-radius-pill);
+    color: color-mix(in srgb, var(--aura-color-card) 94%, transparent);
+    background: color-mix(in srgb, var(--aura-color-card) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--aura-color-card) 24%, transparent);
+    font-size: var(--aura-text-xs);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    backdrop-filter: blur(12px);
+  }
+  .aura-cta__glow {
+    position: absolute;
+    border-radius: var(--aura-radius-pill);
+    filter: blur(24px);
+    opacity: 0.7;
+    z-index: -1;
+  }
+  .aura-cta__glow--primary {
+    width: 16rem;
+    height: 16rem;
+    top: -7rem;
+    left: 8%;
+    background: color-mix(in srgb, var(--aura-color-highlight) 55%, transparent);
+  }
+  .aura-cta__glow--secondary {
+    width: 18rem;
+    height: 18rem;
+    right: -5rem;
+    bottom: -8rem;
+    background: color-mix(in srgb, var(--aura-color-secondary) 48%, transparent);
+  }
+  .aura-cta__corner {
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    border: 1px solid color-mix(in srgb, var(--aura-color-card) 28%, transparent);
+    opacity: 0.7;
+  }
+  .aura-cta__corner--top {
+    top: var(--aura-space-6);
+    left: var(--aura-space-6);
+    border-right: 0;
+    border-bottom: 0;
+    border-radius: var(--aura-radius-lg) 0 0 0;
+  }
+  .aura-cta__corner--bottom {
+    right: var(--aura-space-6);
+    bottom: var(--aura-space-6);
+    border-left: 0;
+    border-top: 0;
+    border-radius: 0 0 var(--aura-radius-lg) 0;
+  }
+  .aura-cta__inner--full {
+    max-width: 40rem;
+  }
+  .aura-cta h2 {
+    font-family: var(--aura-font-heading);
+    font-size: clamp(var(--aura-text-3xl), 4vw, var(--aura-text-5xl));
+    color: var(--aura-color-card);
+    margin: 0 0 var(--aura-space-4);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    text-shadow: 0 2px 12px color-mix(in srgb, var(--aura-color-text) 18%, transparent);
+  }
+  .aura-cta p {
+    color: color-mix(in srgb, var(--aura-color-card) 92%, transparent);
+    font-size: var(--aura-text-lg);
+    margin: 0 0 var(--aura-space-6);
+    line-height: 1.6;
+  }
+  .aura-cta__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--aura-space-4);
+    justify-content: center;
+  }
+  .aura-cta .aura-btn--highlight {
+    background: var(--aura-color-highlight);
+    color: color-mix(in srgb, var(--aura-color-warning) 55%, var(--aura-color-text)) !important;
+    border: 2px solid var(--aura-color-highlight);
+    box-shadow: var(--aura-shadow-card);
+  }
+  .aura-cta .aura-btn--highlight:hover {
+    filter: brightness(0.97);
+    transform: translateY(-1px);
+  }
+  .aura-cta--section-gradient .aura-btn--highlight,
+  .aura-cta__box--gradient .aura-btn--highlight {
+    background: var(--aura-color-card);
+    color: var(--aura-color-primary) !important;
+    border: 2px solid var(--aura-color-card);
+    box-shadow: var(--aura-shadow-card);
+    filter: none;
+  }
+  .aura-cta--section-gradient .aura-btn--highlight:hover,
+  .aura-cta__box--gradient .aura-btn--highlight:hover {
+    background: color-mix(in srgb, var(--aura-color-card) 92%, transparent);
+    filter: none;
+    transform: translateY(-1px);
+  }
+  @media (max-width: 575px) {
+    .aura-cta { padding: var(--aura-space-10) var(--aura-space-4); }
+    .aura-cta__box { padding: var(--aura-space-6) var(--aura-space-6); }
+    .aura-cta__corner { display: none; }
+    .aura-cta__buttons { flex-direction: column; align-items: stretch; }
+  }
+  {% end_scope_css %}
+</style>
+{% end_require_css %}

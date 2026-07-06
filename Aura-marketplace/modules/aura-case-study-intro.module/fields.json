@@ -1,0 +1,165 @@
+[ {
+  "id" : "badge",
+  "name" : "badge",
+  "label" : "Badge Text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Case Study"
+}, {
+  "id" : "badge_style",
+  "name" : "badge_style",
+  "label" : "Badge Style",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : null,
+    "controlling_field_path" : "badge",
+    "controlling_value_regex" : ".+",
+    "property" : null,
+    "operator" : "MATCHES_REGEX",
+    "access" : null
+  },
+  "display" : "select",
+  "choices" : [ [ "aura-badge--outline", "Outline" ], [ "aura-badge--gradient", "Gradient Primary" ], [ "aura-badge--gradient-secondary", "Gradient Secondary" ], [ "aura-badge--gradient-accent", "Gradient Accent" ], [ "aura-badge--gradient-golden", "Gradient Golden" ], [ "aura-badge--gradient-neon", "Gradient Neon" ], [ "aura-badge--gradient-rainbow", "Gradient Rainbow" ] ],
+  "multiple" : false,
+  "reordering_enabled" : true,
+  "preset" : null,
+  "type" : "choice",
+  "display_width" : null,
+  "default" : "aura-badge--gradient"
+}, {
+  "id" : "heading",
+  "name" : "heading",
+  "label" : "Heading",
+  "required" : true,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "How TechCorp Increased Conversions by 40% with Our HubSpot Theme"
+}, {
+  "id" : "subheading",
+  "name" : "subheading",
+  "label" : "Subheading",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "A complete website redesign that transformed their online presence and delivered measurable business results."
+}, {
+  "id" : "hero_image",
+  "name" : "hero_image",
+  "label" : "Hero Image",
+  "required" : false,
+  "locked" : false,
+  "responsive" : true,
+  "resizable" : true,
+  "show_loading" : true,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "https://images.unsplash.com/photo-1759752393882-1b6587a7c887?w=1080&q=80",
+    "alt" : "TechCorp website",
+    "loading" : "lazy",
+    "width" : 1080,
+    "height" : 500
+  }
+}, {
+  "id" : "styles",
+  "name" : "styles",
+  "label" : "Styles",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "styles.background_treatment",
+    "name" : "background_treatment",
+    "label" : "Hero Background Style",
+    "required" : false,
+    "locked" : false,
+    "display" : "select",
+    "choices" : [ [ "mesh-light", "Mesh Orbs — Light" ], [ "mesh-gradient", "Mesh Gradient" ], [ "gradient-dark", "Soft Light Wash" ], [ "gradient-aurora", "Aurora Gradient" ], [ "image", "Background Image" ] ],
+    "multiple" : false,
+    "reordering_enabled" : true,
+    "preset" : null,
+    "type" : "choice",
+    "display_width" : null,
+    "default" : "mesh-light"
+  }, {
+    "id" : "styles.background_image",
+    "name" : "background_image",
+    "label" : "Background Image",
+    "required" : false,
+    "locked" : false,
+    "visibility" : {
+      "controlling_field" : null,
+      "controlling_field_path" : "styles.background_treatment",
+      "controlling_value_regex" : "image",
+      "property" : null,
+      "operator" : "EQUAL",
+      "access" : null
+    },
+    "responsive" : true,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "src" : "",
+      "alt" : null,
+      "size_type" : null,
+      "width" : null,
+      "height" : null,
+      "max_width" : null,
+      "max_height" : null,
+      "loading" : "disabled"
+    }
+  }, {
+    "id" : "styles.image_overlay",
+    "name" : "image_overlay",
+    "label" : "Image Overlay",
+    "required" : false,
+    "locked" : false,
+    "visibility" : {
+      "controlling_field" : null,
+      "controlling_field_path" : "styles.background_treatment",
+      "controlling_value_regex" : "image",
+      "property" : null,
+      "operator" : "EQUAL",
+      "access" : null
+    },
+    "display" : "select",
+    "choices" : [ [ "gradient", "Gradient Scrim" ], [ "light", "Light Scrim" ], [ "dark", "Soft Light Scrim" ] ],
+    "multiple" : false,
+    "reordering_enabled" : true,
+    "preset" : null,
+    "type" : "choice",
+    "display_width" : null,
+    "default" : "gradient"
+  }, {
+    "id" : "styles.background_color",
+    "name" : "background_color",
+    "label" : "Background",
+    "required" : false,
+    "locked" : false,
+    "inherited_value" : {
+      "property_value_paths" : {
+        "color" : "theme.global_colors.surfaces.background.color"
+      }
+    },
+    "type" : "color",
+    "display_width" : null,
+    "default" : {
+      "color" : "#FFFBF5",
+      "opacity" : 100
+    }
+  } ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null
+} ]

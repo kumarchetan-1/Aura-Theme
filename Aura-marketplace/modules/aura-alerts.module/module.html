@@ -1,0 +1,32 @@
+{% from '../../helpers/aura-section-head.html' import aura_section_head %}
+<section class="aura-module aura-alerts-wrap{% if module.settings.css__class %} {{ module.settings.css__class }}{% endif %}" {% if module.settings.css__id %}id="{{ module.settings.css__id|escape_attr }}"{% endif %}>
+  <div class="aura-sg__inner">
+    {{ aura_section_head(module.section_head) }}
+    <div class="aura-alerts">
+      {% if module.display_mode == 'showcase_all' %}
+        <div class="aura-alert aura-alert--success" role="status"><div><div class="aura-alert__title">Success</div><p class="aura-alert__text">Your changes have been saved successfully.</p></div></div>
+        <div class="aura-alert aura-alert--warning" role="status"><div><div class="aura-alert__title">Warning</div><p class="aura-alert__text">Please review your information before proceeding.</p></div></div>
+        <div class="aura-alert aura-alert--danger" role="alert"><div><div class="aura-alert__title">Error</div><p class="aura-alert__text">An error occurred while processing your request.</p></div></div>
+        <div class="aura-alert aura-alert--info" role="status"><div><div class="aura-alert__title">Info</div><p class="aura-alert__text">Here's some helpful information for you.</p></div></div>
+      {% else %}
+        {% for alert in module.alerts %}
+          <div class="aura-alert aura-alert--{{ alert.alert_type }}" role="{% if alert.alert_type == 'danger' %}alert{% else %}status{% endif %}">
+            <div>
+              {% if alert.alert_title %}<div class="aura-alert__title">{{ alert.alert_title }}</div>{% endif %}
+              {% if alert.alert_message %}<p class="aura-alert__text">{{ alert.alert_message }}</p>{% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% require_css %}
+<style>{% scope_css %}
+.aura-alerts-wrap {
+  background: {{ module.module_styles.background_color.color }};
+  padding: {{ module.paddings.padding_top }}px var(--aura-space-6) {{ module.paddings.padding_bottom }}px;
+}
+{% end_scope_css %}</style>
+{% end_require_css %}

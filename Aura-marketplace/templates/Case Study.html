@@ -1,0 +1,149 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  label: Case Study
+  screenshotPath: ../images/aura-previews/templates/case-study.png
+-->
+{% extends './layouts/base.html' %}
+
+{% block body %}
+{{ require_css(get_asset_url('../css/aura-case-study-sections.css')) }}
+<main id="main-content" class="body-container-wrapper">
+  {% dnd_area 'case-study-main', label='Case Study' %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-case-study-intro.module',
+        styles={
+          'background_treatment': 'image',
+          'background_image': {
+            'src': 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1400&q=75&auto=format',
+            'alt': 'Analytics dashboard'
+          },
+          'image_overlay': 'gradient'
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-feature-grid.module',
+        heading='',
+        subheading='',
+        features=[
+          { 'icon_type': 'target', 'title': 'Industry', 'description': 'B2B SaaS Technology', 'accent': 'aura-gradient-primary' },
+          { 'icon_type': 'users', 'title': 'Company Size', 'description': '50-200 employees', 'accent': 'aura-gradient-secondary' },
+          { 'icon_type': 'award', 'title': 'Project Duration', 'description': '6 weeks', 'accent': 'aura-gradient-accent' }
+        ],
+        styles={
+          'columns': '3',
+          'card_alignment': 'left',
+          'background_color': { 'color': theme.global_colors.surfaces.background.color, 'opacity': 100 }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-stats.module',
+        items=[
+          { 'value': '40', 'suffix': '%', 'stat_label': 'Increase in Conversions' },
+          { 'value': '65', 'suffix': '%', 'stat_label': 'More Organic Traffic' },
+          { 'value': '50', 'suffix': '%', 'stat_label': 'Faster Load Times' },
+          { 'value': '92', 'suffix': '%', 'stat_label': 'User Satisfaction' }
+        ],
+        styles={
+          'variant': 'default',
+          'background_color': { 'color': theme.global_colors.surfaces.background.color, 'opacity': 100 },
+          'accent_color': { 'color': theme.primary_color.color, 'opacity': 100 }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-case-study-split.module' %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-case-study-highlights.module' %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-testimonials.module',
+        heading='',
+        subheading='',
+        settings={
+          'autoplay_interval': 4500,
+          'show_arrows': false,
+          'show_pagination': true,
+          'transition': 'slide'
+        },
+        testimonials=[
+          {
+            'quote': 'The HubSpot theme exceeded our expectations. Not only does our website look amazing, but we are seeing real business results. It has been a game-changer for our marketing team.',
+            'author': 'Sarah Johnson',
+            'role': 'Marketing Director',
+            'company': 'TechCorp',
+            'rating': 0,
+            'avatar': {
+              'src': 'https://images.unsplash.com/photo-1689600944138-da3b150d9cb8?w=96&h=96&fit=crop&q=70&auto=format',
+              'alt': 'Sarah Johnson',
+              'loading': 'lazy',
+              'width': 64,
+              'height': 64
+            }
+          },
+          {
+            'quote': 'Our lead quality improved within weeks of launch. The case study layouts and conversion-focused sections made it easy to tell our story and drive demos.',
+            'author': 'James Rivera',
+            'role': 'VP Sales',
+            'company': 'TechCorp',
+            'rating': 0,
+            'avatar': {
+              'src': 'https://images.unsplash.com/photo-1568585105565-e372998a195d?w=96&h=96&fit=crop&q=70&auto=format',
+              'alt': 'James Rivera',
+              'loading': 'lazy',
+              'width': 64,
+              'height': 64
+            }
+          },
+          {
+            'quote': 'We cut our time-to-publish in half. The modular design let our team ship campaign pages without waiting on developers.',
+            'author': 'Priya Nair',
+            'role': 'Content Lead',
+            'company': 'TechCorp',
+            'rating': 0,
+            'avatar': {
+              'src': 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=96&h=96&fit=crop&q=70&auto=format',
+              'alt': 'Priya Nair',
+              'loading': 'lazy',
+              'width': 64,
+              'height': 64
+            }
+          }
+        ],
+        styles={
+          'layout': 'featured',
+          'background_color': { 'color': theme.global_colors.surfaces.background.color, 'opacity': 100 },
+          'card_background': { 'color': theme.global_colors.surfaces.section_dark.color, 'opacity': 100 }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-cta-banner.module',
+        heading='Ready to Transform Your Website?',
+        subheading='Join hundreds of businesses achieving amazing results with our premium HubSpot theme',
+        buttons=[
+          { 'text': 'Get Started', 'style': 'aura-btn--white-solid', 'link': { 'url': { 'href': '/aura-pricing' } } },
+          { 'text': 'View More Case Studies', 'style': 'aura-btn--outline-white', 'link': { 'url': { 'href': '#' } } }
+        ],
+        styles={
+          'layout': 'full_bleed',
+          'variant': 'gradient',
+          'section_background': 'gradient',
+          'background_color': { 'color': theme.primary_color.color, 'opacity': 100 }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+  {% end_dnd_area %}
+</main>
+{% endblock body %}

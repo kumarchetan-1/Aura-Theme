@@ -1,0 +1,309 @@
+{% from '../../helpers/aura-bg.html' import aura_section_background %}
+<section class="aura-pricing-enterprise" aria-labelledby="aura-pricing-enterprise-heading-{{ name }}">
+  <div class="aura-pricing-enterprise__inner">
+    <header class="aura-pricing-enterprise__header">
+      <h2 id="aura-pricing-enterprise-heading-{{ name }}">{{ module.heading }}</h2>
+      {% if module.subheading %}<p>{{ module.subheading }}</p>{% endif %}
+    </header>
+    <div class="aura-pricing-enterprise__card aura-card-preset">
+      <div class="aura-pricing-enterprise__orb aura-pricing-enterprise__orb--primary" aria-hidden="true"></div>
+      <div class="aura-pricing-enterprise__orb aura-pricing-enterprise__orb--secondary" aria-hidden="true"></div>
+      <div class="aura-pricing-enterprise__card-top" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="aura-pricing-enterprise__grid">
+        {% for col in module.columns %}
+          <div class="aura-pricing-enterprise__col">
+            <div class="aura-pricing-enterprise__col-head">
+              <span class="aura-pricing-enterprise__icon">
+                {% if loop.index == 1 %}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.1-3.1a6 6 0 0 1-7.9 7.9l-5.6 5.6a2.1 2.1 0 0 1-3-3l5.6-5.6a6 6 0 0 1 7.9-7.9l-3.1 3.1Z"/></svg>
+                {% else %}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v3a4 4 0 0 0 4 4h1v-6H8V9a4 4 0 0 1 8 0v1h-3v6h1a4 4 0 0 0 4-4V9a6 6 0 0 0-6-6Z"/><path d="M10 21h4"/></svg>
+                {% endif %}
+              </span>
+              <h3>{{ col.title }}</h3>
+            </div>
+            {% if col.description %}<p class="aura-pricing-enterprise__desc">{{ col.description }}</p>{% endif %}
+            {% if col.items %}
+              <ul>
+                {% for item in col.items %}
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>{{ item.text }}</span>
+                  </li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+      <div class="aura-pricing-enterprise__footer">
+        <div>
+          <span class="aura-pricing-enterprise__footer-eyebrow">Enterprise-ready workflow</span>
+          <strong>Custom scope, guided onboarding, and priority delivery.</strong>
+        </div>
+        <span class="aura-pricing-enterprise__pill">Tailored for your team</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% require_css %}
+<style>
+  {% scope_css %}
+  .aura-pricing-enterprise {
+    padding: var(--aura-section-padding) var(--aura-space-6);
+    background: {{ aura_section_background(module.styles, theme.global_colors.surfaces.section_dark.color) }};
+  }
+  .aura-pricing-enterprise__inner {
+    max-width: var(--aura-container);
+    margin: 0 auto;
+  }
+  .aura-pricing-enterprise__header {
+    text-align: center;
+    max-width: 48rem;
+    margin: 0 auto var(--aura-space-16);
+  }
+  .aura-pricing-enterprise__header h2 {
+    font-family: var(--aura-font-heading);
+    font-size: var(--aura-text-4xl);
+    color: var(--aura-color-text);
+    margin: 0 0 var(--aura-space-6);
+  }
+  .aura-pricing-enterprise__header p {
+    margin: 0;
+    font-size: var(--aura-text-xl);
+    color: var(--aura-color-text-secondary);
+    line-height: 1.7;
+  }
+  .aura-pricing-enterprise__card {
+    position: relative;
+    max-width: 56rem;
+    margin: 0 auto;
+    padding: var(--aura-space-8);
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--aura-color-card) 68%, var(--aura-color-border));
+    background:
+      linear-gradient(135deg, color-mix(in srgb, var(--aura-color-card) 94%, transparent) 0%, color-mix(in srgb, var(--aura-color-surface) 86%, var(--aura-color-card)) 100%);
+    box-shadow: var(--aura-shadow-floating);
+    isolation: isolate;
+  }
+  .aura-pricing-enterprise__card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 14% 18%, color-mix(in srgb, var(--aura-color-primary) 16%, transparent) 0%, transparent 30%),
+      radial-gradient(circle at 86% 18%, color-mix(in srgb, var(--aura-color-secondary) 14%, transparent) 0%, transparent 28%),
+      linear-gradient(90deg, transparent, color-mix(in srgb, var(--aura-color-card) 42%, transparent), transparent);
+    z-index: -2;
+  }
+  .aura-pricing-enterprise__card::after {
+    content: "";
+    position: absolute;
+    inset: auto var(--aura-space-8) 0;
+    height: 4px;
+    border-radius: var(--aura-radius-pill) var(--aura-radius-pill) 0 0;
+    background: var(--aura-gradient-primary);
+  }
+  .aura-pricing-enterprise__orb {
+    position: absolute;
+    border-radius: var(--aura-radius-pill);
+    filter: blur(20px);
+    opacity: 0.7;
+    z-index: -1;
+  }
+  .aura-pricing-enterprise__orb--primary {
+    width: 11rem;
+    height: 11rem;
+    top: -5rem;
+    left: 8%;
+    background: color-mix(in srgb, var(--aura-color-highlight) 50%, transparent);
+  }
+  .aura-pricing-enterprise__orb--secondary {
+    width: 13rem;
+    height: 13rem;
+    right: -4rem;
+    bottom: 20%;
+    background: color-mix(in srgb, var(--aura-color-secondary) 44%, transparent);
+  }
+  .aura-pricing-enterprise__card-top {
+    display: flex;
+    gap: var(--aura-space-2);
+    margin-bottom: var(--aura-space-8);
+  }
+  .aura-pricing-enterprise__card-top span {
+    width: 10px;
+    height: 10px;
+    border-radius: var(--aura-radius-pill);
+    background: var(--aura-color-primary);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--aura-color-primary) 10%, transparent);
+  }
+  .aura-pricing-enterprise__card-top span:nth-child(2) {
+    background: var(--aura-color-highlight);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--aura-color-highlight) 10%, transparent);
+  }
+  .aura-pricing-enterprise__card-top span:nth-child(3) {
+    background: var(--aura-color-secondary);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--aura-color-secondary) 10%, transparent);
+  }
+  .aura-pricing-enterprise__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--aura-space-6);
+    position: relative;
+  }
+  .aura-pricing-enterprise__grid::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--aura-color-border) 88%, transparent), transparent);
+  }
+  .aura-pricing-enterprise__col {
+    padding: var(--aura-space-6);
+    border-radius: var(--aura-radius-lg);
+    background: color-mix(in srgb, var(--aura-color-card) 76%, transparent);
+    border: 1px solid color-mix(in srgb, var(--aura-color-border) 72%, transparent);
+    backdrop-filter: blur(14px);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .aura-pricing-enterprise__col:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--aura-color-primary) 28%, var(--aura-color-border));
+    box-shadow: 0 18px 42px color-mix(in srgb, var(--aura-color-primary) 12%, transparent);
+  }
+  .aura-pricing-enterprise__col-head {
+    display: flex;
+    align-items: center;
+    gap: var(--aura-space-3);
+    margin-bottom: var(--aura-space-4);
+  }
+  .aura-pricing-enterprise__icon {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: var(--aura-radius-md);
+    color: var(--aura-color-card);
+    background: var(--aura-gradient-primary);
+    box-shadow: 0 12px 24px color-mix(in srgb, var(--aura-color-primary) 24%, transparent);
+  }
+  .aura-pricing-enterprise__icon svg {
+    width: 22px;
+    height: 22px;
+  }
+  .aura-pricing-enterprise__col h3 {
+    font-family: var(--aura-font-heading);
+    font-size: var(--aura-text-xl);
+    color: var(--aura-color-text);
+    margin: 0;
+  }
+  .aura-pricing-enterprise__desc {
+    color: var(--aura-color-text-secondary);
+    line-height: 1.7;
+    margin: 0 0 var(--aura-space-6);
+  }
+  .aura-pricing-enterprise__col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--aura-space-3);
+  }
+  .aura-pricing-enterprise__col li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--aura-space-2);
+    color: var(--aura-color-text);
+    line-height: 1.5;
+    padding: var(--aura-space-2) 0;
+  }
+  .aura-pricing-enterprise__col li svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    padding: 4px;
+    margin-top: 1px;
+    border-radius: var(--aura-radius-pill);
+    color: var(--aura-color-success);
+    background: color-mix(in srgb, var(--aura-color-success) 12%, transparent);
+  }
+  .aura-pricing-enterprise__footer {
+    margin-top: var(--aura-space-8);
+    padding: var(--aura-space-5);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--aura-space-6);
+    border-radius: var(--aura-radius-lg);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--aura-color-primary) 10%, var(--aura-color-card)) 0%, color-mix(in srgb, var(--aura-color-secondary) 10%, var(--aura-color-card)) 100%);
+    border: 1px solid color-mix(in srgb, var(--aura-color-primary) 18%, var(--aura-color-border));
+  }
+  .aura-pricing-enterprise__footer-eyebrow {
+    display: block;
+    margin-bottom: var(--aura-space-1);
+    color: var(--aura-color-primary);
+    font-size: var(--aura-text-xs);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .aura-pricing-enterprise__footer strong {
+    display: block;
+    color: var(--aura-color-text);
+    font-family: var(--aura-font-heading);
+    font-size: var(--aura-text-lg);
+    line-height: 1.35;
+  }
+  .aura-pricing-enterprise__pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    padding: 10px 16px;
+    border-radius: var(--aura-radius-pill);
+    color: var(--aura-color-card);
+    background: var(--aura-gradient-primary);
+    font-size: var(--aura-text-sm);
+    font-weight: 800;
+    box-shadow: 0 12px 28px color-mix(in srgb, var(--aura-color-primary) 22%, transparent);
+  }
+
+  @media (max-width: 767px) {
+    .aura-pricing-enterprise__grid {
+      grid-template-columns: 1fr;
+      gap: var(--aura-space-5);
+    }
+    .aura-pricing-enterprise__grid::before { display: none; }
+    .aura-pricing-enterprise__footer {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+    .aura-pricing-enterprise__pill {
+      white-space: normal;
+    }
+  }
+
+  @media (max-width: 575px) {
+    .aura-pricing-enterprise {
+      padding: var(--aura-section-padding) var(--aura-space-4);
+    }
+    .aura-pricing-enterprise__header {
+      margin-bottom: var(--aura-space-12);
+    }
+    .aura-pricing-enterprise__card {
+      padding: var(--aura-space-6);
+    }
+  }
+  {% end_scope_css %}
+</style>
+{% end_require_css %}

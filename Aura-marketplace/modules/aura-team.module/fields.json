@@ -1,0 +1,235 @@
+[ {
+  "id" : "heading",
+  "name" : "heading",
+  "label" : "Heading",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Meet the Team"
+}, {
+  "id" : "subheading",
+  "name" : "subheading",
+  "label" : "Subheading",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "The talented people behind our premium themes"
+}, {
+  "id" : "members",
+  "name" : "members",
+  "label" : "Team Members",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 12,
+    "sorting_label_field" : null,
+    "default" : 4
+  },
+  "children" : [ {
+    "id" : "members.member_name",
+    "name" : "member_name",
+    "label" : "Name",
+    "required" : true,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Sarah Johnson"
+  }, {
+    "id" : "members.role",
+    "name" : "role",
+    "label" : "Role",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Founder & CEO"
+  }, {
+    "id" : "members.bio",
+    "name" : "bio",
+    "label" : "Bio",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : ""
+  }, {
+    "id" : "members.avatar",
+    "name" : "avatar",
+    "label" : "Photo",
+    "required" : false,
+    "locked" : false,
+    "responsive" : true,
+    "resizable" : true,
+    "show_loading" : true,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "src" : "https://images.unsplash.com/photo-1689600944138-da3b150d9cb8?w=400&q=80",
+      "alt" : "Team member",
+      "loading" : "lazy",
+      "width" : 128,
+      "height" : 128
+    }
+  }, {
+    "id" : "members.linkedin_url",
+    "name" : "linkedin_url",
+    "label" : "LinkedIn URL",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : ""
+  }, {
+    "id" : "members.twitter_url",
+    "name" : "twitter_url",
+    "label" : "X URL",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : ""
+  }, {
+    "id" : "members.github_url",
+    "name" : "github_url",
+    "label" : "GitHub URL",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : ""
+  }, {
+    "id" : "members.email",
+    "name" : "email",
+    "label" : "Email",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : ""
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "member_name" : "Sarah Johnson",
+    "role" : "Founder & CEO",
+    "avatar" : {
+      "src" : "https://images.unsplash.com/photo-1689600944138-da3b150d9cb8?w=400&q=80",
+      "alt" : "Sarah Johnson"
+    }
+  }, {
+    "member_name" : "Michael Chen",
+    "role" : "Lead Developer",
+    "avatar" : {
+      "src" : "https://images.unsplash.com/photo-1568585105565-e372998a195d?w=400&q=80",
+      "alt" : "Michael Chen"
+    }
+  }, {
+    "member_name" : "Emily Rodriguez",
+    "role" : "Head of Design",
+    "avatar" : {
+      "src" : "https://images.unsplash.com/photo-1762522921456-cdfe882d36c3?w=400&q=80",
+      "alt" : "Emily Rodriguez"
+    }
+  }, {
+    "member_name" : "David Park",
+    "role" : "Customer Success",
+    "avatar" : {
+      "src" : "https://images.unsplash.com/photo-1761522002071-67755dc6c820?w=400&q=80",
+      "alt" : "David Park"
+    }
+  } ]
+}, {
+  "id" : "styles",
+  "name" : "styles",
+  "label" : "Styles",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "styles.card_variant",
+    "name" : "card_variant",
+    "label" : "Card Style",
+    "required" : false,
+    "locked" : false,
+    "display" : "select",
+    "choices" : [ [ "simple", "Simple (photo, name, role)" ], [ "detailed", "Detailed (badge, bio, social links)" ] ],
+    "multiple" : false,
+    "reordering_enabled" : true,
+    "preset" : null,
+    "type" : "choice",
+    "display_width" : null,
+    "default" : "simple"
+  }, {
+    "id" : "styles.columns",
+    "name" : "columns",
+    "label" : "Columns (Desktop)",
+    "required" : false,
+    "locked" : false,
+    "display" : "select",
+    "choices" : [ [ "2", "2" ], [ "3", "3" ], [ "4", "4" ] ],
+    "multiple" : false,
+    "reordering_enabled" : true,
+    "preset" : null,
+    "type" : "choice",
+    "display_width" : null,
+    "default" : "4"
+  }, {
+    "id" : "styles.background_color",
+    "name" : "background_color",
+    "label" : "Section Background",
+    "required" : false,
+    "locked" : false,
+    "inherited_value" : {
+      "property_value_paths" : {
+        "color" : "theme.global_colors.surfaces.background.color"
+      }
+    },
+    "type" : "color",
+    "display_width" : null,
+    "default" : {
+      "color" : "#FFFBF5",
+      "opacity" : 100
+    }
+  }, {
+    "id" : "styles.role_badge_gradient",
+    "name" : "role_badge_gradient",
+    "label" : "Role Badge Gradient",
+    "required" : false,
+    "locked" : false,
+    "visibility" : {
+      "controlling_field" : null,
+      "controlling_field_path" : "styles.card_variant",
+      "controlling_value_regex" : "detailed",
+      "property" : null,
+      "operator" : "EQUAL",
+      "access" : null
+    },
+    "display" : "select",
+    "choices" : [ [ "primary", "Primary" ], [ "secondary", "Secondary" ], [ "accent", "Accent" ], [ "golden", "Golden" ], [ "neon", "Neon" ], [ "rainbow", "Rainbow" ] ],
+    "multiple" : false,
+    "reordering_enabled" : true,
+    "preset" : null,
+    "type" : "choice",
+    "display_width" : null,
+    "default" : "primary"
+  } ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null
+} ]

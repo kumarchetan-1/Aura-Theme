@@ -1,0 +1,139 @@
+:root {
+  --aura-font-heading: 'Sora', sans-serif;
+  --aura-font-body: 'Inter', sans-serif;
+  --aura-font-size: 16px;
+  --aura-heading-weight: 700;
+  --aura-body-line-height: 1.7;
+
+  --aura-color-primary: #F97316;
+  --aura-color-primary-hover: #EA580C;
+  --aura-color-secondary: #14B8A6;
+  --aura-color-secondary-hover: #0D9488;
+  --aura-color-accent: #EF4444;
+  --aura-color-highlight: #EAB308;
+  --aura-color-success: #22C55E;
+  --aura-color-warning: #F59E0B;
+  --aura-color-danger: #EF4444;
+
+  --aura-color-brand-accent-1: #EF4444;
+  --aura-color-brand-accent-2: #F97316;
+  --aura-color-brand-accent-3: #F59E0B;
+  --aura-color-brand-accent-4: #EAB308;
+  --aura-color-brand-accent-5: #22C55E;
+  --aura-color-brand-accent-6: #14B8A6;
+  --aura-color-brand-accent-7: #FB923C;
+
+  --aura-color-bg: #FFFBF5;
+  --aura-color-surface: #FFF8F0;
+  --aura-color-section-light: #FFFBF5;
+  --aura-color-section-dark: #FFFFFF;
+  --aura-color-card: #FFFFFF;
+  --aura-color-text: #292524;
+  --aura-color-text-secondary: #78716C;
+  --aura-color-text-muted: #A8A29E;
+  --aura-color-border: #E7E5E4;
+  --aura-color-input-bg: #FFF8F0;
+  --aura-color-code-bg: #1C1917;
+  --aura-color-code-surface: #292524;
+  --aura-color-code-border: #44403C;
+  --aura-color-code-text: #FAFAF9;
+  --aura-color-code-muted: #A8A29E;
+
+  --aura-gradient-primary: linear-gradient(135deg, var(--aura-color-primary) 0%, var(--aura-color-accent) 100%);
+  --aura-gradient-secondary: linear-gradient(135deg, var(--aura-color-secondary) 0%, var(--aura-color-success) 100%);
+  --aura-gradient-accent: linear-gradient(135deg, var(--aura-color-accent) 0%, var(--aura-color-brand-accent-7) 100%);
+  --aura-gradient-golden: linear-gradient(135deg, var(--aura-color-highlight) 0%, var(--aura-color-warning) 100%);
+  --aura-gradient-neon: linear-gradient(135deg, var(--aura-color-accent) 0%, var(--aura-color-primary) 50%, var(--aura-color-highlight) 100%);
+  --aura-gradient-rainbow: linear-gradient(135deg, var(--aura-color-accent) 0%, var(--aura-color-primary) 25%, var(--aura-color-highlight) 50%, var(--aura-color-success) 75%, var(--aura-color-secondary) 100%);
+
+  --aura-space-1: 4px;
+  --aura-space-2: 8px;
+  --aura-space-3: 12px;
+  --aura-space-4: 16px;
+  --aura-space-5: 20px;
+  --aura-space-6: 24px;
+  --aura-space-8: 32px;
+  --aura-space-10: 40px;
+  --aura-space-12: 48px;
+  --aura-space-16: 64px;
+  --aura-space-24: 96px;
+  --aura-space-32: 128px;
+
+  --aura-radius-sm: 6px;
+  --aura-radius-md: 12px;
+  --aura-radius-lg: 20px;
+  --aura-radius-xl: 32px;
+  --aura-radius-pill: 999px;
+
+  --aura-btn-radius: 12px;
+  --aura-btn-padding-y: 14px;
+  --aura-btn-padding-x: 28px;
+  --aura-btn-font-weight: 500;
+
+  --aura-card-radius: 12px;
+  --aura-card-padding: 24px;
+
+  --aura-table-header-bg: var(--aura-color-primary);
+  --aura-table-header-text: var(--aura-color-card);
+  --aura-table-header-border: transparent;
+  --aura-table-cell-bg: var(--aura-color-card);
+  --aura-table-cell-text: var(--aura-color-text-secondary);
+  --aura-table-border-color: var(--aura-color-border);
+  --aura-table-border-width: 1px;
+  --aura-table-radius: 12px;
+  --aura-table-cell-padding: 14px;
+  --aura-table-stripe-bg: var(--aura-color-surface);
+
+  --aura-blog-listing-filter-gap: 12px;
+  --aura-blog-listing-filter-padding-x: 24px;
+  --aura-blog-listing-filter-padding-y: 12px;
+  --aura-blog-listing-filter-radius: var(--aura-radius-pill);
+  --aura-blog-listing-filter-border-width: 1px;
+  --aura-blog-listing-filter-font-size: var(--aura-text-base);
+  --aura-blog-listing-filter-font-weight: 500;
+  --aura-blog-listing-filter-bg: var(--aura-color-surface);
+  --aura-blog-listing-filter-text: var(--aura-color-text);
+  --aura-blog-listing-filter-border: var(--aura-color-border);
+  --aura-blog-listing-filter-hover-bg: color-mix(in srgb, var(--aura-color-primary) 10%, var(--aura-color-surface));
+  --aura-blog-listing-filter-hover-text: var(--aura-color-primary-hover);
+  --aura-blog-listing-filter-active-bg: var(--aura-color-primary);
+  --aura-blog-listing-filter-active-text: var(--aura-color-card);
+  --aura-blog-listing-filter-active-border: var(--aura-color-primary);
+
+  --aura-blog-tag-radius: 999px;
+  --aura-blog-tag-padding-x: 16px;
+  --aura-blog-tag-padding-y: 7px;
+  --aura-blog-tag-font-size: var(--aura-text-sm);
+  --aura-blog-tag-font-weight: 600;
+  --aura-blog-tag-tint: 15%;
+  --aura-blog-tag-border-tint: 25%;
+  --aura-blog-tag-bg-base: var(--aura-color-card);
+  --aura-blog-tag-accent-1-color: var(--aura-color-brand-accent-6);
+  --aura-blog-tag-accent-2-color: var(--aura-color-secondary);
+  --aura-blog-tag-accent-3-color: var(--aura-color-success);
+  --aura-blog-tag-default-bg: var(--aura-color-surface);
+  --aura-blog-tag-default-text: var(--aura-color-text-secondary);
+  --aura-blog-tag-default-border: var(--aura-color-border);
+  --aura-blog-tag-featured-letter-spacing: 0.08em;
+  --aura-blog-tag-featured-transform: uppercase;
+
+  --aura-container-sm: 640px;
+  --aura-container: 1140px;
+  --aura-container-lg: 1280px;
+  --aura-section-padding: 72px;
+  --aura-content-gap: 24px;
+
+  --aura-shadow-card: 0 1px 3px 0 color-mix(in srgb, var(--aura-color-brand-accent-7) 10%, transparent), 0 1px 2px -1px color-mix(in srgb, var(--aura-color-brand-accent-7) 10%, transparent);
+  --aura-shadow-hover: 0 10px 15px -3px color-mix(in srgb, var(--aura-color-primary) 15%, transparent), 0 4px 6px -4px color-mix(in srgb, var(--aura-color-primary) 10%, transparent);
+  --aura-shadow-floating: 0 20px 25px -5px color-mix(in srgb, var(--aura-color-primary) 15%, transparent), 0 8px 10px -6px color-mix(in srgb, var(--aura-color-primary) 10%, transparent);
+
+  --aura-text-xs: 0.75rem;
+  --aura-text-sm: 0.875rem;
+  --aura-text-base: 1rem;
+  --aura-text-lg: 1.125rem;
+  --aura-text-xl: 1.25rem;
+  --aura-text-2xl: 1.5rem;
+  --aura-text-3xl: 1.875rem;
+  --aura-text-4xl: 2.25rem;
+  --aura-text-5xl: 3rem;
+}

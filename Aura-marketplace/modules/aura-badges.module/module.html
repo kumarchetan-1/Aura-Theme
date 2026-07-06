@@ -1,0 +1,72 @@
+{% from '../../helpers/aura-section-head.html' import aura_section_head %}
+<section class="aura-module aura-badges-wrap{% if module.settings.css__class %} {{ module.settings.css__class }}{% endif %}" {% if module.settings.css__id %}id="{{ module.settings.css__id|escape_attr }}"{% endif %}>
+  <div class="aura-sg__inner">
+    {{ aura_section_head(module.section_head) }}
+
+    {% if module.display_mode == 'showcase_all' %}
+      <div class="aura-sg__subsection">
+        <h3>Status Badges</h3>
+        <div class="aura-badges aura-badges--{{ module.module_styles.alignment }}">
+          <span class="aura-badge aura-badge--primary">Primary</span>
+          <span class="aura-badge aura-badge--secondary">Secondary</span>
+          <span class="aura-badge aura-badge--accent">Accent</span>
+          <span class="aura-badge aura-badge--success">Success</span>
+          <span class="aura-badge aura-badge--warning">Warning</span>
+          <span class="aura-badge aura-badge--danger">Danger</span>
+          <span class="aura-badge aura-badge--outline">Outline</span>
+        </div>
+      </div>
+      <div class="aura-sg__subsection">
+        <h3>Gradient Badges</h3>
+        <div class="aura-badges aura-badges--{{ module.module_styles.alignment }}">
+          <span class="aura-badge aura-badge--gradient">Primary</span>
+          <span class="aura-badge aura-badge--gradient-secondary">Secondary</span>
+          <span class="aura-badge aura-badge--gradient-accent">Accent</span>
+          <span class="aura-badge aura-badge--gradient-golden">Golden</span>
+          <span class="aura-badge aura-badge--gradient-neon">Neon</span>
+          <span class="aura-badge aura-badge--gradient-rainbow">Rainbow</span>
+        </div>
+      </div>
+      <div class="aura-sg__subsection">
+        <h3>Blog Tags</h3>
+        <p class="aura-sg__section-sub">Customize under Theme Settings → Blog → Tags.</p>
+        <div class="aura-badges aura-badges--{{ module.module_styles.alignment }}">
+          <span class="aura-badge aura-blog-tag aura-blog-tag--default">Default</span>
+          <span class="aura-badge aura-blog-tag aura-blog-tag--topic-accent-1">Topic Accent 1</span>
+          <span class="aura-badge aura-blog-tag aura-blog-tag--topic-accent-2">Topic Accent 2</span>
+          <span class="aura-badge aura-blog-tag aura-blog-tag--topic-accent-3">Topic Accent 3</span>
+          <span class="aura-badge aura-badge--gradient aura-blog-tag">Featured</span>
+        </div>
+      </div>
+      <div class="aura-sg__subsection">
+        <h3>Blog Listing Filters</h3>
+        <p class="aura-sg__section-sub">Customize under Theme Settings → Blog → Listing Filters.</p>
+        <div class="aura-sg__blog-filters">
+          <span class="aura-blog-listing__filter is-active">All Posts</span>
+          <span class="aura-blog-listing__filter">Design</span>
+          <span class="aura-blog-listing__filter">Marketing</span>
+        </div>
+      </div>
+    {% else %}
+      <div class="aura-badges aura-badges--{{ module.module_styles.alignment }}">
+        {% for item in module.badges %}
+          <span class="aura-badge aura-badge--{{ item.variant }}">{{ item.badge_text }}</span>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% require_css %}
+<style>{% scope_css %}
+.aura-badges-wrap {
+  background: {{ module.module_styles.background_color.color }};
+  padding: {{ module.paddings.padding_top }}px var(--aura-space-6) {{ module.paddings.padding_bottom }}px;
+}
+.aura-sg__blog-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--aura-blog-listing-filter-gap);
+}
+{% end_scope_css %}</style>
+{% end_require_css %}

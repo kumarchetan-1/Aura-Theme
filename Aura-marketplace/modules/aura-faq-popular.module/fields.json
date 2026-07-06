@@ -1,0 +1,130 @@
+[ {
+  "id" : "badge",
+  "name" : "badge",
+  "label" : "Badge",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Most Popular"
+}, {
+  "id" : "badge_style",
+  "name" : "badge_style",
+  "label" : "Badge Style",
+  "required" : false,
+  "locked" : false,
+  "display" : "select",
+  "choices" : [ [ "aura-badge--outline", "Outline" ], [ "aura-badge--gradient", "Gradient" ] ],
+  "multiple" : false,
+  "reordering_enabled" : true,
+  "preset" : null,
+  "type" : "choice",
+  "display_width" : null,
+  "default" : "aura-badge--outline"
+}, {
+  "id" : "heading",
+  "name" : "heading",
+  "label" : "Heading",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Popular Questions"
+}, {
+  "id" : "subheading",
+  "name" : "subheading",
+  "label" : "Subheading",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Quick answers to the most common questions"
+}, {
+  "id" : "questions",
+  "name" : "questions",
+  "label" : "Questions",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 12,
+    "sorting_label_field" : null,
+    "default" : 6
+  },
+  "children" : [ {
+    "id" : "questions.question",
+    "name" : "question",
+    "label" : "Question",
+    "required" : true,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "How do I install the theme?"
+  }, {
+    "id" : "questions.answer",
+    "name" : "answer",
+    "label" : "Answer",
+    "required" : false,
+    "locked" : false,
+    "type" : "richtext",
+    "display_width" : null,
+    "default" : "<p>Installation is simple and takes just a few minutes. Download the theme package, upload it to your HubSpot account, and follow our step-by-step installation guide in the documentation.</p>"
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "question" : "How do I install the theme?",
+    "answer" : "<p>Installation is simple and takes just a few minutes. Download the theme package, upload it to your HubSpot account, and follow our step-by-step installation guide in the documentation.</p>"
+  }, {
+    "question" : "Can I customize the colors and fonts?",
+    "answer" : "<p>Absolutely! The theme uses a global design token system that allows you to customize all colors, fonts, spacing, and other design properties from a central location without touching code.</p>"
+  }, {
+    "question" : "Do I get free updates?",
+    "answer" : "<p>Yes! All purchases include lifetime updates. Whenever we release new features, improvements, or bug fixes, you'll receive them automatically at no additional cost.</p>"
+  }, {
+    "question" : "Is technical support included?",
+    "answer" : "<p>Yes, all plans include email support. Our team typically responds within 24 hours on business days. Premium plans include priority support with faster response times.</p>"
+  }, {
+    "question" : "Can I use this theme for client projects?",
+    "answer" : "<p>Yes! Our license allows you to use the theme for unlimited client projects. You can build as many websites as you want for your clients.</p>"
+  }, {
+    "question" : "What if I'm not satisfied with the theme?",
+    "answer" : "<p>We offer a 30-day money-back guarantee. If the theme doesn't meet your needs, simply contact us within 30 days of purchase for a full refund, no questions asked.</p>"
+  } ]
+}, {
+  "id" : "styles",
+  "name" : "styles",
+  "label" : "Styles",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "styles.background_color",
+    "name" : "background_color",
+    "label" : "Section Background",
+    "required" : false,
+    "locked" : false,
+    "inherited_value" : {
+      "property_value_paths" : {
+        "color" : "theme.global_colors.surfaces.section_dark.color"
+      }
+    },
+    "type" : "color",
+    "display_width" : null,
+    "default" : {
+      "color" : "#FFFFFF",
+      "opacity" : 100
+    }
+  } ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null
+} ]

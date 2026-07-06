@@ -1,0 +1,346 @@
+<!--
+  templateType: blog_post
+  isAvailableForNewContent: true
+  label: Blog Post
+  screenshotPath: ../images/aura-previews/templates/blog-post.png
+-->
+{% extends './layouts/base.html' %}
+{% from '../helpers/aura-blog.html' import aura_blog_read_time, aura_blog_post_featured_src, aura_blog_fallback_image, aura_blog_updated_date, aura_blog_related_card, aura_blog_topic_class, aura_blog_author_avatar_src, aura_blog_author_initials, aura_blog_selected_id %}
+
+{{ require_css(get_asset_url('../css/aura-blog.css')) }}
+
+{% boolean "show_author_card" label="Show author card", value=true, export_to_template_context=true, no_wrapper=true %}
+{% boolean "show_author_avatar" label="Show author avatar in header", value=true, export_to_template_context=true, no_wrapper=true %}
+{% boolean "show_tag_badge" label="Show tag badge below breadcrumbs", value=true, export_to_template_context=true, no_wrapper=true %}
+{% boolean "show_post_tags" label="Show post tags above comments", value=true, export_to_template_context=true, no_wrapper=true %}
+{% text "author_role" label="Author role (optional, e.g. CEO & Founder)", value="", export_to_template_context=true, no_wrapper=true %}
+{% boolean "show_share_links" label="Show share links", value=true, export_to_template_context=true, no_wrapper=true %}
+{% boolean "show_related_posts" label="Show related posts", value=true, export_to_template_context=true, no_wrapper=true %}
+{% text "related_heading" label="Related posts heading", value="Keep Building — Explore More Setup Guides", export_to_template_context=true, no_wrapper=true %}
+{% choice "related_source" label="Related posts source", value="tags", choices="tags,popular,blog,manual", export_to_template_context=true, no_wrapper=true %}
+{% module "related_blog_select"
+  path="@hubspot/post_listing",
+  label="Blog for related posts (optional — uses current blog if empty)",
+  select_blog="",
+  listing_type="recent",
+  max_links=0,
+  list_title="",
+  export_to_template_context=true,
+  no_wrapper=true
+%}
+{% text "related_tags" label="Tag slugs (comma-separated, optional)", value="", export_to_template_context=true, no_wrapper=true %}
+{% text "manual_post_ids" label="Manual post IDs (comma-separated)", value="", export_to_template_context=true, no_wrapper=true %}
+{% choice "related_post_count" label="Number of related posts", value="6", choices="3,4,6,8,9,12", export_to_template_context=true, no_wrapper=true %}
+
+{% set wpm = 200 %}
+{% set show_author_card = widget_data.show_author_card.value|default(true) %}
+{% set show_author_avatar = widget_data.show_author_avatar.value|default(true) %}
+{% set show_tag_badge = widget_data.show_tag_badge.value|default(true) %}
+{% set show_post_tags = widget_data.show_post_tags.value|default(true) %}
+{% set author_role_raw = widget_data.author_role.value|default('')|trim %}
+{% set author_role = author_role_raw if author_role_raw and author_role_raw|lower not in ['null', 'none', 'undefined'] else '' %}
+{% set show_share_links = widget_data.show_share_links.value|default(true) %}
+{% set show_related_posts = widget_data.show_related_posts.value|default(true) %}
+{% set related_heading = widget_data.related_heading.value|default('Keep Building — Explore More Setup Guides') %}
+{% set related_source = widget_data.related_source.value|default('tags') %}
+{% set related_post_count = widget_data.related_post_count.value|default('6')|int %}
+{% set related_blog_selected = '' %}
+{% if widget_data.related_blog_select is defined %}
+  {% if widget_data.related_blog_select.select_blog is defined %}
+    {% set related_blog_selected = widget_data.related_blog_select.select_blog %}
+  {% elif widget_data.related_blog_select.body is defined and widget_data.related_blog_select.body.select_blog is defined %}
+    {% set related_blog_selected = widget_data.related_blog_select.body.select_blog %}
+  {% endif %}
+{% endif %}
+{% set related_blog_id = aura_blog_selected_id(related_blog_selected, group.id) %}
+{% set related_tags_override = widget_data.related_tags.value|default('')|trim %}
+{% set manual_post_ids = widget_data.manual_post_ids.value|default('')|trim %}
+
+{% if content.blog_author_list and content.blog_author_list|length > 0 %}
+  {% set authors = content.blog_author_list %}
+{% elif content.blog_post_author %}
+  {% set authors = [content.blog_post_author] %}
+{% else %}
+  {% set authors = [] %}
+{% endif %}
+
+{% set primary_author = authors[0] if authors|length > 0 else none %}
+{% set author_avatar_src = aura_blog_author_avatar_src(primary_author) if primary_author else '' %}
+{% if content.tag_list and content.tag_list|length > 0 %}
+  {% set post_tags = content.tag_list %}
+{% elif content.topic_list and content.topic_list|length > 0 %}
+  {% set post_tags = content.topic_list %}
+{% else %}
+  {% set post_tags = [] %}
+{% endif %}
+{% if content.tag_list and content.tag_list|length > 0 %}
+  {% set post_topic = content.tag_list[0] %}
+{% elif content.topic_list and content.topic_list|length > 0 %}
+  {% set post_topic = content.topic_list[0] %}
+{% else %}
+  {% set post_topic = none %}
+{% endif %}
+{% set topic_name = post_topic.name if post_topic else 'Article' %}
+{% set topic_slug = post_topic.slug if post_topic else '' %}
+{% set topic_lower = aura_blog_topic_class(1) %}
+{% set share_url = content.absolute_url|urlencode %}
+{% set share_title = content.name|urlencode %}
+{% set share_email_subject = content.name|urlencode %}
+{% set share_email_body = ('Check out this article: ' ~ content.absolute_url)|urlencode %}
+{% set blog_tag_pulse = theme.blog.tags.featured.show_pulse_dot if theme.blog.tags and theme.blog.tags.featured else true %}
+{% set show_article_update_date = theme.blog.show_article_update_date if theme.blog is defined and theme.blog.show_article_update_date is defined else false %}
+
+{% block body %}
+<main id="main-content" class="body-container-wrapper">
+  <article class="aura-blog-post{% if not blog_tag_pulse %} aura-blog-post--no-tag-pulse{% endif %}" data-share-url="{{ content.absolute_url|escape_attr }}">
+    <div class="aura-blog-post__inner">
+      <div class="aura-blog-post__layout">
+        <div class="aura-blog-post__main">
+          <nav class="aura-blog-post__breadcrumbs" aria-label="Breadcrumb">
+            <ol>
+              <li class="aura-blog-post__breadcrumb-item aura-blog-post__breadcrumb-item--accent">
+                <a href="/" class="aura-blog-post__breadcrumb-home" aria-label="Home">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V9.5z"/></svg>
+                </a>
+              </li>
+              <li class="aura-blog-post__breadcrumb-item aura-blog-post__breadcrumb-item--accent">
+                <a href="{{ group.absolute_url|escape_url }}">{{ group.public_title }}</a>
+              </li>
+              {% if post_topic and topic_slug %}
+                <li class="aura-blog-post__breadcrumb-item aura-blog-post__breadcrumb-item--accent">
+                  <a href="{{ blog_tag_url(group.id, topic_slug)|escape_url }}">{{ topic_name }}</a>
+                </li>
+              {% endif %}
+              <li class="aura-blog-post__breadcrumb-item aura-blog-post__breadcrumb-item--current" aria-current="page">
+                <span>{{ content.name }}</span>
+              </li>
+            </ol>
+          </nav>
+
+          {% if show_tag_badge and post_topic and topic_slug %}
+            <a href="{{ blog_tag_url(group.id, topic_slug)|escape_url }}" class="aura-badge aura-blog-tag aura-blog-post__tag-badge aura-blog-tag--{{ topic_lower }}">
+              <span class="aura-blog-post__tag-badge-dot" aria-hidden="true"></span>
+              <span class="aura-blog-post__tag-badge-text">{{ topic_name }}</span>
+            </a>
+          {% endif %}
+
+          <header class="aura-blog-post__header">
+            <h1 class="aura-blog-post__title">{{ content.name }}</h1>
+
+            <div class="aura-blog-post__byline">
+              <div class="aura-blog-post__byline-left">
+                {% if primary_author %}
+                  {% if show_author_avatar %}
+                    {% if author_avatar_src %}
+                      <img
+                        class="aura-blog-post__byline-avatar"
+                        src="{{ author_avatar_src|escape_url }}"
+                        alt="{{ primary_author.display_name|escape_attr }}"
+                        width="56"
+                        height="56"
+                        loading="eager"
+                      />
+                    {% else %}
+                      <span class="aura-blog-post__byline-avatar aura-blog-post__byline-avatar--initials" aria-hidden="true">{{ aura_blog_author_initials(primary_author) }}</span>
+                    {% endif %}
+                  {% endif %}
+                  <div class="aura-blog-post__byline-identity">
+                    <p class="aura-blog-post__byline-name">
+                      {% if primary_author.slug %}
+                        <a href="{{ blog_author_url(group.id, primary_author.slug)|escape_url }}">{{ primary_author.display_name }}</a>
+                      {% else %}
+                        {{ primary_author.display_name }}
+                      {% endif %}
+                    </p>
+                    {% if author_role %}
+                      <p class="aura-blog-post__byline-role">{{ author_role }}</p>
+                    {% endif %}
+                  </div>
+                {% endif %}
+              </div>
+
+              <div class="aura-blog-post__byline-right">
+                <p class="aura-blog-post__byline-stat">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  <span>Published {{ content.publish_date|format_date('medium') }}</span>
+                </p>
+                {% if show_article_update_date %}
+                  <p class="aura-blog-post__byline-stat aura-blog-post__byline-stat--updated">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                    <span>Updated {{ aura_blog_updated_date(content) }}</span>
+                  </p>
+                {% endif %}
+                <p class="aura-blog-post__byline-stat">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span>{{ aura_blog_read_time(content, wpm) }}</span>
+                </p>
+              </div>
+            </div>
+          </header>
+
+          <figure class="aura-blog-post__figure">
+            {% set post_featured_fallback = aura_blog_fallback_image(0) %}
+            <img
+              src="{{ aura_blog_post_featured_src(content)|escape_url }}"
+              alt="{{ content.featured_image_alt_text|default(content.name)|escape_attr }}"
+              loading="eager"
+              data-fallback="{{ post_featured_fallback|escape_attr }}"
+              class="aura-blog-post__media-img"
+            />
+          </figure>
+
+          <div class="aura-blog-post__toc-mobile-slot" data-aura-toc-mobile-slot></div>
+
+          <div class="aura-blog-post__body" data-aura-blog-body>
+            {{ content.post_body }}
+          </div>
+
+          <div class="aura-blog-post__sidebar-mobile-slot" data-aura-sidebar-mobile-slot></div>
+
+          <div class="aura-blog-post__post-footer">
+            {% if show_post_tags and post_tags|length > 0 %}
+              <div class="aura-blog-post__tags" aria-label="Post tags">
+                {% for tag in post_tags %}
+                  <a href="{{ blog_tag_url(group.id, tag.slug)|escape_url }}" class="aura-badge aura-blog-tag aura-blog-tag--{{ aura_blog_topic_class(loop.index) }}">#{{ tag.name }}</a>
+                {% endfor %}
+              </div>
+            {% endif %}
+
+            {% if show_share_links %}
+              <section class="aura-blog-post__share-inline" aria-label="Share this article">
+                <span class="aura-blog-post__share-inline-label">Share:</span>
+                <div class="aura-blog-post__share-inline-links">
+                  <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                  <a href="https://twitter.com/intent/tweet?url={{ share_url }}&text={{ share_title }}" target="_blank" rel="noopener noreferrer">X</a>
+                  <a href="mailto:?subject={{ share_email_subject }}&body={{ share_email_body }}">Email</a>
+                  <button type="button" class="aura-blog-post__share-inline-copy" data-aura-copy-link data-share-url="{{ content.absolute_url|escape_attr }}">
+                    <span data-copy-label>Copy link</span>
+                  </button>
+                </div>
+              </section>
+            {% endif %}
+
+            {% if show_author_card and primary_author %}
+              <aside class="aura-blog-post__author aura-card-preset" data-aura-blog-author>
+                <div class="aura-blog-post__author-inner">
+                  {% if author_avatar_src %}
+                    <img class="aura-blog-post__author-avatar aura-blog-post__author-avatar--card" src="{{ author_avatar_src|escape_url }}" alt="{{ primary_author.display_name|escape_attr }}" width="140" height="140" loading="lazy" />
+                  {% else %}
+                    <span class="aura-blog-post__author-avatar aura-blog-post__author-avatar--card aura-blog-post__author-avatar--initials" aria-hidden="true">{{ aura_blog_author_initials(primary_author) }}</span>
+                  {% endif %}
+                  <div class="aura-blog-post__author-content">
+                    <p class="aura-blog-post__author-eyebrow">About the author:</p>
+                    <h2 class="aura-blog-post__author-name">{{ primary_author.display_name }}</h2>
+                    {% if author_role %}
+                      <p class="aura-blog-post__author-role">{{ author_role }}</p>
+                    {% endif %}
+                    {% if primary_author.bio and primary_author.bio|string|trim and primary_author.bio|string|trim|lower not in ['null', 'none', 'undefined'] %}
+                      <p class="aura-blog-post__author-bio">{{ primary_author.bio }}</p>
+                    {% else %}
+                      <p class="aura-blog-post__author-bio">Contributor at {{ group.public_title }}</p>
+                    {% endif %}
+                    <div class="aura-blog-post__author-links">
+                      {% if primary_author.slug %}
+                        <a href="{{ blog_author_url(group.id, primary_author.slug)|escape_url }}">More articles →</a>
+                      {% endif %}
+                      {% if primary_author.linkedin %}
+                        <a href="{{ primary_author.linkedin|escape_url }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                      {% endif %}
+                    </div>
+                  </div>
+                </div>
+              </aside>
+            {% endif %}
+          </div>
+
+          {% if group.allow_comments %}
+            <section class="aura-blog-post__comments aura-card-preset">
+              {% module "blog_comments" path="@hubspot/blog_comments" %}
+            </section>
+          {% endif %}
+        </div>
+
+        <div class="aura-blog-post__sidebar">
+          {% module "blog_post_sidebar"
+            path="../modules/aura-blog-post-sidebar.module",
+            label="Blog sidebar",
+            no_wrapper=True
+          %}
+        </div>
+      </div>
+
+    </div>
+
+    {% if show_related_posts %}
+      <section class="aura-blog-related" aria-labelledby="aura-blog-related-heading">
+        <div class="aura-blog-related__inner">
+          <h2 id="aura-blog-related-heading" class="aura-blog-related__heading">{{ related_heading }}</h2>
+          <div class="aura-blog-related__grid">
+            {% if related_source == 'manual' and manual_post_ids %}
+              {% related_blog_posts
+                limit=related_post_count,
+                blog_post_override="{{ manual_post_ids }}",
+                no_wrapper=True,
+                post_formatter="aura_blog_related_card"
+              %}
+            {% elif related_source == 'popular' %}
+              {% set popular_posts = blog_popular_posts(related_blog_id, related_post_count + 4) %}
+              {% set ns = namespace(count=0) %}
+              {% for post in popular_posts %}
+                {% if post.id != content.id and ns.count < related_post_count %}
+                  {{ aura_blog_related_card(post) }}
+                  {% set ns.count = ns.count + 1 %}
+                {% endif %}
+              {% endfor %}
+            {% elif related_source == 'blog' %}
+              {% set blog_posts = blog_recent_posts(related_blog_id, related_post_count + 4) %}
+              {% set ns = namespace(count=0) %}
+              {% for post in blog_posts %}
+                {% if post.id != content.id and ns.count < related_post_count %}
+                  {{ aura_blog_related_card(post) }}
+                  {% set ns.count = ns.count + 1 %}
+                {% endif %}
+              {% endfor %}
+            {% else %}
+              {% if related_tags_override %}
+                {% related_blog_posts
+                  limit=related_post_count,
+                  tags=related_tags_override,
+                  tag_boost="100",
+                  no_wrapper=True,
+                  post_formatter="aura_blog_related_card"
+                %}
+              {% else %}
+                {% related_blog_posts
+                  limit=related_post_count,
+                  tag_boost="100",
+                  no_wrapper=True,
+                  post_formatter="aura_blog_related_card"
+                %}
+              {% endif %}
+            {% endif %}
+          </div>
+        </div>
+      </section>
+    {% endif %}
+  </article>
+
+  {% module "blog_post_footer_cta"
+    path="../modules/aura-cta-banner.module",
+    heading="Enjoyed This Article?",
+    subheading="Explore Aura and start building your next website with a modern HubSpot theme.",
+    buttons=[
+      { "text": "View Pricing", "style": "aura-btn--white-solid", "link": { "url": { "href": "/aura-pricing" } } },
+      { "text": "Contact Us", "style": "aura-btn--outline-white", "link": { "url": { "href": "/aura-contact" } } }
+    ],
+    styles={
+      "layout": "full_bleed",
+      "variant": "gradient",
+      "section_background": "gradient",
+      "background_color": { "color": theme.primary_color.color, "opacity": 100 }
+    }
+  %}
+</main>
+
+{{ require_js(get_asset_url('../js/aura-blog-post.js')) }}
+{% endblock body %}

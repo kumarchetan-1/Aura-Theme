@@ -1,0 +1,298 @@
+[ {
+  "id" : "use_cases",
+  "name" : "use_cases",
+  "label" : "Use Cases",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 9,
+    "sorting_label_field" : null,
+    "default" : 6
+  },
+  "children" : [ {
+    "id" : "use_cases.icon_type",
+    "name" : "icon_type",
+    "label" : "Icon",
+    "required" : false,
+    "locked" : false,
+    "display" : "select",
+    "choices" : [ [ "building", "Building / Agency" ], [ "shopping", "Shopping / E-Commerce" ], [ "briefcase", "Briefcase / SaaS" ], [ "rocket", "Rocket / Startup" ], [ "graduation", "Education" ], [ "stethoscope", "Healthcare" ] ],
+    "multiple" : false,
+    "reordering_enabled" : true,
+    "preset" : null,
+    "type" : "choice",
+    "display_width" : null,
+    "default" : "building"
+  }, {
+    "id" : "use_cases.title",
+    "name" : "title",
+    "label" : "Title",
+    "required" : true,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Agencies"
+  }, {
+    "id" : "use_cases.description",
+    "name" : "description",
+    "label" : "Description",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Build stunning client websites quickly and efficiently"
+  }, {
+    "id" : "use_cases.features",
+    "name" : "features",
+    "label" : "Features",
+    "required" : false,
+    "locked" : false,
+    "occurrence" : {
+      "min" : 1,
+      "max" : 6,
+      "sorting_label_field" : null,
+      "default" : 4
+    },
+    "children" : [ {
+      "id" : "use_cases.features.feature_text",
+      "name" : "feature_text",
+      "label" : "Feature",
+      "required" : false,
+      "locked" : false,
+      "allow_new_line" : false,
+      "type" : "text",
+      "display_width" : null,
+      "default" : "White-label ready"
+    } ],
+    "tab" : "CONTENT",
+    "expanded" : false,
+    "group_occurrence_meta" : null,
+    "type" : "group",
+    "display_width" : null,
+    "default" : [ {
+      "feature_text" : "White-label ready"
+    }, {
+      "feature_text" : "Multi-client management"
+    }, {
+      "feature_text" : "Fast deployment"
+    }, {
+      "feature_text" : "Customizable branding"
+    } ]
+  }, {
+    "id" : "use_cases.stat_value",
+    "name" : "stat_value",
+    "label" : "Stat Value",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "5x"
+  }, {
+    "id" : "use_cases.stat_label",
+    "name" : "stat_label",
+    "label" : "Stat Label",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Faster builds"
+  }, {
+    "id" : "use_cases.link_text",
+    "name" : "link_text",
+    "label" : "Link Text",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Learn More"
+  }, {
+    "id" : "use_cases.link",
+    "name" : "link",
+    "label" : "Link",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT" ],
+    "show_advanced_rel_options" : false,
+    "type" : "link",
+    "display_width" : null,
+    "default" : {
+      "url" : {
+        "type" : "EXTERNAL",
+        "href" : "/aura-contact"
+      }
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "icon_type" : "building",
+    "title" : "Agencies",
+    "description" : "Build stunning client websites quickly and efficiently",
+    "features" : [ {
+      "feature_text" : "White-label ready"
+    }, {
+      "feature_text" : "Multi-client management"
+    }, {
+      "feature_text" : "Fast deployment"
+    }, {
+      "feature_text" : "Customizable branding"
+    } ],
+    "stat_value" : "5x",
+    "stat_label" : "Faster builds",
+    "link_text" : "Learn More",
+    "link" : {
+      "url" : {
+        "type" : "EXTERNAL",
+        "href" : "/aura-contact"
+      }
+    }
+  }, {
+    "icon_type" : "shopping",
+    "title" : "E-Commerce",
+    "description" : "Create high-converting online stores that drive sales",
+    "features" : [ {
+      "feature_text" : "Product showcases"
+    }, {
+      "feature_text" : "Shopping cart ready"
+    }, {
+      "feature_text" : "Payment integration"
+    }, {
+      "feature_text" : "Inventory displays"
+    } ],
+    "stat_value" : "3x",
+    "stat_label" : "Higher conversions",
+    "link_text" : "Learn More",
+    "link" : {
+      "url" : {
+        "type" : "EXTERNAL",
+        "href" : "/aura-contact"
+      }
+    }
+  }, {
+    "icon_type" : "briefcase",
+    "title" : "SaaS Companies",
+    "description" : "Launch professional product websites in minutes",
+    "features" : [ {
+      "feature_text" : "Feature presentations"
+    }, {
+      "feature_text" : "Pricing tables"
+    }, {
+      "feature_text" : "Demo requests"
+    }, {
+      "feature_text" : "Customer testimonials"
+    } ],
+    "stat_value" : "2x",
+    "stat_label" : "Lead increase",
+    "link_text" : "Learn More",
+    "link" : {
+      "url" : {
+        "type" : "EXTERNAL",
+        "href" : "/aura-contact"
+      }
+    }
+  }, {
+    "icon_type" : "rocket",
+    "title" : "Startups",
+    "description" : "Get your MVP to market faster with ready-to-use templates",
+    "features" : [ {
+      "feature_text" : "Quick setup"
+    }, {
+      "feature_text" : "Cost-effective"
+    }, {
+      "feature_text" : "Scalable design"
+    }, {
+      "feature_text" : "Growth-focused"
+    } ],
+    "stat_value" : "80%",
+    "stat_label" : "Time saved",
+    "link_text" : "Learn More",
+    "link" : {
+      "url" : {
+        "type" : "EXTERNAL",
+        "href" : "/aura-contact"
+      }
+    }
+  }, {
+    "icon_type" : "graduation",
+    "title" : "Education",
+    "description" : "Engaging websites for schools and online courses",
+    "features" : [ {
+      "feature_text" : "Course listings"
+    }, {
+      "feature_text" : "Student portals"
+    }, {
+      "feature_text" : "Event calendars"
+    }, {
+      "feature_text" : "Resource libraries"
+    } ],
+    "stat_value" : "+45%",
+    "stat_label" : "Student engagement",
+    "link_text" : "Learn More",
+    "link" : {
+      "url" : {
+        "type" : "EXTERNAL",
+        "href" : "/aura-contact"
+      }
+    }
+  }, {
+    "icon_type" : "stethoscope",
+    "title" : "Healthcare",
+    "description" : "Professional websites for medical practices",
+    "features" : [ {
+      "feature_text" : "Appointment booking"
+    }, {
+      "feature_text" : "Service listings"
+    }, {
+      "feature_text" : "Patient resources"
+    }, {
+      "feature_text" : "HIPAA compliant"
+    } ],
+    "stat_value" : "+60%",
+    "stat_label" : "Patient inquiries",
+    "link_text" : "Learn More",
+    "link" : {
+      "url" : {
+        "type" : "EXTERNAL",
+        "href" : "/aura-contact"
+      }
+    }
+  } ]
+}, {
+  "id" : "styles",
+  "name" : "styles",
+  "label" : "Styles",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "styles.background_color",
+    "name" : "background_color",
+    "label" : "Background",
+    "required" : false,
+    "locked" : false,
+    "inherited_value" : {
+      "property_value_paths" : {
+        "color" : "theme.global_colors.surfaces.background.color"
+      }
+    },
+    "type" : "color",
+    "display_width" : null,
+    "default" : {
+      "color" : "#FFFBF5",
+      "opacity" : 100
+    }
+  } ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null
+} ]

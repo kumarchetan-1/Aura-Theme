@@ -1,0 +1,90 @@
+{% from '../../helpers/aura-bg.html' import aura_section_background %}
+{% from '../../helpers/aura-hero-backdrop.html' import aura_hero_backdrop %}
+{{ require_css(get_asset_url('../../css/aura-hero-backdrops.css')) }}
+{% set bg_treatment = module.styles.background_treatment|default('mesh-light') %}
+{% set bg_image = module.styles.background_image %}
+{% set image_overlay = module.styles.image_overlay|default('gradient') %}
+{% set on_dark = false %}
+<div class="aura-cs-intro aura-cs-intro--treatment-{{ bg_treatment }}{% if on_dark %} aura-cs-intro--on-dark{% endif %}" aria-labelledby="aura-cs-intro-heading-{{ name }}">
+  {{ aura_hero_backdrop(bg_treatment, bg_image, image_overlay) }}
+  <div class="aura-cs-intro__inner">
+    {% if module.badge %}
+      <span class="aura-badge {{ module.badge_style|default('aura-badge--gradient') }}">{{ module.badge }}</span>
+    {% endif %}
+    {% if module.heading %}
+      <h1 id="aura-cs-intro-heading-{{ name }}" class="aura-cs-intro__heading">{{ module.heading }}</h1>
+    {% endif %}
+    {% if module.subheading %}
+      <p class="aura-cs-intro__subheading">{{ module.subheading }}</p>
+    {% endif %}
+    {% if module.hero_image.src %}
+      {% set loadingAttr = module.hero_image.loading != 'disabled' ? 'loading="' ~ module.hero_image.loading ~ '"' : '' %}
+      <img
+        class="aura-cs-intro__image"
+        src="{{ module.hero_image.src|escape_url }}"
+        alt="{{ module.hero_image.alt|escape_attr }}"
+        {{ loadingAttr }}
+        width="{{ module.hero_image.width }}"
+        height="{{ module.hero_image.height }}"
+      />
+    {% endif %}
+  </div>
+</div>
+
+{% require_css %}
+<style>
+  {% scope_css %}
+  .aura-cs-intro {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: {{ aura_section_background(module.styles, theme.global_colors.surfaces.background.color) }};
+    padding: 96px var(--aura-space-6) 0;
+  }
+  .aura-cs-intro--treatment-gradient-dark {
+    background: var(--aura-color-bg);
+  }
+  .aura-cs-intro__inner {
+    position: relative;
+    z-index: 1;
+    max-width: var(--aura-container-lg);
+    margin: 0 auto;
+  }
+  .aura-cs-intro .aura-badge { margin-bottom: var(--aura-space-6); }
+  .aura-cs-intro__heading {
+    font-family: var(--aura-font-heading);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--aura-color-text);
+    margin: 0 0 var(--aura-space-6);
+    max-width: 48rem;
+    letter-spacing: -0.02em;
+  }
+  .aura-cs-intro__subheading {
+    font-size: var(--aura-text-xl);
+    color: var(--aura-color-text-secondary);
+    line-height: 1.7;
+    margin: 0 0 var(--aura-space-12);
+    max-width: 48rem;
+  }
+  .aura-cs-intro__image {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    border-radius: var(--aura-radius-xl);
+    box-shadow:
+      0 28px 56px color-mix(in srgb, var(--aura-color-text) 14%, transparent),
+      0 0 0 1px color-mix(in srgb, var(--aura-color-card) 35%, transparent);
+    display: block;
+  }
+  @media (max-width: 767px) {
+    .aura-cs-intro { padding-top: 80px; }
+    .aura-cs-intro__image { height: 280px; }
+  }
+  @media (max-width: 575px) {
+    .aura-cs-intro { padding: 64px var(--aura-space-4) 0; }
+  }
+  {% end_scope_css %}
+</style>
+{% end_require_css %}

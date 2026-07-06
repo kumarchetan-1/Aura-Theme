@@ -1,0 +1,308 @@
+[ {
+  "id" : "logo",
+  "name" : "logo",
+  "label" : "Logo",
+  "required" : false,
+  "locked" : true,
+  "responsive" : true,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "https://23677927.fs1.hubspotusercontent-na1.net/hubfs/23677927/Untitled%20design.svg",
+    "alt" : "Untitled design",
+    "size_type" : "auto_custom_max",
+    "width" : 963,
+    "height" : 295,
+    "loading" : "eager",
+    "max_width" : 963,
+    "max_height" : 295
+  }
+}, {
+  "id" : "logo_link",
+  "name" : "logo_link",
+  "label" : "Logo Link",
+  "required" : false,
+  "locked" : true,
+  "supported_types" : [ "EXTERNAL", "CONTENT", "BLOG" ],
+  "show_advanced_rel_options" : false,
+  "type" : "link",
+  "display_width" : null,
+  "default" : {
+    "url" : {
+      "type" : "EXTERNAL",
+      "href" : "/",
+      "content_id" : null
+    },
+    "open_in_new_tab" : false,
+    "no_follow" : false
+  }
+}, {
+  "id" : "menu",
+  "name" : "menu",
+  "label" : "Navigation Menu",
+  "required" : false,
+  "locked" : true,
+  "type" : "menu",
+  "display_width" : null
+}, {
+  "id" : "utility_link",
+  "name" : "utility_link",
+  "label" : "Utility Link",
+  "required" : false,
+  "locked" : true,
+  "children" : [ {
+    "id" : "utility_link.show",
+    "name" : "show",
+    "label" : "Show Utility Link",
+    "required" : false,
+    "locked" : false,
+    "display" : "checkbox",
+    "type" : "boolean",
+    "display_width" : null,
+    "default" : true
+  }, {
+    "id" : "utility_link.text",
+    "name" : "text",
+    "label" : "Text",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Style Guide"
+  }, {
+    "id" : "utility_link.link",
+    "name" : "link",
+    "label" : "Link",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT" ],
+    "show_advanced_rel_options" : false,
+    "type" : "link",
+    "display_width" : null,
+    "default" : {
+      "url" : {
+        "type" : "EXTERNAL",
+        "href" : "/aura-style-guide"
+      }
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : {
+    "show" : true,
+    "text" : "Style Guide",
+    "link" : {
+      "url" : {
+        "type" : "EXTERNAL",
+        "href" : "/aura-style-guide"
+      }
+    }
+  }
+}, {
+  "id" : "cta_buttons",
+  "name" : "cta_buttons",
+  "label" : "CTA Buttons",
+  "required" : false,
+  "locked" : true,
+  "occurrence" : {
+    "min" : 0,
+    "max" : 2,
+    "sorting_label_field" : null,
+    "default" : 2
+  },
+  "children" : [ {
+    "id" : "cta_buttons.button_text",
+    "name" : "button_text",
+    "label" : "Button Text",
+    "required" : true,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Contact"
+  }, {
+    "id" : "cta_buttons.link",
+    "name" : "link",
+    "label" : "Link",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT", "EMAIL_ADDRESS" ],
+    "show_advanced_rel_options" : false,
+    "type" : "link",
+    "display_width" : null,
+    "default" : {
+      "url" : {
+        "type" : "EXTERNAL",
+        "href" : "/aura-contact"
+      }
+    }
+  }, {
+    "id" : "cta_buttons.style",
+    "name" : "style",
+    "label" : "Button Style",
+    "required" : false,
+    "locked" : false,
+    "display" : "select",
+    "choices" : [ [ "aura-btn--primary", "Primary" ], [ "aura-btn--outline", "Outline" ] ],
+    "multiple" : false,
+    "reordering_enabled" : true,
+    "preset" : null,
+    "type" : "choice",
+    "display_width" : null,
+    "default" : "aura-btn--outline"
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "button_text" : "Contact",
+    "style" : "aura-btn--outline",
+    "link" : {
+      "url" : {
+        "type" : "EXTERNAL",
+        "href" : "/aura-contact"
+      }
+    }
+  }, {
+    "button_text" : "Get Started",
+    "style" : "aura-btn--primary",
+    "link" : {
+      "url" : {
+        "type" : "EXTERNAL",
+        "href" : "/aura-documentation"
+      }
+    }
+  } ]
+}, {
+  "id" : "styles",
+  "name" : "styles",
+  "label" : "Styles",
+  "required" : false,
+  "locked" : true,
+  "children" : [ {
+    "id" : "styles.variant",
+    "name" : "variant",
+    "label" : "Header Variant",
+    "required" : false,
+    "locked" : false,
+    "display" : "select",
+    "choices" : [ [ "default", "Default" ], [ "transparent", "Transparent" ], [ "sticky", "Sticky Blur" ] ],
+    "multiple" : false,
+    "reordering_enabled" : true,
+    "preset" : null,
+    "type" : "choice",
+    "display_width" : null,
+    "default" : "sticky"
+  }, {
+    "id" : "styles.fix_on_scroll",
+    "name" : "fix_on_scroll",
+    "label" : "Fix header on scroll",
+    "help_text" : "When enabled, the header stays visible at the top while scrolling. When disabled, the header scrolls away with the page. Inherits from Theme Settings → Header when not set on this module.",
+    "required" : false,
+    "locked" : false,
+    "display" : "checkbox",
+    "type" : "boolean",
+    "display_width" : null,
+    "default" : false
+  }, {
+    "id" : "styles.background_color",
+    "name" : "background_color",
+    "label" : "Background Color",
+    "required" : false,
+    "locked" : false,
+    "inherited_value" : {
+      "property_value_paths" : {
+        "color" : "theme.global_colors.surfaces.background.color"
+      }
+    },
+    "type" : "color",
+    "display_width" : null,
+    "default" : {
+      "color" : "#FFFBF5",
+      "opacity" : 100
+    }
+  }, {
+    "id" : "styles.link_color",
+    "name" : "link_color",
+    "label" : "Link Color",
+    "required" : false,
+    "locked" : false,
+    "inherited_value" : {
+      "property_value_paths" : {
+        "color" : "theme.global_colors.surfaces.text.color"
+      }
+    },
+    "type" : "color",
+    "display_width" : null,
+    "default" : {
+      "color" : "#292524",
+      "opacity" : 100
+    }
+  }, {
+    "id" : "styles.link_hover_color",
+    "name" : "link_hover_color",
+    "label" : "Link Hover Color",
+    "required" : false,
+    "locked" : false,
+    "inherited_value" : {
+      "property_value_paths" : {
+        "color" : "theme.primary_color.color"
+      }
+    },
+    "type" : "color",
+    "display_width" : null,
+    "default" : {
+      "color" : "#F97316",
+      "opacity" : 100
+    }
+  }, {
+    "id" : "styles.border_color",
+    "name" : "border_color",
+    "label" : "Border Color",
+    "required" : false,
+    "locked" : false,
+    "inherited_value" : {
+      "property_value_paths" : {
+        "color" : "theme.global_colors.surfaces.border.color"
+      }
+    },
+    "type" : "color",
+    "display_width" : null,
+    "default" : {
+      "color" : "#E7E5E4",
+      "opacity" : 100
+    }
+  } ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : {
+    "variant" : "sticky",
+    "background_color" : {
+      "color" : "#FFFBF5",
+      "opacity" : 100
+    },
+    "link_color" : {
+      "color" : "#292524",
+      "opacity" : 100
+    },
+    "link_hover_color" : {
+      "color" : "#F97316",
+      "opacity" : 100
+    },
+    "border_color" : {
+      "color" : "#E7E5E4",
+      "opacity" : 100
+    }
+  }
+} ]

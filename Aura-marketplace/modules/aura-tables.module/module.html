@@ -1,0 +1,55 @@
+{% from '../../helpers/aura-section-head.html' import aura_section_head %}
+<section class="aura-module aura-tables{% if module.settings.css__class %} {{ module.settings.css__class }}{% endif %}" {% if module.settings.css__id %}id="{{ module.settings.css__id|escape_attr }}"{% endif %}>
+  <div class="aura-sg__inner" style="max-width: {{ module.module_styles.max_width }}px;">
+    {{ aura_section_head(module.section_head) }}
+
+    <div class="aura-table-wrap">
+      <table class="aura-table">
+        <thead>
+          <tr>
+            <th scope="col">Component</th>
+            <th scope="col">Type</th>
+            <th scope="col">Count</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Page modules</td>
+            <td>Drag &amp; drop</td>
+            <td>48</td>
+            <td>Included</td>
+          </tr>
+          <tr>
+            <td>Section layouts</td>
+            <td>DnD section</td>
+            <td>18</td>
+            <td>Included</td>
+          </tr>
+          <tr>
+            <td>System templates</td>
+            <td>Page template</td>
+            <td>9</td>
+            <td>Included</td>
+          </tr>
+          <tr>
+            <td>Global header &amp; footer</td>
+            <td>Global module</td>
+            <td>2</td>
+            <td>Included</td>
+          </tr>
+        </tbody>
+        <caption class="aura-tables__caption">Customize header fill, borders, stripes, and hover in Theme Settings → Tables.</caption>
+      </table>
+    </div>
+  </div>
+</section>
+
+{% require_css %}
+<style>{% scope_css %}
+.aura-tables {
+  background: {{ module.module_styles.background_color.color }};
+  padding: {{ module.paddings.padding_top }}px var(--aura-space-6) {{ module.paddings.padding_bottom }}px;
+}
+{% end_scope_css %}</style>
+{% end_require_css %}

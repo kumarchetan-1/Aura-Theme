@@ -1,0 +1,304 @@
+{% from '../../helpers/aura-bg.html' import aura_section_background %}
+
+{% set testimonial_layout = module.styles.layout|default('slider') %}
+
+<section
+
+  class="aura-testimonials aura-testimonials--{{ testimonial_layout }}"
+
+  id="aura-testimonials-{{ name }}"
+
+  {% if module.heading %}aria-labelledby="aura-testimonials-title-{{ name }}"{% else %}aria-label="Testimonials"{% endif %}
+
+  data-autoplay="{{ module.settings.autoplay_interval|default(4500) }}"
+
+  data-layout="{{ testimonial_layout }}"
+
+  data-transition="{{ module.settings.transition|default('slide') }}"
+
+  data-show-arrows="{% if module.settings.show_arrows %}true{% else %}false{% endif %}"
+
+  data-show-pagination="{% if module.settings.show_pagination %}true{% else %}false{% endif %}"
+
+>
+
+  <div class="aura-testimonials__inner">
+
+    {% if module.badge or module.heading or module.subheading %}
+
+      <div class="aura-testimonials__header">
+
+        {% if module.badge %}
+          <span class="aura-badge {{ module.badge_style|default('aura-badge--outline') }}">{{ module.badge }}</span>
+        {% endif %}
+
+        {% if module.heading %}<h2 id="aura-testimonials-title-{{ name }}">{{ module.heading }}</h2>{% endif %}
+
+        {% if module.subheading %}<p>{{ module.subheading }}</p>{% endif %}
+
+      </div>
+
+    {% endif %}
+
+    <div class="aura-testimonials__slider" data-slick-root>
+
+      {% for t in module.testimonials %}
+
+        <div class="aura-testimonials__slide">
+
+          {% if testimonial_layout == 'featured' %}
+
+            <blockquote class="aura-testimonials__card aura-testimonials__card--featured" style="background: {{ module.styles.card_background.color }};">
+
+              <span class="aura-testimonials__mark" aria-hidden="true">"</span>
+
+              <p class="aura-testimonials__quote">{{ t.quote }}</p>
+
+              <div class="aura-testimonials__author aura-testimonials__author--centered">
+
+                {% if t.avatar.src %}
+
+                  <img src="{{ t.avatar.src|escape_url }}" alt="{{ t.avatar.alt|escape_attr }}" width="64" height="64" loading="lazy" class="aura-testimonials__avatar aura-testimonials__avatar--lg" />
+
+                {% endif %}
+
+                <div>
+
+                  <cite>{{ t.author }}</cite>
+
+                  {% if t.role or t.company %}
+
+                    <span>{% if t.role %}{{ t.role }}{% endif %}{% if t.role and t.company %}, {% endif %}{% if t.company %}{{ t.company }}{% endif %}</span>
+
+                  {% endif %}
+
+                </div>
+
+              </div>
+
+            </blockquote>
+
+          {% else %}
+
+            <blockquote class="aura-testimonials__card aura-card-preset aura-card-preset--hover">
+
+              {% if t.rating %}
+
+                <div class="aura-testimonials__stars" role="img" aria-label="{{ t.rating }} out of 5 stars">
+
+                  {% for i in range(0, t.rating) %}
+
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+
+                  {% endfor %}
+
+                </div>
+
+              {% endif %}
+
+              <p class="aura-testimonials__quote">"{{ t.quote }}"</p>
+
+              <div class="aura-testimonials__author">
+
+                {% if t.avatar.src %}
+
+                  <img src="{{ t.avatar.src|escape_url }}" alt="{{ t.avatar.alt|escape_attr }}" width="48" height="48" loading="lazy" class="aura-testimonials__avatar" />
+
+                {% endif %}
+
+                <div>
+
+                  <cite>{{ t.author }}</cite>
+
+                  {% if t.role or t.company %}
+
+                    <span>{% if t.role %}{{ t.role }}{% endif %}{% if t.role and t.company %}, {% endif %}{% if t.company %}{{ t.company }}{% endif %}</span>
+
+                  {% endif %}
+
+                </div>
+
+              </div>
+
+            </blockquote>
+
+          {% endif %}
+
+        </div>
+
+      {% endfor %}
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+{% require_css %}
+
+<style>
+
+  {% scope_css %}
+
+  .aura-testimonials {
+
+    padding: var(--aura-section-padding) var(--aura-space-6);
+
+    background: {{ aura_section_background(module.styles, theme.global_colors.surfaces.background.color) }};
+
+  }
+
+  .aura-testimonials__inner { max-width: var(--aura-container-lg); margin: 0 auto; }
+
+  .aura-testimonials--featured .aura-testimonials__inner { max-width: 56rem; }
+
+  .aura-testimonials__header { text-align: center; max-width: 48rem; margin: 0 auto var(--aura-space-12); }
+
+  .aura-testimonials__header .aura-badge { margin-bottom: var(--aura-space-6); }
+
+  .aura-testimonials__header h2 {
+
+    font-family: var(--aura-font-heading);
+
+    font-size: var(--aura-text-4xl);
+
+    color: var(--aura-color-text);
+
+    margin: 0 0 var(--aura-space-6);
+
+  }
+
+  .aura-testimonials__header p {
+
+    color: var(--aura-color-text-secondary);
+
+    font-size: var(--aura-text-xl);
+
+    line-height: 1.7;
+
+    margin: 0;
+
+  }
+
+  .aura-testimonials__slider { position: relative; margin: 0 calc(var(--aura-space-3) * -1); }
+
+  .aura-testimonials__slider:not(.slick-initialized) { display: flex; overflow: hidden; flex-wrap: nowrap; }
+
+  .aura-testimonials--slider .aura-testimonials__slider:not(.slick-initialized) .aura-testimonials__slide { flex: 0 0 33.3333%; max-width: 33.3333%; }
+
+  .aura-testimonials--slider .aura-testimonials__slider:not(.slick-initialized) .aura-testimonials__slide:nth-child(n+4) { display: none; }
+
+  .aura-testimonials--featured .aura-testimonials__slider:not(.slick-initialized) .aura-testimonials__slide { flex: 0 0 100%; max-width: 100%; }
+
+  .aura-testimonials--featured .aura-testimonials__slider:not(.slick-initialized) .aura-testimonials__slide:not(:first-child) { display: none; }
+
+  .aura-testimonials__slide { padding: 0 var(--aura-space-3); box-sizing: border-box; height: auto; }
+
+  .aura-testimonials--featured .aura-testimonials__slide { padding: 0; }
+
+  .aura-testimonials__card { margin: 0; height: 100%; display: flex; flex-direction: column; }
+
+  .aura-testimonials__card--featured {
+
+    padding: var(--aura-space-10) var(--aura-space-8);
+
+    border-radius: var(--aura-radius-lg);
+
+    border: 1px solid var(--aura-color-border);
+
+    text-align: center;
+
+    align-items: center;
+
+  }
+
+  .aura-testimonials__mark {
+
+    display: block;
+
+    font-family: var(--aura-font-heading);
+
+    font-size: 4rem;
+
+    line-height: 1;
+
+    color: var(--aura-color-primary);
+
+    margin-bottom: var(--aura-space-4);
+
+  }
+
+  .aura-testimonials--featured .aura-testimonials__quote {
+
+    font-size: var(--aura-text-2xl);
+
+    font-style: italic;
+
+    text-align: center;
+
+    margin-bottom: var(--aura-space-8);
+
+    flex-grow: 0;
+
+  }
+
+  .aura-testimonials__stars { display: flex; gap: 4px; margin-bottom: var(--aura-space-4); color: var(--aura-color-primary); }
+
+  .aura-testimonials__stars svg { width: 18px; height: 18px; }
+
+  .aura-testimonials__quote { color: var(--aura-color-text); line-height: 1.7; margin: 0 0 var(--aura-space-6); font-style: normal; flex-grow: 1; }
+
+  .aura-testimonials__author { display: flex; align-items: center; gap: var(--aura-space-3); margin-top: auto; }
+
+  .aura-testimonials__author--centered { justify-content: center; margin-top: 0; gap: var(--aura-space-4); }
+
+  .aura-testimonials__avatar { border-radius: 50%; object-fit: cover; width: 48px; height: 48px; flex-shrink: 0; }
+
+  .aura-testimonials__avatar--lg { width: 64px; height: 64px; }
+
+  .aura-testimonials__author cite { display: block; font-style: normal; font-weight: 600; color: var(--aura-color-text); }
+
+  .aura-testimonials--featured .aura-testimonials__author cite { font-family: var(--aura-font-heading); font-size: var(--aura-text-lg); }
+
+  .aura-testimonials__author span { display: block; font-size: var(--aura-text-sm); color: var(--aura-color-text-secondary); }
+
+  .aura-testimonials--featured .aura-testimonials__author span { font-size: var(--aura-text-base); margin-top: var(--aura-space-1); }
+
+  .aura-testimonials .slick-list { overflow: hidden; }
+
+  .aura-testimonials .slick-track { display: flex !important; align-items: stretch; }
+
+  .aura-testimonials .slick-slide { height: auto; }
+
+  .aura-testimonials .slick-slide > div { height: 100%; }
+
+  @media (max-width: 991px) {
+
+    .aura-testimonials--slider .aura-testimonials__slider:not(.slick-initialized) .aura-testimonials__slide { flex: 0 0 50%; max-width: 50%; }
+
+    .aura-testimonials--slider .aura-testimonials__slider:not(.slick-initialized) .aura-testimonials__slide:nth-child(n+3) { display: none; }
+
+  }
+
+  @media (max-width: 575px) {
+
+    .aura-testimonials--slider .aura-testimonials__slider:not(.slick-initialized) .aura-testimonials__slide { flex: 0 0 100%; max-width: 100%; }
+
+    .aura-testimonials--slider .aura-testimonials__slider:not(.slick-initialized) .aura-testimonials__slide:nth-child(n+2) { display: none; }
+
+    .aura-testimonials--featured .aura-testimonials__card--featured { padding: var(--aura-space-8) var(--aura-space-6); }
+
+    .aura-testimonials--featured .aura-testimonials__quote { font-size: var(--aura-text-xl); }
+
+  }
+
+  {% end_scope_css %}
+
+</style>
+
+{% end_require_css %}
+
+
+

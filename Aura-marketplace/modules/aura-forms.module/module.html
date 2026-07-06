@@ -1,0 +1,41 @@
+{% from '../../helpers/aura-section-head.html' import aura_section_head %}
+<section class="aura-module aura-forms{% if module.settings.css__class %} {{ module.settings.css__class }}{% endif %}" {% if module.settings.css__id %}id="{{ module.settings.css__id|escape_attr }}"{% endif %}>
+  <div class="aura-sg__inner">
+    {{ aura_section_head(module.section_head) }}
+    <p class="aura-sg__section-sub">Static field samples below. Embedded HubSpot forms (legacy and new form editor) inherit the same tokens via <code class="aura-sg__code">aura-hubspot-forms.css</code>.</p>
+    <article class="aura-card-preset aura-forms__card">
+      <div class="aura-form-field">
+        <label class="aura-form-label aura-form-preset-label">Email Address</label>
+        <input class="aura-form-input aura-form-preset-input" type="email" placeholder="Enter your email" autocomplete="email">
+      </div>
+      <div class="aura-form-field">
+        <label class="aura-form-label aura-form-preset-label">Password</label>
+        <input class="aura-form-input aura-form-preset-input" type="password" placeholder="Enter your password" autocomplete="current-password">
+      </div>
+      {% if module.display.show_error_state %}
+      <div class="aura-form-field">
+        <label class="aura-form-label aura-form-preset-label">With Error</label>
+        <input class="aura-form-input aura-form-preset-input aura-form-input--error" type="text" aria-invalid="true">
+        <span class="aura-form-error">This field is required</span>
+      </div>
+      {% endif %}
+      <div class="aura-form-field">
+        <label class="aura-form-label aura-form-preset-label">Message</label>
+        <textarea class="aura-form-textarea aura-form-preset-input" rows="4" placeholder="Enter your message"></textarea>
+      </div>
+      <div class="aura-form-actions">
+        <button type="button" class="aura-form-preset-submit">Submit</button>
+      </div>
+    </article>
+  </div>
+</section>
+
+{% require_css %}
+<style>{% scope_css %}
+.aura-forms {
+  background: {{ module.module_styles.background_color.color }};
+  padding: {{ module.paddings.padding_top }}px var(--aura-space-6) {{ module.paddings.padding_bottom }}px;
+}
+.aura-forms__card { max-width: {{ module.module_styles.max_width }}px; }
+{% end_scope_css %}</style>
+{% end_require_css %}

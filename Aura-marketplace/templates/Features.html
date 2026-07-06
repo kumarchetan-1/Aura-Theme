@@ -1,0 +1,98 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  label: Features
+  screenshotPath: ../images/aura-previews/templates/features.png
+-->
+{% extends './layouts/base.html' %}
+{% block body %}
+{{ require_css(get_asset_url('../css/aura-features-sections.css')) }}
+<main id="main-content" class="body-container-wrapper">
+  {% dnd_area 'features-main', label='Features' %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-hero.module',
+        badge='Features',
+        heading='Powerful Features for Modern Websites',
+        highlight_text='Modern Websites',
+        subheading='Everything you need to build professional, high-converting websites on the HubSpot platform.',
+        buttons=[],
+        styles={
+          'layout': 'centered',
+          'background_treatment': 'gradient-aurora',
+          'background_color': { 'color': theme.global_colors.surfaces.background.color, 'opacity': 100 },
+          'padding_top': 96,
+          'padding_bottom': 48
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-feature-grid.module',
+        heading='Core Features',
+        subheading='The foundation of a premium HubSpot theme',
+        features=[
+          { 'icon_type': 'palette', 'title': 'Design Token System', 'description': 'Comprehensive design tokens for colors, typography, spacing, and more. Customize your entire theme from a central location.', 'accent': 'aura-gradient-primary' },
+          { 'icon_type': 'code', 'title': 'Clean Codebase', 'description': 'Well-structured, maintainable code following industry best practices. Easy to understand and extend.', 'accent': 'aura-gradient-secondary' },
+          { 'icon_type': 'smartphone', 'title': 'Responsive Design', 'description': 'Fully responsive components that work flawlessly on all devices, from mobile to desktop.', 'accent': 'aura-gradient-accent' },
+          { 'icon_type': 'zap', 'title': 'Lightning Fast', 'description': 'Optimized for performance with lazy loading, efficient code, and best practices.', 'accent': 'aura-gradient-golden' },
+          { 'icon_type': 'shield', 'title': 'Production Ready', 'description': 'Thoroughly tested and ready for deployment. No bugs, no surprises.', 'accent': 'aura-gradient-primary' },
+          { 'icon_type': 'layers', 'title': 'Modular Components', 'description': '50 custom modules that can be mixed and matched to create unique layouts.', 'accent': 'aura-gradient-secondary' }
+        ],
+        styles={
+          'columns': '3',
+          'card_alignment': 'left',
+          'background_color': { 'color': theme.global_colors.surfaces.background.color, 'opacity': 100 }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-component-library.module' %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-feature-grid.module',
+        heading='Advanced Capabilities',
+        subheading='Enterprise-grade features for professional websites',
+        features=[
+          { 'icon_type': 'settings', 'title': 'Theme Settings Panel', 'description': 'Visual theme customization panel for non-technical users.', 'accent': 'aura-gradient-accent' },
+          { 'icon_type': 'users', 'title': 'Team Collaboration', 'description': 'Built for agencies with developer-friendly code and documentation.', 'accent': 'aura-gradient-primary' },
+          { 'icon_type': 'search', 'title': 'SEO Optimized', 'description': 'Semantic HTML, proper heading hierarchy, and meta tag support.', 'accent': 'aura-gradient-secondary' },
+          { 'icon_type': 'chart', 'title': 'Analytics Ready', 'description': 'Easy integration with HubSpot analytics and tracking tools.', 'accent': 'aura-gradient-golden' },
+          { 'icon_type': 'lock', 'title': 'Secure & Reliable', 'description': 'Following HubSpot security guidelines and best practices.', 'accent': 'aura-gradient-accent' },
+          { 'icon_type': 'cloud', 'title': 'CMS Integration', 'description': 'Native HubSpot CMS integration with HubL templating.', 'accent': 'aura-gradient-primary' }
+        ],
+        styles={
+          'columns': '3',
+          'card_alignment': 'left',
+          'background_color': { 'color': theme.global_colors.surfaces.background.color, 'opacity': 100 }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-conversion-split.module',
+        styles={ 'background_color': { 'color': theme.global_colors.surfaces.background.color, 'opacity': 100 } }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
+      {% dnd_module path='../modules/aura-cta-banner.module',
+        heading='Experience the Difference',
+        subheading='See why hundreds of businesses trust our theme for their HubSpot websites',
+        buttons=[
+          { 'text': 'Get Started Today', 'style': 'aura-btn--white-solid', 'link': { 'url': { 'href': '/aura-pricing' } } },
+          { 'text': 'View Style Guide', 'style': 'aura-btn--outline-white', 'link': { 'url': { 'href': '/aura-style-guide' } } }
+        ],
+        styles={
+          'layout': 'full_bleed',
+          'section_background': 'gradient',
+          'background_color': { 'color': theme.global_colors.surfaces.background.color, 'opacity': 100 }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+  {% end_dnd_area %}
+</main>
+{% endblock body %}

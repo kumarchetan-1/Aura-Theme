@@ -1,0 +1,154 @@
+[ {
+  "id" : "heading",
+  "name" : "heading",
+  "label" : "Heading",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Browse by Category"
+}, {
+  "id" : "subheading",
+  "name" : "subheading",
+  "label" : "Subheading",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Find the help you need organized by topic"
+}, {
+  "id" : "categories",
+  "name" : "categories",
+  "label" : "Categories",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 8,
+    "sorting_label_field" : null,
+    "default" : 4
+  },
+  "children" : [ {
+    "id" : "categories.icon_type",
+    "name" : "icon_type",
+    "label" : "Icon",
+    "required" : false,
+    "locked" : false,
+    "display" : "select",
+    "choices" : [ [ "book", "Book" ], [ "help", "Help Circle" ], [ "message", "Message" ], [ "mail", "Mail" ], [ "settings", "Settings" ] ],
+    "multiple" : false,
+    "reordering_enabled" : true,
+    "preset" : null,
+    "type" : "choice",
+    "display_width" : null,
+    "default" : "book"
+  }, {
+    "id" : "categories.title",
+    "name" : "title",
+    "label" : "Title",
+    "required" : true,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Getting Started"
+  }, {
+    "id" : "categories.article_count",
+    "name" : "article_count",
+    "label" : "Article Count",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "12"
+  }, {
+    "id" : "categories.link",
+    "name" : "link",
+    "label" : "Link",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT" ],
+    "show_advanced_rel_options" : false,
+    "type" : "link",
+    "display_width" : null,
+    "default" : {
+      "url" : {
+        "href" : "/aura-documentation"
+      }
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "icon_type" : "book",
+    "title" : "Getting Started",
+    "article_count" : "12",
+    "link" : {
+      "url" : {
+        "href" : "/aura-documentation"
+      }
+    }
+  }, {
+    "icon_type" : "help",
+    "title" : "Billing & Pricing",
+    "article_count" : "8",
+    "link" : {
+      "url" : {
+        "href" : "/aura-pricing"
+      }
+    }
+  }, {
+    "icon_type" : "message",
+    "title" : "Technical Support",
+    "article_count" : "15",
+    "link" : {
+      "url" : {
+        "href" : "/aura-contact"
+      }
+    }
+  }, {
+    "icon_type" : "mail",
+    "title" : "Account Management",
+    "article_count" : "6",
+    "link" : {
+      "url" : {
+        "href" : "/aura-contact"
+      }
+    }
+  } ]
+}, {
+  "id" : "styles",
+  "name" : "styles",
+  "label" : "Styles",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "styles.background_color",
+    "name" : "background_color",
+    "label" : "Section Background",
+    "required" : false,
+    "locked" : false,
+    "inherited_value" : {
+      "property_value_paths" : {
+        "color" : "theme.global_colors.surfaces.background.color"
+      }
+    },
+    "type" : "color",
+    "display_width" : null,
+    "default" : {
+      "color" : "#FFFBF5",
+      "opacity" : 100
+    }
+  } ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null
+} ]

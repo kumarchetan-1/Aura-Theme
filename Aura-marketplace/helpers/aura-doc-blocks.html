@@ -1,0 +1,38 @@
+<!--
+  templateType: none
+  label: Aura doc block macros
+  isAvailableForNewContent: false
+-->
+{%- macro aura_doc_img_src(path) -%}
+{{ get_asset_url(path|replace('../../../images/', '../images/')|replace('../../images/', '../images/')) }}
+{%- endmacro -%}
+
+{%- macro aura_doc_figure(path, alt, caption) -%}
+<figure class="aura-docs-hub__figure">
+  <div class="aura-docs-hub__figure-frame">
+    <img src="{{ aura_doc_img_src(path) }}" alt="{{ alt|escape_attr }}" loading="lazy" decoding="async" class="aura-docs-hub__figure-img" />
+  </div>
+  {%- if caption -%}<figcaption class="aura-docs-hub__figure-cap">{{ caption }}</figcaption>{%- endif -%}
+</figure>
+{%- endmacro -%}
+
+{%- macro aura_doc_gallery(items) -%}
+<div class="aura-docs-hub__gallery">
+  {%- for item in items -%}
+  <figure class="aura-docs-hub__gallery-item">
+    <div class="aura-docs-hub__figure-frame aura-docs-hub__figure-frame--sm">
+      <img src="{{ aura_doc_img_src(item.path) }}" alt="{{ item.alt|escape_attr }}" loading="lazy" decoding="async" class="aura-docs-hub__figure-img" />
+    </div>
+    {%- if item.caption -%}<figcaption class="aura-docs-hub__figure-cap">{{ item.caption }}</figcaption>{%- endif -%}
+  </figure>
+  {%- endfor -%}
+</div>
+{%- endmacro -%}
+
+{%- macro aura_doc_code(snippet, label) -%}
+<div class="aura-docs-hub__code" data-aura-doc-code>
+  {%- if label -%}<div class="aura-docs-hub__code-label">{{ label }}</div>{%- endif -%}
+  <pre><code>{{ snippet }}</code></pre>
+  <button type="button" class="aura-docs-hub__code-copy" data-aura-doc-copy>Copy</button>
+</div>
+{%- endmacro -%}

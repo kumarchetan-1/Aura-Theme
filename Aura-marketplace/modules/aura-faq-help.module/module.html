@@ -1,0 +1,95 @@
+{% from '../../helpers/aura-bg.html' import aura_section_background %}
+{% from '../../helpers/aura-icon.html' import aura_icon %}
+<section class="aura-faq-help" aria-labelledby="aura-faq-help-heading-{{ name }}">
+  <div class="aura-faq-help__inner">
+    <div class="aura-faq-help__card aura-card-preset">
+      <div class="aura-faq-help__icon aura-gradient-primary" aria-hidden="true">
+        {{ aura_icon('message') }}
+      </div>
+      <h2 id="aura-faq-help-heading-{{ name }}">{{ module.heading }}</h2>
+      {% if module.subheading %}<p>{{ module.subheading }}</p>{% endif %}
+      {% if module.buttons %}
+        <div class="aura-faq-help__buttons">
+          {% for btn in module.buttons %}
+            {% set href = btn.link.url.href %}
+            {% if btn.link.url.type is equalto "CONTENT" and btn.link.url.content_id %}
+              {% set href = content_by_id(btn.link.url.content_id).absolute_url %}
+            {% endif %}
+            <a href="{{ href|escape_url }}" class="aura-btn {{ btn.style }}">
+              {{ aura_icon(btn.icon_type) }}
+              {{ btn.text }}
+            </a>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% require_css %}
+<style>
+  {% scope_css %}
+  .aura-faq-help {
+    padding: var(--aura-section-padding) var(--aura-space-6);
+    background: {{ aura_section_background(module.styles, theme.global_colors.surfaces.section_dark.color) }};
+  }
+  .aura-faq-help__inner {
+    max-width: var(--aura-container);
+    margin: 0 auto;
+  }
+  .aura-faq-help__card {
+    text-align: center;
+    padding: var(--aura-space-12) var(--aura-space-8);
+    box-shadow: var(--aura-shadow-card);
+  }
+  .aura-faq-help__icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--aura-space-6);
+    color: var(--aura-color-card);
+  }
+  .aura-faq-help__icon svg { width: 32px; height: 32px; }
+  .aura-faq-help__card h2 {
+    font-family: var(--aura-font-heading);
+    font-size: var(--aura-text-4xl);
+    color: var(--aura-color-text);
+    margin: 0 0 var(--aura-space-6);
+  }
+  .aura-faq-help__card > p {
+    margin: 0 auto var(--aura-space-8);
+    max-width: 48rem;
+    font-size: var(--aura-text-xl);
+    color: var(--aura-color-text-secondary);
+    line-height: 1.7;
+  }
+  .aura-faq-help__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--aura-space-4);
+    justify-content: center;
+  }
+  .aura-faq-help__buttons .aura-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  @media (max-width: 575px) {
+    .aura-faq-help {
+      padding: var(--aura-section-padding) var(--aura-space-4);
+    }
+    .aura-faq-help__card {
+      padding: var(--aura-space-8) var(--aura-space-6);
+    }
+    .aura-faq-help__buttons {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .aura-faq-help__buttons .aura-btn { width: 100%; }
+  }
+  {% end_scope_css %}
+</style>
+{% end_require_css %}

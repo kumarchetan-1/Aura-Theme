@@ -1,0 +1,63 @@
+{% from '../../helpers/aura-section-head.html' import aura_section_head %}
+<section class="aura-module aura-spacing{% if module.settings.css__class %} {{ module.settings.css__class }}{% endif %}" {% if module.settings.css__id %}id="{{ module.settings.css__id|escape_attr }}"{% endif %}>
+  <div class="aura-sg__inner">
+    {{ aura_section_head(module.section_head) }}
+    <article class="aura-card-preset">
+      <h3>{{ theme.spacing_radius.base_unit }}px Base Scale</h3>
+      {% set spaces = [
+        ['--aura-space-1', '4px'],
+        ['--aura-space-2', 'var(--aura-space-2)'],
+        ['--aura-space-3', 'var(--aura-space-3)'],
+        ['--aura-space-4', 'var(--aura-space-4)'],
+        ['--aura-space-6', 'var(--aura-space-6)'],
+        ['--aura-space-8', 'var(--aura-space-8)'],
+        ['--aura-space-10', 'var(--aura-space-10)'],
+        ['--aura-space-12', 'var(--aura-space-12)'],
+        ['--aura-space-16', 'var(--aura-space-16)'],
+        ['--aura-space-24', 'var(--aura-space-24)'],
+        ['--aura-space-32', 'var(--aura-space-32)']
+      ] %}
+      {% for space in spaces %}
+      <div class="aura-sg__spacing-row">
+        <code class="aura-sg__code" style="width:120px;">{{ space[0] }}</code>
+        <div class="aura-sg__spacing-bar" style="width:{{ space[1] }};"></div>
+        <span style="font-size:var(--aura-text-sm);color:var(--aura-color-text-secondary);">{{ space[1] }}</span>
+      </div>
+      {% endfor %}
+    </article>
+
+    <article class="aura-card-preset aura-sg__subsection">
+      <h3>Layout Tokens</h3>
+      <p class="aura-sg__section-sub">Customize under Theme Settings → Layout.</p>
+      <div class="aura-sg__spacing-row">
+        <code class="aura-sg__code" style="width:180px;">--aura-container-sm</code>
+        <span style="font-size:var(--aura-text-sm);color:var(--aura-color-text-secondary);">{{ theme.layout.container_sm }}px</span>
+      </div>
+      <div class="aura-sg__spacing-row">
+        <code class="aura-sg__code" style="width:180px;">--aura-container</code>
+        <span style="font-size:var(--aura-text-sm);color:var(--aura-color-text-secondary);">{{ theme.layout.container_default }}px</span>
+      </div>
+      <div class="aura-sg__spacing-row">
+        <code class="aura-sg__code" style="width:180px;">--aura-container-lg</code>
+        <span style="font-size:var(--aura-text-sm);color:var(--aura-color-text-secondary);">{{ theme.layout.content_width }}px</span>
+      </div>
+      <div class="aura-sg__spacing-row">
+        <code class="aura-sg__code" style="width:180px;">--aura-section-padding</code>
+        <span style="font-size:var(--aura-text-sm);color:var(--aura-color-text-secondary);">{{ theme.layout.section_padding }}px</span>
+      </div>
+      <div class="aura-sg__spacing-row">
+        <code class="aura-sg__code" style="width:180px;">--aura-content-gap</code>
+        <span style="font-size:var(--aura-text-sm);color:var(--aura-color-text-secondary);">{{ theme.layout.content_gap }}px</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+{% require_css %}
+<style>{% scope_css %}
+.aura-spacing {
+  background: {{ module.module_styles.background_color.color }};
+  padding: {{ module.paddings.padding_top }}px var(--aura-space-6) {{ module.paddings.padding_bottom }}px;
+}
+{% end_scope_css %}</style>
+{% end_require_css %}
