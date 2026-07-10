@@ -5,6 +5,6 @@
   "host_template_types" : [ "PAGE" ],
   "module_id" : 216466349880,
   "label" : "Contact Form & Info",
-  "icon" : "../../../../Assets%20for%20Marketplace/Aura-marketplace/images/module-icons/mail.svg",
+  "icon" : "../../images/module-icons/mail.svg",
   "is_available_for_new_content" : true
 }

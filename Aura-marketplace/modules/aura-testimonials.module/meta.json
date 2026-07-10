@@ -5,6 +5,6 @@
   "host_template_types" : [ "PAGE" ],
   "module_id" : 216466015511,
   "label" : "Testimonials",
-  "icon" : "../../../../Assets%20for%20Marketplace/Aura-marketplace/images/module-icons/quote.svg",
+  "icon" : "../../images/module-icons/quote.svg",
   "is_available_for_new_content" : true
 }

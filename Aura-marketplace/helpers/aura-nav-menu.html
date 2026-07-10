@@ -13,10 +13,15 @@
 
 {%- macro aura_nav_menu_item(item, depth) -%}
   {%- set has_children = item.children and item.children|length > 0 -%}
+  {%- set nav_href = item.url if item.url else '#' -%}
   <li class="aura-header__item aura-header__item--depth-{{ depth }}{% if has_children %} aura-header__item--has-children{% endif %}{% if item.activeNode %} aura-header__item--active{% endif %}" data-nav-depth="{{ depth }}">
     <div class="aura-header__item-row">
       <a
-        href="{{ item.url|escape_url }}"
+        {% if nav_href == '#' -%}
+        href="#"
+        {%- else -%}
+        href="{{ nav_href|escape_url }}"
+        {%- endif %}
         class="aura-header__link{% if depth > 1 %} aura-header__link--sub aura-header__link--sub-depth-{{ depth }}{% endif %}{% if item.activeNode %} aura-header__link--active{% endif %}"
         {% if item.linkTarget == '_blank' %}target="_blank" rel="noopener"{% endif %}
         {% if has_children %}aria-haspopup="true" aria-expanded="false"{% endif %}

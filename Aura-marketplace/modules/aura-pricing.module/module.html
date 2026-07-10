@@ -158,6 +158,10 @@
   .aura-pricing__card:not(.aura-pricing__card--featured) .aura-pricing__cta.aura-btn--outline {
     color: var(--aura-color-text) !important;
   }
+  .aura-pricing__card:not(.aura-pricing__card--featured) .aura-pricing__cta.aura-btn--outline:hover,
+  .aura-pricing__card:not(.aura-pricing__card--featured) .aura-pricing__cta.aura-btn--outline:focus-visible {
+    color: var(--aura-btn-primary-text, var(--aura-color-card)) !important;
+  }
   @media (max-width: 991px) {
     .aura-pricing__grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
     .aura-pricing__card--featured { transform: none; }

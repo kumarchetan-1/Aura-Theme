@@ -5,6 +5,6 @@
   "host_template_types" : [ "PAGE" ],
   "module_id" : 216466015316,
   "label" : "Product — Package Contents",
-  "icon" : "../../../../Assets%20for%20Marketplace/Aura-marketplace/images/module-icons/box.svg",
+  "icon" : "../../images/module-icons/box.svg",
   "is_available_for_new_content" : true
 }

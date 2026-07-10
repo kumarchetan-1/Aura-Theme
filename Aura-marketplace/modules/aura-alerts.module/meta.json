@@ -5,6 +5,6 @@
   "host_template_types" : [ "PAGE", "BLOG_LISTING", "BLOG_POST" ],
   "module_id" : 216469561102,
   "label" : "Alerts",
-  "icon" : "../../../../Assets%20for%20Marketplace/Aura-marketplace/images/module-icons/alert.svg",
+  "icon" : "../../images/module-icons/alert.svg",
   "is_available_for_new_content" : true
 }

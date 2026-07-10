@@ -5,6 +5,6 @@
   "host_template_types" : [ "PAGE", "BLOG_LISTING", "BLOG_POST" ],
   "module_id" : 216466349870,
   "label" : "Badges",
-  "icon" : "../../../../Assets%20for%20Marketplace/Aura-marketplace/images/module-icons/tag.svg",
+  "icon" : "../../images/module-icons/tag.svg",
   "is_available_for_new_content" : true
 }

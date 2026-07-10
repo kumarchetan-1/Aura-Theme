@@ -5,6 +5,6 @@
   "host_template_types" : [ "PAGE" ],
   "module_id" : 216466349890,
   "label" : "Careers — Hiring Process",
-  "icon" : "../../../../Assets%20for%20Marketplace/Aura-marketplace/images/module-icons/listordered.svg",
+  "icon" : "../../images/module-icons/listordered.svg",
   "is_available_for_new_content" : true
 }

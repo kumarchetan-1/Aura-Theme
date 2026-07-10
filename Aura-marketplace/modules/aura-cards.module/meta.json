@@ -5,6 +5,6 @@
   "host_template_types" : [ "PAGE", "BLOG_LISTING", "BLOG_POST" ],
   "module_id" : 216466349873,
   "label" : "Cards",
-  "icon" : "../../../../Assets%20for%20Marketplace/Aura-marketplace/images/module-icons/grid.svg",
+  "icon" : "../../images/module-icons/grid.svg",
   "is_available_for_new_content" : true
 }

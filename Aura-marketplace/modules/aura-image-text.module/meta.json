@@ -5,6 +5,6 @@
   "host_template_types" : [ "PAGE" ],
   "module_id" : 216466349893,
   "label" : "Image with Text",
-  "icon" : "../../../../Assets%20for%20Marketplace/Aura-marketplace/images/module-icons/image.svg",
+  "icon" : "../../images/module-icons/image.svg",
   "is_available_for_new_content" : true
 }

@@ -5,6 +5,6 @@
   "host_template_types" : [ "PAGE" ],
   "module_id" : 216462649223,
   "label" : "Color Palette",
-  "icon" : "../../../../Assets%20for%20Marketplace/Aura-marketplace/images/module-icons/palette.svg",
+  "icon" : "../../images/module-icons/palette.svg",
   "is_available_for_new_content" : true
 }

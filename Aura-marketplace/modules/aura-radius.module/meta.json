@@ -5,6 +5,6 @@
   "host_template_types" : [ "PAGE" ],
   "module_id" : 216469561131,
   "label" : "Border Radius",
-  "icon" : "../../../../Assets%20for%20Marketplace/Aura-marketplace/images/module-icons/squircle.svg",
+  "icon" : "../../images/module-icons/squircle.svg",
   "is_available_for_new_content" : true
 }

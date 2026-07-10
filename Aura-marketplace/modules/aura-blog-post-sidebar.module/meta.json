@@ -5,6 +5,6 @@
   "host_template_types" : [ "PAGE", "BLOG_LISTING", "BLOG_POST" ],
   "module_id" : 216466349697,
   "label" : "Blog Post Sidebar",
-  "icon" : "../../../../Assets%20for%20Marketplace/Aura-marketplace/images/module-icons/panelleft.svg",
+  "icon" : "../../images/module-icons/panelleft.svg",
   "is_available_for_new_content" : false
 }

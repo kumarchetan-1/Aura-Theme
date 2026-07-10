@@ -1,0 +1,12 @@
+<!--
+  templateType: none
+  label: Aura system page macros
+  isAvailableForNewContent: false
+-->
+{%- macro aura_system_page_shell(panel_class='') -%}
+<main id="main-content" class="body-container-wrapper aura-system-page aura-system-page--white aura-system-page--panel">
+  <div class="aura-system-panel{% if panel_class %} {{ panel_class }}{% endif %}">
+    {{ caller() }}
+  </div>
+</main>
+{%- endmacro -%}

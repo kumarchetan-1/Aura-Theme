@@ -1,0 +1,28 @@
+<!--
+  templateType: email_backup_unsubscribe_page
+  isAvailableForNewContent: true
+  label: Backup Unsubscribe
+-->
+{% extends '../layouts/base.html' %}
+{% from '../../helpers/aura-system-page.html' import aura_system_page_shell %}
+{% set pageTitle = 'Unsubscribe' %}
+
+{% require_css %}
+  {{ require_css(get_asset_url('../../css/aura-system-pages.css')) }}
+{% end_require_css %}
+
+{% block body %}
+{% call aura_system_page_shell() %}
+  <header class="aura-system-panel__header">
+    <h1 class="aura-system-panel__title">Unsubscribe</h1>
+    <p class="aura-system-panel__description">Enter your email address to unsubscribe from our mailing list.</p>
+  </header>
+  <div class="aura-system-hubspot aura-hs-form--full-width-submit backup-unsubscribe">
+    {% module 'backup_unsubscribe'
+      path='@hubspot/email_simple_subscription'
+      header=""
+      input_help_text="Email address"
+    %}
+  </div>
+{% endcall %}
+{% endblock body %}

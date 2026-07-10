@@ -1,0 +1,126 @@
+<!--
+  templateType: none
+  label: Aura language switcher macros
+  isAvailableForNewContent: false
+-->
+{%- macro aura_flag_code(language_code) -%}
+{%- set normalized = language_code|lower|replace('_', '-') -%}
+{%- set segments = normalized|split('-') -%}
+{%- set lang = segments[0] -%}
+{%- set region = segments[1] if segments|length > 1 else '' -%}
+{%- if region|length == 2 -%}
+{{ region }}
+{%- elif lang == 'hi' -%}in
+{%- elif lang == 'bn' -%}bd
+{%- elif lang == 'ta' or lang == 'te' or lang == 'mr' or lang == 'gu' or lang == 'kn' or lang == 'ml' or lang == 'pa' or lang == 'or' or lang == 'as' -%}in
+{%- elif lang == 'en' -%}gb
+{%- elif lang == 'zh' -%}cn
+{%- elif lang == 'ja' -%}jp
+{%- elif lang == 'ko' -%}kr
+{%- elif lang == 'ar' -%}sa
+{%- elif lang == 'he' -%}il
+{%- elif lang == 'uk' -%}ua
+{%- elif lang == 'el' -%}gr
+{%- elif lang == 'cs' -%}cz
+{%- elif lang == 'da' -%}dk
+{%- elif lang == 'sv' -%}se
+{%- elif lang == 'nb' or lang == 'nn' or lang == 'no' -%}no
+{%- elif lang == 'vi' -%}vn
+{%- elif lang == 'fa' -%}ir
+{%- elif lang == 'ur' -%}pk
+{%- elif lang == 'tl' or lang == 'fil' -%}ph
+{%- elif lang == 'ms' -%}my
+{%- elif lang == 'sw' -%}ke
+{%- elif lang == 'af' -%}za
+{%- elif lang == 'ca' -%}es
+{%- elif lang == 'eu' -%}es
+{%- elif lang == 'gl' -%}es
+{%- elif lang == 'sr' -%}rs
+{%- elif lang == 'sl' -%}si
+{%- elif lang == 'sk' -%}sk
+{%- elif lang == 'hr' -%}hr
+{%- elif lang == 'bs' -%}ba
+{%- elif lang == 'sq' -%}al
+{%- elif lang == 'et' -%}ee
+{%- elif lang == 'lv' -%}lv
+{%- elif lang == 'lt' -%}lt
+{%- elif lang == 'is' -%}is
+{%- elif lang == 'ga' -%}ie
+{%- elif lang == 'cy' -%}gb
+{%- elif lang == 'mt' -%}mt
+{%- elif lang == 'hy' -%}am
+{%- elif lang == 'ka' -%}ge
+{%- elif lang == 'kk' -%}kz
+{%- elif lang == 'uz' -%}uz
+{%- elif lang == 'az' -%}az
+{%- elif lang == 'km' -%}kh
+{%- elif lang == 'lo' -%}la
+{%- elif lang == 'my' -%}mm
+{%- elif lang == 'ne' -%}np
+{%- elif lang == 'si' -%}lk
+{%- elif lang == 'am' -%}et
+{%- else -%}{{ lang }}
+{%- endif -%}
+{%- endmacro -%}
+
+{%- macro aura_lang_label(name) -%}
+{%- if name|length > 3 -%}{{ name[:3] }}{%- else -%}{{ name }}{%- endif -%}
+{%- endmacro -%}
+
+{%- macro aura_language_switcher() -%}
+{% set aura_langs = language_variants('localized') %}
+{% if aura_langs|length >= 2 %}
+  {% set aura_active = aura_langs|selectattr('isActive', true)|first %}
+  {% set aura_active_flag = aura_flag_code(aura_active.languageCode) %}
+  <div class="aura-header__language" data-aura-language-switcher>
+    <button type="button" class="aura-header__language-trigger" aria-expanded="false" aria-haspopup="listbox" aria-label="Select language, {{ aura_active.languageDisplayName }}">
+      <img
+        class="aura-header__language-flag"
+        src="https://flagcdn.com/w40/{{ aura_active_flag }}.png"
+        srcset="https://flagcdn.com/w40/{{ aura_active_flag }}.png 1x, https://flagcdn.com/w80/{{ aura_active_flag }}.png 2x"
+        alt=""
+        width="20"
+        height="20"
+        loading="lazy"
+        decoding="async"
+        referrerpolicy="no-referrer"
+        data-flag-code="{{ aura_active_flag }}"
+      />
+      <span class="aura-header__language-label">{{ aura_lang_label(aura_active.languageDisplayName) }}</span>
+      <svg class="aura-header__language-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <ul class="aura-header__language-menu" role="listbox" aria-label="Languages">
+      {% for lang in aura_langs %}
+        {% set aura_lang_flag = aura_flag_code(lang.languageCode) %}
+        <li class="aura-header__language-option" role="option"{% if lang.isActive %} aria-selected="true"{% endif %}>
+          <a
+            href="{{ lang.localizedUrl|escape_url }}"
+            hreflang="{{ lang.languageCode }}"
+            lang="{{ lang.languageCode }}"
+            class="aura-header__language-link{% if lang.isActive %} aura-header__language-link--active{% endif %}"
+            {% if lang.isActive %}aria-current="true"{% endif %}
+          >
+            <img
+              class="aura-header__language-flag"
+              src="https://flagcdn.com/w40/{{ aura_lang_flag }}.png"
+              srcset="https://flagcdn.com/w40/{{ aura_lang_flag }}.png 1x, https://flagcdn.com/w80/{{ aura_lang_flag }}.png 2x"
+              alt=""
+              width="20"
+              height="20"
+              loading="lazy"
+              decoding="async"
+              referrerpolicy="no-referrer"
+              data-flag-code="{{ aura_lang_flag }}"
+            />
+            <span>{{ aura_lang_label(lang.languageDisplayName) }}</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+{% else %}
+  <div class="aura-header__language aura-header__language--native" data-aura-language-switcher>
+    {% language_switcher display_mode="localized" %}
+  </div>
+{% endif %}
+{%- endmacro -%}

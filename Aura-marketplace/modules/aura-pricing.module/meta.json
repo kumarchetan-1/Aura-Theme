@@ -5,6 +5,6 @@
   "host_template_types" : [ "PAGE" ],
   "module_id" : 216462649244,
   "label" : "Pricing Table",
-  "icon" : "../../../../Assets%20for%20Marketplace/Aura-marketplace/images/module-icons/dollar.svg",
+  "icon" : "../../images/module-icons/dollar.svg",
   "is_available_for_new_content" : true
 }

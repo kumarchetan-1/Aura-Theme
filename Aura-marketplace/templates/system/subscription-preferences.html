@@ -1,0 +1,36 @@
+<!--
+  templateType: email_subscription_preferences_page
+  isAvailableForNewContent: true
+  label: Subscription Preferences
+-->
+{% extends '../layouts/base.html' %}
+{% from '../../helpers/aura-system-page.html' import aura_system_page_shell %}
+{% set pageTitle = 'Subscription preferences' %}
+
+{% require_css %}
+  {{ require_css(get_asset_url('../../css/aura-system-pages.css')) }}
+{% end_require_css %}
+
+{% require_js %}
+<script src="{{ get_asset_url('../../js/aura-system-pages.js') }}"></script>
+{% end_require_js %}
+
+{% block body %}
+{% call aura_system_page_shell('aura-system-panel--wide') %}
+  <div class="aura-system-prefs">
+    <header class="aura-system-panel__header aura-system-prefs__header">
+      <h1 class="aura-system-panel__title">Email preferences</h1>
+      <p class="aura-system-panel__description">Choose which emails you'd like to receive from us.</p>
+    </header>
+    <div class="aura-system-hubspot aura-hs-form--full-width-submit aura-system-prefs__form">
+    {% module "subscription_preferences"
+      path="@hubspot/email_subscriptions"
+      header=""
+      subheader_text=""
+      unsubscribe_single_text="<p>Select the types of email you want:</p>"
+      unsubscribe_all_text="<p>Or unsubscribe from all emails:</p>"
+    %}
+    </div>
+  </div>
+{% endcall %}
+{% endblock body %}

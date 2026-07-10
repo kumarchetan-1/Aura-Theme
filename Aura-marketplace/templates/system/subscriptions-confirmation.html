@@ -1,0 +1,33 @@
+<!--
+  templateType: email_subscriptions_confirmation_page
+  isAvailableForNewContent: true
+  label: Subscriptions Confirmation
+-->
+{% extends '../layouts/base.html' %}
+{% from '../../helpers/aura-system-page.html' import aura_system_page_shell %}
+{% set pageTitle = 'Subscription preferences updated' %}
+
+{% require_css %}
+  {{ require_css(get_asset_url('../../css/aura-system-pages.css')) }}
+{% end_require_css %}
+
+{% block body %}
+{% call aura_system_page_shell('aura-system-panel--wide') %}
+  <div class="aura-system-confirm">
+    <div class="aura-system-confirm__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <header class="aura-system-panel__header aura-system-confirm__header">
+      <h1 class="aura-system-panel__title">Preferences updated</h1>
+    </header>
+    <div class="aura-system-hubspot aura-hs-form--full-width-submit aura-system-confirm__module">
+      {% module 'subscriptions_confirmation'
+        path='@hubspot/email_subscriptions_confirmation',
+        header="",
+        subscription_update_success="You have successfully updated your email preferences.",
+        unsubscribe_all_success="You have successfully unsubscribed from all email communications."
+      %}
+    </div>
+  </div>
+{% endcall %}
+{% endblock body %}

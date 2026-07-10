@@ -1,0 +1,65 @@
+<!--
+  templateType: search_results_page
+  isAvailableForNewContent: true
+  label: Search Results
+-->
+{% extends '../layouts/base.html' %}
+{% set pageTitle = 'Search results' %}
+
+{% require_css %}
+  {{ require_css(get_asset_url('../../css/aura-system-pages.css')) }}
+{% end_require_css %}
+
+{% require_js %}
+<script src="{{ get_asset_url('../../js/aura-system-pages.js') }}"></script>
+{% end_require_js %}
+
+{% block body %}
+<main id="main-content" class="body-container-wrapper aura-system-page aura-system-page--white aura-system-page--search">
+  <div class="aura-system-search-page">
+    <header class="aura-system-search-page__header">
+      <h1 class="aura-system-search-page__title">Search results</h1>
+      <p class="aura-system-search-page__query" data-aura-search-query>Search the site to find pages, articles, and resources.</p>
+    </header>
+
+    <div class="aura-system-search-page__search aura-system-hubspot">
+      {% module "search_input"
+        path="@hubspot/search_input",
+        placeholder="Search pages, articles, and resources",
+        include_search_button=true,
+        field_label="Search",
+        button={
+          "button_label": "Search"
+        }
+      %}
+    </div>
+
+    <div class="aura-system-search-page__results aura-system-hubspot">
+      {% module "search_results"
+        path="@hubspot/search_results",
+        group_default_text={
+          "no_results_message": "Sorry, no results were found for [[search_term]]. Try a different keyword.",
+          "previous_page_link_text": "Previous",
+          "next_page_link_text": "Next"
+        }
+      %}
+    </div>
+  </div>
+</main>
+
+{% module "search_footer_cta"
+  path='../../modules/aura-cta-banner.module',
+  heading='Did not find what you need?',
+  subheading='Browse documentation, FAQs, or contact our team for help.',
+  buttons=[
+    { 'text': 'View Documentation', 'style': 'aura-btn--white-solid', 'link': { 'url': { 'href': '/aura-documentation' } } },
+    { 'text': 'Contact Us', 'style': 'aura-btn--outline-white', 'link': { 'url': { 'href': '/aura-contact' } } }
+  ],
+  styles={
+    'layout': 'full_bleed',
+    'variant': 'gradient',
+    'section_background': 'gradient',
+    'background_color': { 'color': theme.global_colors.primary_colors.primary.color, 'opacity': 100 }
+  }
+%}
+{% endblock body %}

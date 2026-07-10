@@ -5,6 +5,6 @@
   "host_template_types" : [ "PAGE" ],
   "module_id" : 216466349911,
   "label" : "Team — Values",
-  "icon" : "../../../../Assets%20for%20Marketplace/Aura-marketplace/images/module-icons/gem.svg",
+  "icon" : "../../images/module-icons/gem.svg",
   "is_available_for_new_content" : true
 }

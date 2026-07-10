@@ -5,6 +5,6 @@
   "host_template_types" : [ "PAGE" ],
   "module_id" : 216469561123,
   "label" : "FAQ Accordion",
-  "icon" : "../../../../Assets%20for%20Marketplace/Aura-marketplace/images/module-icons/help.svg",
+  "icon" : "../../images/module-icons/help.svg",
   "is_available_for_new_content" : true
 }

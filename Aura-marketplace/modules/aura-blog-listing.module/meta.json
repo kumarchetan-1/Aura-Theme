@@ -5,6 +5,6 @@
   "host_template_types" : [ "PAGE", "BLOG_LISTING" ],
   "module_id" : 216469561104,
   "label" : "Blog — Listing",
-  "icon" : "../../../../Assets%20for%20Marketplace/Aura-marketplace/images/module-icons/newspaper.svg",
+  "icon" : "../../images/module-icons/newspaper.svg",
   "is_available_for_new_content" : true
 }

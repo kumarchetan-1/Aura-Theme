@@ -5,6 +5,6 @@
   "host_template_types" : [ "PAGE" ],
   "module_id" : 216462649225,
   "label" : "Conversion Split",
-  "icon" : "../../../../Assets%20for%20Marketplace/Aura-marketplace/images/module-icons/target.svg",
+  "icon" : "../../images/module-icons/target.svg",
   "is_available_for_new_content" : true
 }

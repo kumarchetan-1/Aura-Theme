@@ -2,13 +2,20 @@
   templateType: membership_register_page
   isAvailableForNewContent: true
   label: Membership Register
-  screenshotPath: ../../images/aura-previews/templates/system-search.png
 -->
 {% extends '../layouts/base.html' %}
 {% set pageTitle = 'Create your account' %}
+
+{% require_css %}
+  {{ require_css(get_asset_url('../../css/aura-system-pages.css')) }}
+{% end_require_css %}
+
+{% require_js %}
+<script src="{{ get_asset_url('../../js/aura-system-pages.js') }}"></script>
+{% end_require_js %}
+
 {% block body %}
-{{ require_css(get_asset_url('../../css/aura-system-pages.css')) }}
-<main id="main-content" class="body-container-wrapper aura-system-page aura-system-page--flush">
+<main id="main-content" class="body-container-wrapper aura-system-page aura-system-page--white aura-system-page--flush">
   {% module 'aura_system_split_register'
     path='../../modules/aura-system-split.module',
     variant='register',

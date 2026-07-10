@@ -1,0 +1,24 @@
+<!--
+  templateType: error_page
+  isAvailableForNewContent: true
+  label: 500 Error
+-->
+{% extends '../layouts/base.html' %}
+{% set pageTitle = 'Error 500 | Server error' %}
+
+{% require_css %}
+  {{ require_css(get_asset_url('../../css/aura-system-pages.css')) }}
+{% end_require_css %}
+
+{% block body %}
+<main id="main-content" class="body-container-wrapper aura-system-page aura-system-page--white aura-system-page--center aura-system-page--error">
+  <div class="aura-system-error" aria-labelledby="aura-system-error-heading">
+    <div class="aura-system-error__watermark" aria-hidden="true">500</div>
+    <div class="aura-system-error__content">
+      <h1 id="aura-system-error-heading" class="aura-system-error__title">Something went wrong.</h1>
+      <p class="aura-system-error__description">We're working on it. Please try again in a few minutes.</p>
+      <a href="{{ '/'|escape_url }}" class="aura-btn aura-btn--gradient-primary aura-system-error__cta">Back to homepage</a>
+    </div>
+  </div>
+</main>
+{% endblock body %}

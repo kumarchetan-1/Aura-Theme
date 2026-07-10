@@ -5,6 +5,6 @@
   "host_template_types" : [ "PAGE" ],
   "module_id" : 216462649215,
   "label" : "Case Study — Result Highlights",
-  "icon" : "../../../../Assets%20for%20Marketplace/Aura-marketplace/images/module-icons/trending.svg",
+  "icon" : "../../images/module-icons/trending.svg",
   "is_available_for_new_content" : true
 }

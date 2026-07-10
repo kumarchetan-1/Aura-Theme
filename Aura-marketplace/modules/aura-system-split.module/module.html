@@ -123,22 +123,24 @@
               <div class="aura-system-split__privacy">{{ module.privacy_text }}</div>
             {% endif %}
           {% elif variant == 'login' %}
-            <div id="hs-membership-form" class="aura-system-hubspot aura-system-split__membership">
+            <div class="aura-system-hubspot aura-hs-form--full-width-submit aura-system-split__membership aura-system-membership-form">
               {% member_login 'aura_member_login'
                 email_label='Email',
                 password_label='Password',
                 remember_me_label='Remember me',
                 reset_password_text='Forgot your password?',
-                submit_button_text='Sign in'
+                submit_button_text='Sign in',
+                show_password='Show password'
               %}
             </div>
           {% elif variant == 'register' %}
-            <div id="hs-membership-form" class="aura-system-hubspot aura-system-split__membership">
+            <div class="aura-system-hubspot aura-hs-form--full-width-submit aura-system-split__membership aura-system-membership-form">
               {% member_register 'aura_member_register'
                 email_label='Email',
                 password_label='Password',
                 password_confirm_label='Confirm password',
-                submit_button_text='Create account'
+                submit_button_text='Create account',
+                show_password='Show password'
               %}
             </div>
           {% endif %}
@@ -173,7 +175,7 @@
   }
   .aura-system-split__content {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     padding: clamp(3rem, 8vw, 6rem) clamp(1.5rem, 5vw, 5rem);
     position: relative;
     overflow: hidden;
@@ -317,6 +319,9 @@
   }
   .aura-system-split__form-wrap {
     width: 100%;
+    max-width: 100%;
+  }
+  .aura-system-split--newsletter .aura-system-split__form-wrap {
     max-width: 28rem;
   }
   .aura-system-split__form-card {

@@ -2,15 +2,15 @@
   templateType: page
   isAvailableForNewContent: true
   label: Unsubscribe Confirmation
-  screenshotPath: ../../images/aura-previews/templates/system-search.png
+  screenshotPath: ../images/aura-previews/templates/system-search.png
 -->
-{% extends '../layouts/base.html' %}
+{% extends './layouts/base.html' %}
 {% block body %}
-{{ require_css(get_asset_url('../../css/aura-system-pages.css')) }}
+{{ require_css(get_asset_url('../css/aura-system-pages.css')) }}
 <main id="main-content" class="body-container-wrapper aura-system-page aura-system-page--center">
   {% dnd_area 'unsubscribe-confirmation-v2', label='Unsubscribe Confirmation' %}
     {% dnd_section full_width=true, padding={ 'default': { 'top': 0, 'bottom': 0, 'left': 0, 'right': 0 } } %}
-      {% dnd_module path='../../modules/aura-system-status.module',
+      {% dnd_module path='../modules/aura-system-status.module',
         badge='Unsubscribed',
         badge_style='aura-badge--warning',
         heading="You've Been Unsubscribed",
